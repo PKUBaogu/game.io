@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 472 148" fill-rule="evenodd">
+  <defs>
+    <linearGradient id="ice" x1="0" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#fff"/><stop offset=".77" stop-color="#fff"/><stop offset=".78" stop-color="#d4eeff"/><stop offset="1" stop-color="#bdeafe"/></linearGradient>
+    <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffec71"/><stop offset=".21" stop-color="#ffdf39"/><stop offset=".75" stop-color="#ffcf19"/><stop offset=".76" stop-color="#ffb314"/><stop offset="1" stop-color="#ff9424"/></linearGradient>
+    <path id="da" d="M5 21H39L40 0H65L64 21H101V42H68Q77 64 104 78L90 100Q65 85 53 61Q40 86 13 100L0 80Q29 65 36 42H5Z"/>
+    <path id="tou" d="M15 4L29 0L47 17L31 27Z M3 24L21 21L38 38L19 47Z M3 49H49Q52 39 52 1H76Q76 31 73 49H101V68H78L102 84L89 101L57 79Q40 95 11 101L0 83Q24 79 38 68H3Z"/>
+    <path id="zu" d="M9 1H95V46H62V54H97V71H62V80H104L99 99H57Q38 99 26 88L15 102L0 89Q14 73 16 51H37L34 69L41 75V46H9ZM31 18V29H73V18Z"/>
+    <path id="qiu" d="M0 6H35V24H28V39H35V56H28V70L36 68V86L0 96V76L9 74V56H1V39H9V24H0Z M37 15H59V0H79V15H89L81 5L94 0L104 12L97 15H105V33H79V38L84 50L94 36L108 46L94 63L108 76L97 95Q85 84 79 73V88Q79 100 67 100H50L47 84L41 89L32 73L56 57L59 64V33H37Z M49 82H59V75Z M36 42L50 35L59 53L45 61Z"/>
+    <g id="words">
+      <use xlink:href="#da"/><use xlink:href="#tou" x="111"/>
+      <use xlink:href="#zu" x="221"/><use xlink:href="#qiu" x="332"/>
+    </g>
+  </defs>
+  <g transform="translate(25 26) rotate(-2) skewX(-7)" stroke-linejoin="round">
+    <g stroke="#101936" fill="#101936"><use xlink:href="#words" stroke-width="12" x="-2" y="9"/><use xlink:href="#words" stroke-width="12" y="5"/><use xlink:href="#words" stroke-width="12"/></g>
+    <use xlink:href="#words" fill="#2978d8" y="5"/>
+    <use xlink:href="#words" stroke="#101936" stroke-width="5"/>
+    <use xlink:href="#da" fill="url(#ice)"/><use xlink:href="#tou" x="111" fill="url(#ice)"/>
+    <use xlink:href="#zu" x="221" fill="url(#sun)"/><use xlink:href="#qiu" x="332" fill="url(#sun)"/>
+  </g>
+</svg>

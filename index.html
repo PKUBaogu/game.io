@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>大头足球 BigHead · DJ YuQirui 的游戏厅</title>
+  <meta name="description" content="DJ YuQirui 的双人同屏小游戏《大头足球》。观看 17 个版本的对战实录，下载 V1.0 至 V6.2 的 Windows EXE 或 Python 代码版。">
+  <meta name="theme-color" content="#fffdf6">
+  <meta property="og:title" content="大头足球 · YuQirui 的游戏厅">
+  <meta property="og:description" content="一块键盘，两颗大头。从 V1.0 到 V6.2，挑一版开赛！">
+  <meta property="og:image" content="https://pkubaogu.github.io/game.io/assets/stadium.png">
+  <link rel="icon" href="assets/pad.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="preload" as="image" href="assets/stadium.png">
+  <script src="app.js" defer></script>
+</head>
+<body id="home">
+  <svg width="0" height="0" aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-git" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .5a11.8 11.8 0 0 0-3.73 23c.6.1.81-.26.81-.58v-2.25c-3.32.71-4.02-1.42-4.02-1.42-.54-1.36-1.32-1.73-1.32-1.73-1.07-.73.09-.72.09-.72 1.19.08 1.81 1.22 1.81 1.22 1.06 1.8 2.77 1.28 3.46.98.11-.77.41-1.29.75-1.59-2.65-.3-5.43-1.31-5.43-5.84 0-1.29.46-2.35 1.23-3.18-.12-.29-.53-1.5.12-3.13 0 0 1.01-.32 3.28 1.21a11.47 11.47 0 0 1 5.96 0c2.27-1.53 3.27-1.21 3.27-1.21.65 1.63.24 2.84.12 3.13.77.83 1.23 1.89 1.23 3.18 0 4.54-2.79 5.54-5.45 5.84.43.37.81 1.09.81 2.2v3.31c0 .32.21.69.82.58A11.8 11.8 0 0 0 12 .5Z"/></symbol>
+    <symbol id="i-out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5m-14 5v5h18v-5"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4 20 12 6 20Z"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-sort" viewBox="0 0 24 24"><path d="M7 4v16m-4-4 4 4 4-4m2-11h8m-8 5h6m-6 5h4"/></symbol>
+    <symbol id="i-pointer" viewBox="0 0 24 24"><path d="m8 8 5 14 2-6 6-2ZM3 3l1.5 1.5M9 1v2M1 9h2m0 6 1.5-1.5m9-9L15 3"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m6 6-5 6 5 6m12 0 5-6-5-6m-4-3-4 18"/></symbol>
+    <symbol id="i-windows" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M1 4 10 2.75V11H1ZM12 2.5 23 1v10H12ZM1 13h9v8.25L1 20ZM12 13h11v10l-11-1.5Z"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 21V3m-7 7 7-7 7 7"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 11 11"><path fill="#ffda2c" stroke="none" d="M5 0h1v3h2v2h3v1H8v2H6v3H5V8H3V6H0V5h3V3h2Z"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap header-inner">
+      <a href="#home" class="brand" aria-label="DJ YuQirui 的游戏厅，返回首页">
+        <img src="assets/pad.svg" width="50" height="40" alt="">
+        <span>YuQirui</span> <b>的游戏厅</b>
+      </a>
+      <nav aria-label="主导航">
+        <a class="nav-link active" href="#home">首页</a>
+        <a class="nav-link" href="#versions">版本下载</a>
+        <button type="button" class="nav-link" id="help" aria-haspopup="dialog">玩法指南</button>
+        <a class="github" href="https://github.com/PKUBaogu/game.io" target="_blank" rel="noopener" aria-label="在 GitHub 打开游戏仓库">
+          <svg class="icon"><use href="#i-git"/></svg><span>GitHub</span><svg class="icon"><use href="#i-out"/></svg>
+        </a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="title">
+      <div class="wrap">
+        <div class="intro">
+          <div class="eyebrow" lang="en">BIG HEAD FOOTBALL</div>
+          <h1 id="title"><img src="assets/title.svg" width="472" height="148" alt="大头足球"></h1>
+          <svg class="spark one" aria-hidden="true"><use href="#i-spark"/></svg>
+          <svg class="spark two" aria-hidden="true"><use href="#i-spark"/></svg>
+          <p>一块键盘，两颗大头，来场 1v1 对决！</p>
+          <div class="hero-actions">
+            <a class="btn primary" href="#v6.2" id="get-latest" aria-haspopup="dialog"><svg class="icon"><use href="#i-download"/></svg>下载最新版 <b>V6.2</b></a>
+            <button class="btn secondary" type="button" id="watch" aria-haspopup="dialog"><svg class="icon"><use href="#i-play"/></svg>观看对战</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="versions" class="wrap" aria-labelledby="versions-heading">
+      <div class="tools">
+        <div class="section-title">
+          <img src="assets/cup.svg" alt="" width="34" height="34">
+          <h2 id="versions-heading">版本下载</h2>
+          <span class="count" aria-live="polite">17</span>
+        </div>
+        <div class="controls">
+          <span class="hint"><svg class="icon"><use href="#i-pointer"/></svg>悬停卡片，预览对战</span>
+          <label class="select">
+            <select id="filter" aria-label="筛选版本">
+              <option value="all">全部版本</option>
+              <option value="6">V6 系列</option>
+              <option value="5">V5 系列</option>
+              <option value="4">V4 系列</option>
+              <option value="3">V3 系列</option>
+              <option value="2">V2 系列</option>
+              <option value="1">V1 系列</option>
+            </select>
+            <svg class="icon"><use href="#i-down"/></svg>
+          </label>
+          <label class="select order">
+            <svg class="icon"><use href="#i-sort"/></svg>
+            <select id="sort" aria-label="版本顺序"><option value="desc">最新优先</option><option value="asc">最早优先</option></select>
+            <svg class="icon"><use href="#i-down"/></svg>
+          </label>
+        </div>
+      </div>
+      <div class="grid">
+      <article class="card" id="v6.2" data-version="6.2" aria-labelledby="name-6.2">
+        <div class="card-title">
+          <h3 id="name-6.2">V6.2</h3><span class="latest">最新</span>
+          <time datetime="2026-12-18" title="构建日期">2026.12.18</time>
+        </div>
+        <button type="button" class="preview" aria-label="放大观看 V6.2 对战" aria-haspopup="dialog">
+          <img src="media/v6.2.webp" loading="eager" alt="大头足球 V6.2 对战画面" width="1050" height="750">
+          <video muted playsinline loop preload="none" data-src="media/v6.2.mp4" aria-hidden="true"></video>
+          <span class="duration"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg> 0:10</span>
+        </button>
+        <div class="info">
+          <h4>主客场与金球决胜<a class="release-link" href="v6.2.html" aria-label="查看从 V6.1 到 V6.2 的升级说明">升级说明 <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a></h4>
+          <p>两回合换边，或一球定胜负。自选道具，赛后查看进球和点球轨迹。</p>
+        </div>
+        <div class="links">
+          <a class="btn win" download href="downloads/BigHeadV6.2-windows.zip" title="Windows EXE · ZIP" aria-label="下载 V6.2 Windows EXE "><svg class="icon" aria-hidden="true"><use href="#i-windows"/></svg> EXE 版<svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></a>
+          <a class="btn code" download href="downloads/BigHeadV6.2-source.zip" title="Python 源代码 · ZIP" aria-label="下载 V6.2 代码版"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg> 代码版<svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></a>
+        </div>
+      </article>
+      <article class="card" id="v6.1" data-version="6.1" aria-labelledby="name-6.1">
+        <div class="card-title">
+          <h3 id="name-6.1">V6.1</h3>
+          <time datetime="2026-12-17" title="构建日期">2026.12.17</time>
+        </div>
+        <button type="button" class="preview" aria-label="放大观看 V6.1 对战" aria-haspopup="dialog">
+          <img src="media/v6.1.webp" loading="eager" alt="大头足球 V6.1 对战画面" width="1050" height="750">
+          <video muted playsinline loop preload="none" data-src="media/v6.1.mp4" aria-hidden="true"></video>
+          <span class="duration"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg> 0:10</span>
+        </button>
+        <div class="info">
+          <h4>月球漫步</h4>
+          <p>在月球球场体验低重力，切换中英双语，自定义球员和球衣。</p>
+        </div>
+        <div class="links">
+          <a class="btn win" download href="downloads/BigHeadV6.1-windows.zip" title="Windows EXE · ZIP" aria-label="下载 V6.1 Windows EXE "><svg class="icon" aria-hidden="true"><use href="#i-windows"/></svg> EXE 版<svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></a>
+          <a class="btn code" download href="downloads/BigHeadV6.1-source.zip" title="Python 源代码 · ZIP" aria-label="下载 V6.1 代码版"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg> 代码版<svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></a>
+        </div>
+      </article>
+      <article class="card" id="v6.0" data-version="6.0" aria-labelledby="name-6.0">
+        <div class="card-title">
+          <h3 id="name-6.0">V6.0</h3>
+          <time datetime="2026-12-16" title="构建日期">2026.12.16</time>
+        </div>
+        <button type="button" class="preview" aria-label="放大观看 V6.0 对战" aria-haspopup="dialog">
+          <img src="media/v6.0.webp" loading="eager" alt="大头足球 V6.0 对战画面" width="1050" height="750">
+          <video muted playsinline loop preload="none" data-src="media/v6.0.mp4" aria-hidden="true"></video>
+          <span class="duration"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg> 0:10</span>
+        </button>
+        <div class="info">
+          <h4>全屏开赛</h4>
+          <p>长按加速和连续射门，支持无边框全屏和窗口缩放。</p>
+        </div>
+        <div class="links">
+          <a class="btn win" download href="downloads/BigHeadV6.0-windows.zip" title="Windows EXE · ZIP" aria-label="下载 V6.0 Windows EXE "><svg class="icon" aria-hidden="true"><use href="#i-windows"/></svg> EXE 版<svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></a>
+          <a class="btn code" download href="downloads/BigHeadV6.0-source.zip" title="Python 源代码 · ZIP" aria-label="下载 V6.0 代码版"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg> 代码版<svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></a>
+        </div>
+      </article>
+      <article class="card" id="v5.0" data-version="5.0" aria-labelledby="name-5.0">
+        <div class="card-title">
+          <h3 id="name-5.0">V5.0</h3>
+          <time datetime="2023-06-21" title="发布日期">2023.06.21</time>
+        </div>
+        <button type="button" class="preview" aria-label="放大观看 V5.0 对战" aria-haspopup="dialog">
+          <img src="media/v5.0.webp" loading="lazy" alt="大头足球 V5.0 对战画面" width="1050" height="750">
+          <video muted playsinline loop preload="none" data-src="media/v5.0.mp4" aria-hidden="true"></video>
+          <span class="duration"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg> 0:10</span>
+        </button>
+        <div class="info">
+          <h4>点球决胜</h4>
+          <p>新增抢分赛、加时赛和点球大战，调整射门时足球的受力。</p>
+        </div>
+        <div class="links">
+          <a class="btn win" download href="https://github.com/PKUBaogu/game.io/releases/download/v5.0/BigHeadV5.0exe.rar" title="Windows EXE · GitHub Releases · RAR" aria-label="下载 V5.0 Windows EXE "><svg class="icon" aria-hidden="true"><use href="#i-windows"/></svg> EXE 版<svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></a>
+          <a class="btn code" download href="BigHeadV5.0.rar" title="Python 源代码 · RAR" aria-label="下载 V5.0 代码版"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg> 代码版<svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></a>
+        </div>
+      </article>
+      <article class="card" id="v4.2" data-version="4.2" aria-labelledby="name-4.2">
+        <div class="card-title">
+          <h3 id="name-4.2">V4.2</h3>
+          <time datetime="2023-06-17" title="发布日期">2023.06.17</time>
+        </div>
+        <button type="button" class="preview" aria-label="放大观看 V4.2 对战" aria-haspopup="dialog">
+          <img src="media/v4.2.webp" loading="lazy" alt="大头足球 V4.2 对战画面" width="1050" height="750">
+          <video muted playsinline loop preload="none" data-src="media/v4.2.mp4" aria-hidden="true"></video>
+          <span class="duration"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg> 0:10</span>
+        </button>
+        <div class="info">
+          <h4>道具图鉴</h4>
+          <p>扩充道具阵容，在说明页查看效果。优化比赛运行流畅度。</p>
+        </div>
+        <div class="links">
+          <a class="btn win" download href="https://github.com/PKUBaogu/game.io/releases/download/v4.2/BigHeadV4.2exe.rar" title="Windows EXE · GitHub Releases · RAR" aria-label="下载 V4.2 Windows EXE "><svg class="icon" aria-hidden="true"><use href="#i-windows"/></svg> EXE 版<svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></a>
+          <a class="btn code" download href="BigHeadV4.2.rar" title="Python 源代码 · RAR" aria-label="下载 V4.2 代码版"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg> 代码版<svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></a>
+        </div>
+      </article>
+      <article class="card" id="v4.1" data-version="4.1" aria-labelledby="name-4.1">
+        <div class="card-title">
+          <h3 id="name-4.1">V4.1</h3>
+          <time datetime="2023-06-03" title="发布日期">2023.06.03</time>
+        </div>
+        <button type="button" class="preview" aria-label="放大观看 V4.1 对战" aria-haspopup="dialog">
+          <img src="media/v4.1.webp" loading="lazy" alt="大头足球 V4.1 对战画面" width="1050" height="750">
+          <video muted playsinline loop preload="none" data-src="media/v4.1.mp4" aria-hidden="true"></video>
+          <span class="duration"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg> 0:10</span>
+        </button>
+        <div class="info">
+          <h4>道具升级</h4>
+          <p>新增帮助界面和更多道具，修正碰撞位置与生效时长。</p>
+        </div>
+        <div class="links">
+          <a class="btn win" download href="https://github.com/PKUBaogu/game.io/releases/download/v4.1/BigHeadV4.1exe.rar" title="Windows EXE · GitHub Releases · RAR" aria-label="下载 V4.1 Windows EXE "><svg class="icon" aria-hidden="true"><use href="#i-windows"/></svg> EXE 版<svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></a>
+          <a class="btn code" download href="BigHeadV4.1.rar" title="Python 源代码 · RAR" aria-label="下载 V4.1 代码版"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg> 代码版<svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></a>
+        </div>
+      </article>
+      <article class="card" id="v4.0" data-version="4.0" aria-labelledby="name-4.0">
+        <div class="card-title">
+          <h3 id="name-4.0">V4.0</h3>
+          <time datetime="2023-04-10" title="发布日期">2023.04.10</time>
+        </div>
+        <button type="button" class="preview" aria-label="放大观看 V4.0 对战" aria-haspopup="dialog">
+          <img src="media/v4.0.webp" loading="lazy" alt="大头足球 V4.0 对战画面" width="1050" height="750">
+          <video muted playsinline loop preload="none" data-src="media/v4.0.mp4" aria-hidden="true"></video>
+          <span class="duration"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg> 0:10</span>
+        </button>
+        <div class="info">
+          <h4>道具登场</h4>
+          <p>场上首次出现可拾取的道具，赛后也能查看道具使用数据。</p>
+        </div>
+        <div class="links">
+          <a class="btn win" download href="BigHeadV4.0exe.rar" title="Windows EXE · RAR" aria-label="下载 V4.0 Windows EXE "><svg class="icon" aria-hidden="true"><use href="#i-windows"/></svg> EXE 版<svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></a>
+          <a class="btn code" download href="BigHeadV4.0.rar" title="Python 源代码 · RAR" aria-label="下载 V4.0 代码版"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg> 代码版<svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></a>
+        </div>
+      </article>
+      <article class="card" id="v3.2" data-version="3.2" aria-labelledby="name-3.2">
+        <div class="card-title">
+          <h3 id="name-3.2">V3.2</h3>
+          <time datetime="2023-04-06" title="发布日期">2023.04.06</time>
+        </div>
+        <button type="button" class="preview" aria-label="放大观看 V3.2 对战" aria-haspopup="dialog">
+          <img src="media/v3.2.webp" loading="lazy" alt="大头足球 V3.2 对战画面" width="1050" height="750">
+          <video muted playsinline loop preload="none" data-src="media/v3.2.mp4" aria-hidden="true"></video>
+          <span class="duration"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg> 0:10</span>
+        </button>
+        <div class="info">
+          <h4>赛后统计</h4>
+          <p>首个提供 Windows 程序的版本。新增统计界面，设置支持小键盘。</p>
+        </div>
+        <div class="links">
+          <a class="btn win" download href="BigHeadV3.2exe.rar" title="Windows EXE · RAR" aria-label="下载 V3.2 Windows EXE "><svg class="icon" aria-hidden="true"><use href="#i-windows"/></svg> EXE 版<svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></a>
+          <a class="btn code" download href="BigHeadV3.2.rar" title="Python 源代码 · RAR" aria-label="下载 V3.2 代码版"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg> 代码版<svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></a>
+        </div>
+      </article>
+      <article class="card" id="v3.1" data-version="3.1" aria-labelledby="name-3.1">
+        <div class="card-title">
+          <h3 id="name-3.1">V3.1</h3>
+          <time datetime="2023-04-04" title="发布日期">2023.04.04</time>
+        </div>
+        <button type="button" class="preview" aria-label="放大观看 V3.1 对战" aria-haspopup="dialog">
+          <img src="media/v3.1.webp" loading="lazy" alt="大头足球 V3.1 对战画面" width="1050" height="750">
+          <video muted playsinline loop preload="none" data-src="media/v3.1.mp4" aria-hidden="true"></video>
+          <span class="duration"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg> 0:10</span>
+        </button>
+        <div class="info">
+          <h4>球员换装</h4>
+          <p>球员穿上球衣，可以切换球场背景、调整设置或一键重赛。</p>
+        </div>
+        <div class="links">
+          <a class="btn win" download href="downloads/BigHeadV3.1-windows.zip" title="Windows EXE · ZIP · 原版源码重新打包" aria-label="下载 V3.1 Windows EXE 补制版"><svg class="icon" aria-hidden="true"><use href="#i-windows"/></svg> EXE 版<small>补制</small><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></a>
+          <a class="btn code" download href="BigHeadV3.1.rar" title="Python 源代码 · RAR" aria-label="下载 V3.1 代码版"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg> 代码版<svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></a>
+        </div>
+      </article>
+      <article class="card" id="v3.0" data-version="3.0" aria-labelledby="name-3.0">
+        <div class="card-title">
+          <h3 id="name-3.0">V3.0</h3>
+          <time datetime="2023-04-03" title="发布日期">2023.04.03</time>
+        </div>
+        <button type="button" class="preview" aria-label="放大观看 V3.0 对战" aria-haspopup="dialog">
+          <img src="media/v3.0.webp" loading="lazy" alt="大头足球 V3.0 对战画面" width="1050" height="750">
+          <video muted playsinline loop preload="none" data-src="media/v3.0.mp4" aria-hidden="true"></video>
+          <span class="duration"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg> 0:10</span>
+        </button>
+        <div class="info">
+          <h4>赛前选人</h4>
+          <p>加入图形主菜单和选人界面，比赛中可以点击鼠标暂停。</p>
+        </div>
+        <div class="links">
+          <a class="btn win" download href="downloads/BigHeadV3.0-windows.zip" title="Windows EXE · ZIP · 原版源码重新打包" aria-label="下载 V3.0 Windows EXE 补制版"><svg class="icon" aria-hidden="true"><use href="#i-windows"/></svg> EXE 版<small>补制</small><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></a>
+          <a class="btn code" download href="BigHeadV3.0.rar" title="Python 源代码 · RAR" aria-label="下载 V3.0 代码版"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg> 代码版<svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></a>
+        </div>
+      </article>
+      <article class="card" id="v2.4" data-version="2.4" aria-labelledby="name-2.4">
+        <div class="card-title">
+          <h3 id="name-2.4">V2.4</h3>
+          <time datetime="2023-03-31" title="发布日期">2023.03.31</time>
+        </div>
+        <button type="button" class="preview" aria-label="放大观看 V2.4 对战" aria-haspopup="dialog">
+          <img src="media/v2.4.webp" loading="lazy" alt="大头足球 V2.4 对战画面" width="1050" height="750">
+          <video muted playsinline loop preload="none" data-src="media/v2.4.mp4" aria-hidden="true"></video>
+          <span class="duration"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg> 0:10</span>
+        </button>
+        <div class="info">
+          <h4>随时暂停</h4>
+          <p>新增暂停、继续和进球停表选项，为球员加入专属色。</p>
+        </div>
+        <div class="links">
+          <a class="btn win" download href="downloads/BigHeadV2.4-windows.zip" title="Windows EXE · ZIP · 原版源码重新打包" aria-label="下载 V2.4 Windows EXE 补制版"><svg class="icon" aria-hidden="true"><use href="#i-windows"/></svg> EXE 版<small>补制</small><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></a>
+          <a class="btn code" download href="BigHeadV2.4.rar" title="Python 源代码 · RAR" aria-label="下载 V2.4 代码版"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg> 代码版<svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></a>
+        </div>
+      </article>
+      <article class="card" id="v2.3" data-version="2.3" aria-labelledby="name-2.3">
+        <div class="card-title">
+          <h3 id="name-2.3">V2.3</h3>
+          <time datetime="2023-03-30" title="发布日期">2023.03.30</time>
+        </div>
+        <button type="button" class="preview" aria-label="放大观看 V2.3 对战" aria-haspopup="dialog">
+          <img src="media/v2.3.webp" loading="lazy" alt="大头足球 V2.3 对战画面" width="1050" height="750">
+          <video muted playsinline loop preload="none" data-src="media/v2.3.mp4" aria-hidden="true"></video>
+          <span class="duration"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg> 0:10</span>
+        </button>
+        <div class="info">
+          <h4>球门落地</h4>
+          <p>加入球门和更多球员，调整射门模型，修复跳跃问题。</p>
+        </div>
+        <div class="links">
+          <a class="btn win" download href="downloads/BigHeadV2.3-windows.zip" title="Windows EXE · ZIP · 原版源码重新打包" aria-label="下载 V2.3 Windows EXE 补制版"><svg class="icon" aria-hidden="true"><use href="#i-windows"/></svg> EXE 版<small>补制</small><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></a>
+          <a class="btn code" download href="BigHeadV2.3.rar" title="Python 源代码 · RAR" aria-label="下载 V2.3 代码版"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg> 代码版<svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></a>
+        </div>
+      </article>
+      <article class="card" id="v2.2" data-version="2.2" aria-labelledby="name-2.2">
+        <div class="card-title">
+          <h3 id="name-2.2">V2.2</h3>
+          <time datetime="2023-03-29" title="发布日期">2023.03.29</time>
+        </div>
+        <button type="button" class="preview" aria-label="放大观看 V2.2 对战" aria-haspopup="dialog">
+          <img src="media/v2.2.webp" loading="lazy" alt="大头足球 V2.2 对战画面" width="1050" height="750">
+          <video muted playsinline loop preload="none" data-src="media/v2.2.mp4" aria-hidden="true"></video>
+          <span class="duration"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg> 0:10</span>
+        </button>
+        <div class="info">
+          <h4>球员亮相</h4>
+          <p>人物有了姓名和头像。球场加入背景，开球前倒数三秒。</p>
+        </div>
+        <div class="links">
+          <a class="btn win" download href="downloads/BigHeadV2.2-windows.zip" title="Windows EXE · ZIP · 原版源码重新打包" aria-label="下载 V2.2 Windows EXE 补制版"><svg class="icon" aria-hidden="true"><use href="#i-windows"/></svg> EXE 版<small>补制</small><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></a>
+          <a class="btn code" download href="BigHeadV2.2.rar" title="Python 源代码 · RAR" aria-label="下载 V2.2 代码版"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg> 代码版<svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></a>
+        </div>
+      </article>
+      <article class="card" id="v2.1" data-version="2.1" aria-labelledby="name-2.1">
+        <div class="card-title">
+          <h3 id="name-2.1">V2.1</h3>
+          <time datetime="2023-03-28" title="发布日期">2023.03.28</time>
+        </div>
+        <button type="button" class="preview" aria-label="放大观看 V2.1 对战" aria-haspopup="dialog">
+          <img src="media/v2.1.webp" loading="lazy" alt="大头足球 V2.1 对战画面" width="1050" height="750">
+          <video muted playsinline loop preload="none" data-src="media/v2.1.mp4" aria-hidden="true"></video>
+          <span class="duration"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg> 0:10</span>
+        </button>
+        <div class="info">
+          <h4>足球轨迹</h4>
+          <p>足球飞过时留下短暂拖尾，窗口标题实时显示帧率。</p>
+        </div>
+        <div class="links">
+          <a class="btn win" download href="downloads/BigHeadV2.1-windows.zip" title="Windows EXE · ZIP · 原版源码重新打包" aria-label="下载 V2.1 Windows EXE 补制版"><svg class="icon" aria-hidden="true"><use href="#i-windows"/></svg> EXE 版<small>补制</small><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></a>
+          <a class="btn code" download href="BigHeadV2.1.rar" title="Python 源代码 · RAR" aria-label="下载 V2.1 代码版"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg> 代码版<svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></a>
+        </div>
+      </article>
+      <article class="card" id="v2.0" data-version="2.0" aria-labelledby="name-2.0">
+        <div class="card-title">
+          <h3 id="name-2.0">V2.0</h3>
+          <time datetime="2023-03-27" title="发布日期">2023.03.27</time>
+        </div>
+        <button type="button" class="preview" aria-label="放大观看 V2.0 对战" aria-haspopup="dialog">
+          <img src="media/v2.0.webp" loading="lazy" alt="大头足球 V2.0 对战画面" width="1050" height="750">
+          <video muted playsinline loop preload="none" data-src="media/v2.0.mp4" aria-hidden="true"></video>
+          <span class="duration"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg> 0:10</span>
+        </button>
+        <div class="info">
+          <h4>第一次射门</h4>
+          <p>加入初代射门动作，调整球员和足球的大小。</p>
+        </div>
+        <div class="links">
+          <a class="btn win" download href="downloads/BigHeadV2.0-windows.zip" title="Windows EXE · ZIP · 原版源码重新打包" aria-label="下载 V2.0 Windows EXE 补制版"><svg class="icon" aria-hidden="true"><use href="#i-windows"/></svg> EXE 版<small>补制</small><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></a>
+          <a class="btn code" download href="BigHeadV2.0.rar" title="Python 源代码 · RAR" aria-label="下载 V2.0 代码版"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg> 代码版<svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></a>
+        </div>
+      </article>
+      <article class="card" id="v1.1" data-version="1.1" aria-labelledby="name-1.1">
+        <div class="card-title">
+          <h3 id="name-1.1">V1.1</h3>
+          <time datetime="2023-03-20" title="发布日期">2023.03.20</time>
+        </div>
+        <button type="button" class="preview" aria-label="放大观看 V1.1 对战" aria-haspopup="dialog">
+          <img src="media/v1.1.webp" loading="lazy" alt="大头足球 V1.1 对战画面" width="1050" height="750">
+          <video muted playsinline loop preload="none" data-src="media/v1.1.mp4" aria-hidden="true"></video>
+          <span class="duration"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg> 0:10</span>
+        </button>
+        <div class="info">
+          <h4>分出胜负</h4>
+          <p>微调场地布局，比赛结束时用字幕宣布胜负。</p>
+        </div>
+        <div class="links">
+          <a class="btn win" download href="downloads/BigHeadV1.1-windows.zip" title="Windows EXE · ZIP · 原版源码重新打包" aria-label="下载 V1.1 Windows EXE 补制版"><svg class="icon" aria-hidden="true"><use href="#i-windows"/></svg> EXE 版<small>补制</small><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></a>
+          <a class="btn code" download href="BigHeadV1.1.rar" title="Python 源代码 · RAR" aria-label="下载 V1.1 代码版"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg> 代码版<svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></a>
+        </div>
+      </article>
+      <article class="card" id="v1.0" data-version="1.0" aria-labelledby="name-1.0">
+        <div class="card-title">
+          <h3 id="name-1.0">V1.0</h3>
+          <time datetime="2023-03-18" title="发布日期">2023.03.18</time>
+        </div>
+        <button type="button" class="preview" aria-label="放大观看 V1.0 对战" aria-haspopup="dialog">
+          <img src="media/v1.0.webp" loading="lazy" alt="大头足球 V1.0 对战画面" width="1050" height="750">
+          <video muted playsinline loop preload="none" data-src="media/v1.0.mp4" aria-hidden="true"></video>
+          <span class="duration"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg> 0:10</span>
+        </button>
+        <div class="info">
+          <h4>初次开球</h4>
+          <p>最初的双人球场。靠移动和起跳争抢落点，把球顶进对手的球门。</p>
+        </div>
+        <div class="links">
+          <a class="btn win" download href="downloads/BigHeadV1.0-windows.zip" title="Windows EXE · ZIP · 原版源码重新打包" aria-label="下载 V1.0 Windows EXE 补制版"><svg class="icon" aria-hidden="true"><use href="#i-windows"/></svg> EXE 版<small>补制</small><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></a>
+          <a class="btn code" download href="BigHeadV1.0.rar" title="Python 源代码 · RAR" aria-label="下载 V1.0 代码版"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg> 代码版<svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></a>
+        </div>
+      </article>
+      </div>
+      <p class="note">V1.0 至 V3.1 的 EXE 由原版代码补制。V6 系列显示构建日期，早期版本显示原发布日期。</p>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <span>© DJ YuQirui · <a href="https://github.com/PKUBaogu" target="_blank" rel="noopener">@PKUBaogu</a></span>
+      <a href="#home">回到顶部 <svg class="icon"><use href="#i-up"/></svg></a>
+    </div>
+  </footer>
+  <dialog id="viewer" aria-labelledby="viewer-title">
+    <div class="dialog-header">
+      <h2 id="viewer-title"></h2>
+      <button class="close" type="button" aria-label="关闭"><svg class="icon"><use href="#i-close"/></svg></button>
+    </div>
+    <video controls playsinline muted loop preload="none" aria-label="对战预览"></video>
+    <div class="dialog-body"></div>
+  </dialog>
+  <dialog id="guide" aria-labelledby="guide-title">
+    <div class="dialog-header">
+      <h2 id="guide-title">玩法指南</h2>
+      <button class="close" type="button" aria-label="关闭"><svg class="icon"><use href="#i-close"/></svg></button>
+    </div>
+    <div class="guide-content">
+      <p>两人共用一块键盘，守住身后的球门，把球顶进或踢进对方球门。</p>
+      <table>
+        <caption>V6.2 默认键位</caption>
+        <thead><tr><th>操作</th><th>P1 · 左侧</th><th>P2 · 右侧</th></tr></thead>
+        <tbody>
+          <tr><th>移动</th><td><kbd>A</kbd> <kbd>D</kbd></td><td><kbd>←</kbd> <kbd>→</kbd></td></tr>
+          <tr><th>跳跃</th><td><kbd>W</kbd></td><td><kbd>↑</kbd></td></tr>
+          <tr><th>射门</th><td><kbd>空格</kbd></td><td><kbd>P</kbd></td></tr>
+        </tbody>
+      </table>
+      <p><kbd>Esc</kbd> 暂停，<kbd>Enter</kbd> 继续，<kbd>F11</kbd> 切换全屏。</p>
+      <p>主客场模式第二回合默认换边换键。两回合总分打平，可以加时或直接踢点球。</p>
+      <p>金球决胜以第一个进球定胜负。想练习斜坡或池塘点球，可在「设置 → 启用 / 禁用道具」只保留想练的道具，再进入「帮助」。</p>
+      <a class="release-link" href="v6.2.html">查看 V6.2 新玩法与存档迁移说明 <svg class="icon"><use href="#i-out"/></svg></a>
+      <h3>怎样运行游戏？</h3>
+      <p><b>Windows 版</b>　完整解压后双击 EXE，保留同目录的素材文件和文件夹。</p>
+      <p><b>代码版</b>　V6 系列推荐 Python 3.11。在解压目录打开终端，先运行 <code>python -m pip install -r requirements.txt</code>，再运行 <code>python Main.py</code>。</p>
+      <p><b>早期版本</b>　V5.0 及以前请开启 Caps Lock。V1 系列靠跳跃顶球，V2.0 起支持射门。V2.1 起可在压缩包内查阅 ReadMe。</p>
+    </div>
+  </dialog>
+</body>
+</html>

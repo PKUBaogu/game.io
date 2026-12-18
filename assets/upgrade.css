@@ -1,0 +1,76 @@
+html { scroll-padding-top:102px }
+.upgrade .wrap { width:min(92%,1120px) }
+.back { font-weight:700; font-size:15px; border-bottom:3px solid var(--gold); padding-bottom:2px }
+.cover,.layout section,aside { border:var(--line); border-radius:18px; box-shadow:4px 5px var(--ink); background:white }
+.cover { display:grid; grid-template-columns:1fr 37%; align-items:center; gap:4%; padding:clamp(20px,3vw,36px); margin-block:32px 36px; background:#def4ff }
+.cover img { flex:none }
+.cover video { width:100%; aspect-ratio:7/5; border:var(--line); border-radius:12px; background:#071730 }
+.edition { display:flex; align-items:center; gap:10px; font:800 24px/1 var(--latin) }
+.cover h1 { font-weight:900; font-size:clamp(30px,4vw,48px); letter-spacing:-.045em; margin:12px 0 }
+.cover p { margin:0 0 20px; line-height:1.8; color:#243d56 }
+.actions { display:flex; gap:14px }
+.actions a { height:46px; padding-inline:18px; font-size:15px }
+.actions small { font-weight:500; font-size:12px }
+.layout { display:grid; grid-template-columns:222px minmax(0,1fr); gap:28px; align-items:start; margin-bottom:50px }
+aside { position:sticky; top:98px; padding:15px }
+aside nav { flex-direction:column; align-items:stretch; gap:3px; font-size:15px }
+aside nav a { border-radius:7px; padding:10px 8px; white-space:nowrap }
+aside nav a:first-child { display:block }
+aside nav a:hover { background-color:#fff2ae }
+aside nav span { display:inline-block; width:32px; color:#425b82; font:800 17px/1 var(--latin) }
+aside .release-link { padding:13px 6px 4px; border-top:1px solid #bcc8d6; margin-top:12px; display:flex }
+article { min-width:0 }
+section { padding:clamp(19px,3vw,35px); margin-bottom:28px; font-size:16px; line-height:1.85; color:#36435b; overflow-wrap:anywhere }
+section:last-child { margin-bottom:0 }
+h2 { font-size:clamp(21px,2.5vw,28px); margin-bottom:20px; display:flex; align-items:center; gap:12px }
+h2 span { color:var(--ink); background:var(--gold); border:var(--line); font:800 20px/1 var(--latin); padding:6px 9px; border-radius:8px; box-shadow:1px 2px var(--ink) }
+h2,h3,strong,th { color:var(--ink) }
+h3 { margin:24px 0 8px; font-size:20px }
+p,ul,ol,table { margin:14px 0 }
+li + li { margin-top:7px }
+ol,ul { padding-left:1.45em }
+li::marker { font-weight:bold; color:#235baf }
+table { margin-block:18px; line-height:1.65; text-align:left }
+td,th { padding:10px 13px }
+tbody td:first-child { font-weight:700; color:var(--ink); min-width:7em }
+#upgrade td:first-child { width:27% }
+#upgrade td:last-child { width:32% }
+#upgrade td code { font-size:13px; font-family:Consolas,monospace }
+section > :last-child { margin-bottom:0 }
+section:target { box-shadow:4px 5px var(--ink),0 0 0 4px var(--gold) }
+@media (max-width:920px) {
+  .layout { display:block }
+  aside { position:static; margin-bottom:24px }
+  aside nav { display:grid; grid-template-columns:repeat(3,1fr) }
+  .actions a { padding-inline:12px }
+}
+@media (max-width:750px) {
+  .cover { grid-template-columns:1fr; gap:22px; margin-block:20px 26px }
+  .cover video { max-width:420px; margin:auto }
+  .actions { display:grid; grid-template-columns:1fr 1fr; gap:11px }
+  .actions a { padding:8px 2px; flex-direction:column; height:auto; gap:5px }
+  .back { font-size:13px }
+  aside nav { grid-template-columns:repeat(2,1fr); gap:0; font-size:14px }
+  aside nav span { width:24px; font-size:15px }
+  aside nav a { padding-inline:4px }
+  section,.cover p { font-size:15px }
+}
+@media (max-width:560px) {
+  .adapt,.adapt tbody,.adapt tr,.adapt td { display:block; border:0; padding:0 }
+  #upgrade td:first-child,#upgrade td:last-child { width:auto }
+  .adapt thead { position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden }
+  .adapt tr { border-bottom:1px solid #bed1e3; padding:12px 0 }
+  .adapt td:first-child { font-weight:bold; color:#1b4b93 }
+  .adapt td:not(:first-child) { padding-top:4px }
+  .adapt td:not(:first-child):not(:nth-child(2):last-child)::before { content:attr(data-key) " "; display:block; color:#4b5971; font-size:13px; font-weight:700 }
+  #start th,#start td { min-width:0; padding:8px 4px; font-size:13px; text-align:center }
+  table { line-height:1.75 }
+  .edition { font-size:20px }
+}
+@media print {
+  header,footer,.cover video,.actions,aside { display:none }
+  .cover,.layout,.layout section { display:block; background:white; box-shadow:none; border:0; margin:0; padding:0 }
+  section { padding:0; font-size:11pt }
+  h2,h3 { break-after:avoid; margin-top:15pt }
+  tr { break-inside:avoid }
+}
