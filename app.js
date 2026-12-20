@@ -45,12 +45,12 @@ function showVersion(card, watch) {
   body.replaceChildren();
   if (!watch) {
     const intro = document.createElement('p');
-    intro.textContent = 'Windows 64 位用户请完整解压，保留 Resources 文件夹，双击 BigHeadV6.2.exe 开赛。代码版使用 Python 3.11。';
+    intro.textContent = 'Windows 64 位用户请完整解压，保留 Resources 文件夹，双击 BigHeadV' + version + '.exe 开赛。代码版使用 Python 3.11。';
     body.append(intro);
     const notes = info.querySelector('.release-link');
     if (notes) {
       const link = notes.cloneNode(true);
-      link.firstChild.textContent = '从 V6.1 升级 · 迁移存档与设置 ';
+      link.firstChild.textContent = '从 V6.2 升级 · 迁移存档与设置 ';
       body.append(link);
     }
   }

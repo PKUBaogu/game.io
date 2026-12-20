@@ -4,10 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>大头足球 BigHead · DJ YuQirui 的游戏厅</title>
-  <meta name="description" content="DJ YuQirui 的双人同屏小游戏《大头足球》。观看 17 个版本的对战实录，下载 V1.0 至 V6.2 的 Windows EXE 或 Python 代码版。">
+  <meta name="description" content="DJ YuQirui 的双人同屏小游戏《大头足球》。观看 18 个版本的对战实录，下载 V1.0 至 V6.3 的 Windows EXE 或 Python 代码版。">
   <meta name="theme-color" content="#fffdf6">
   <meta property="og:title" content="大头足球 · YuQirui 的游戏厅">
-  <meta property="og:description" content="一块键盘，两颗大头。从 V1.0 到 V6.2，挑一版开赛！">
+  <meta property="og:description" content="一块键盘，两颗大头。从 V1.0 到 V6.3，挑一版开赛！">
   <meta property="og:image" content="https://pkubaogu.github.io/game.io/assets/stadium.png">
   <link rel="icon" href="assets/pad.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
@@ -55,7 +55,7 @@
           <svg class="spark two" aria-hidden="true"><use href="#i-spark"/></svg>
           <p>一块键盘，两颗大头，来场 1v1 对决！</p>
           <div class="hero-actions">
-            <a class="btn primary" href="#v6.2" id="get-latest" aria-haspopup="dialog"><svg class="icon"><use href="#i-download"/></svg>下载最新版 <b>V6.2</b></a>
+            <a class="btn primary" href="#v6.3" id="get-latest" aria-haspopup="dialog"><svg class="icon"><use href="#i-download"/></svg>下载最新版 <b>V6.3</b></a>
             <button class="btn secondary" type="button" id="watch" aria-haspopup="dialog"><svg class="icon"><use href="#i-play"/></svg>观看对战</button>
           </div>
         </div>
@@ -66,7 +66,7 @@
         <div class="section-title">
           <img src="assets/cup.svg" alt="" width="34" height="34">
           <h2 id="versions-heading">版本下载</h2>
-          <span class="count" aria-live="polite">17</span>
+          <span class="count" aria-live="polite">18</span>
         </div>
         <div class="controls">
           <span class="hint"><svg class="icon"><use href="#i-pointer"/></svg>悬停卡片，预览对战</span>
@@ -90,9 +90,28 @@
         </div>
       </div>
       <div class="grid">
+      <article class="card" id="v6.3" data-version="6.3" aria-labelledby="name-6.3">
+        <div class="card-title">
+          <h3 id="name-6.3">V6.3</h3><span class="latest">最新</span>
+          <time datetime="2026-12-21" title="构建日期">2026.12.21</time>
+        </div>
+        <button type="button" class="preview" aria-label="放大观看 V6.3 对战" aria-haspopup="dialog">
+          <img src="media/v6.3.webp" loading="eager" alt="大头足球 V6.3 对战画面" width="1050" height="750">
+          <video muted playsinline loop preload="none" data-src="media/v6.3.mp4" aria-hidden="true"></video>
+          <span class="duration"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg> 0:10</span>
+        </button>
+        <div class="info">
+          <h4>自由赛与进球回放<a class="release-link" href="v6.3.html" aria-label="查看从 V6.2 到 V6.3 的升级说明">升级说明 <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a></h4>
+          <p>自由赛不限时。选一座主场，借风车挡板破门，赛后把进球存成视频。</p>
+        </div>
+        <div class="links">
+          <a class="btn win" download href="downloads/BigHeadV6.3-windows.zip" title="Windows EXE · ZIP" aria-label="下载 V6.3 Windows EXE "><svg class="icon" aria-hidden="true"><use href="#i-windows"/></svg> EXE 版<svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></a>
+          <a class="btn code" download href="downloads/BigHeadV6.3-source.zip" title="Python 源代码 · ZIP" aria-label="下载 V6.3 代码版"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg> 代码版<svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></a>
+        </div>
+      </article>
       <article class="card" id="v6.2" data-version="6.2" aria-labelledby="name-6.2">
         <div class="card-title">
-          <h3 id="name-6.2">V6.2</h3><span class="latest">最新</span>
+          <h3 id="name-6.2">V6.2</h3>
           <time datetime="2026-12-18" title="构建日期">2026.12.18</time>
         </div>
         <button type="button" class="preview" aria-label="放大观看 V6.2 对战" aria-haspopup="dialog">
@@ -439,7 +458,7 @@
     <div class="guide-content">
       <p>两人共用一块键盘，守住身后的球门，把球顶进或踢进对方球门。</p>
       <table>
-        <caption>V6.2 默认键位</caption>
+        <caption>V6.3 默认键位</caption>
         <thead><tr><th>操作</th><th>P1 · 左侧</th><th>P2 · 右侧</th></tr></thead>
         <tbody>
           <tr><th>移动</th><td><kbd>A</kbd> <kbd>D</kbd></td><td><kbd>←</kbd> <kbd>→</kbd></td></tr>
@@ -448,9 +467,9 @@
         </tbody>
       </table>
       <p><kbd>Esc</kbd> 暂停，<kbd>Enter</kbd> 继续，<kbd>F11</kbd> 切换全屏。</p>
-      <p>主客场模式第二回合默认换边换键。两回合总分打平，可以加时或直接踢点球。</p>
-      <p>金球决胜以第一个进球定胜负。想练习斜坡或池塘点球，可在「设置 → 启用 / 禁用道具」只保留想练的道具，再进入「帮助」。</p>
-      <a class="release-link" href="v6.2.html">查看 V6.2 新玩法与存档迁移说明 <svg class="icon"><use href="#i-out"/></svg></a>
+      <p>自由赛不限时。想结束比赛时按 <kbd>Esc</kbd>，点「结束本局游戏」。赛后在比赛统计里点进球标记，即可回看和导出视频。</p>
+      <p>主客场模式第二回合默认换边换键。可以分别为两队设置主场，也可以在「设置」里开启客场进球优先。</p>
+      <a class="release-link" href="v6.3.html">查看 V6.3 新玩法与存档迁移说明 <svg class="icon"><use href="#i-out"/></svg></a>
       <h3>怎样运行游戏？</h3>
       <p><b>Windows 版</b>　完整解压后双击 EXE，保留同目录的素材文件和文件夹。</p>
       <p><b>代码版</b>　V6 系列推荐 Python 3.11。在解压目录打开终端，先运行 <code>python -m pip install -r requirements.txt</code>，再运行 <code>python Main.py</code>。</p>

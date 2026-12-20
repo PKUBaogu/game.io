@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>大头足球 V6.3 升级指南 · YuQirui 的游戏厅</title>
+  <meta name="description" content="从 V6.2 迁移球员、球衣和设置，了解自由赛、主场布置、客场进球规则和进球回放导出。">
+  <link rel="icon" href="assets/pad.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="assets/upgrade.css">
+</head>
+<body class="upgrade" id="top">
+  <header>
+    <div class="wrap header-inner">
+      <a href="index.html" class="brand"><img src="assets/pad.svg" width="48" height="38" alt=""><span>YuQirui</span><b>的游戏厅</b></a>
+      <a class="back" href="index.html#v6.3">← 返回版本下载</a>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="cover">
+      <div class="cover-copy">
+        <div class="edition"><img src="assets/cup.svg" width="22" height="22" alt="">V6.2 → V6.3</div>
+        <h1>大头足球升级指南</h1>
+        <p>V6.3 新增<strong>自由赛</strong>，两个人可以一直踢到想停为止。主客场比赛能为两队分别布置球场，还能用客场进球决胜。想试试新玩法，可以选「自由赛」和「中央大圆」，把球踢向圆形障碍借力破门，再去统计页回看这次反弹并导出视频。</p>
+        <div class="actions"><a class="btn win" href="downloads/BigHeadV6.3-windows.zip" download>下载 EXE 版 <small>74.4 MiB</small></a><a class="btn code" href="downloads/BigHeadV6.3-source.zip" download>下载代码版 <small>52.9 MiB</small></a></div>
+      </div>
+      <video src="media/v6.3.mp4" poster="media/v6.3.webp" preload="metadata" loop muted playsinline controls aria-label="V6.3 主客场比赛实录"></video>
+    </div>
+    <div class="layout">
+      <aside>
+        <nav aria-label="升级指南目录"><a href="#start"><span>01</span>开始对战</a><a href="#upgrade"><span>02</span>迁移存档</a><a href="#match"><span>03</span>比赛规则</a><a href="#pitch"><span>04</span>球场与球衣</a><a href="#items"><span>05</span>道具与声音</a><a href="#replays"><span>06</span>进球回放</a></nav>
+        <a class="release-link" id="save-md" href="downloads/BigHeadV6.3-README.md" download="BigHeadV6.3-README.md">↓ 保存 README.md</a>
+      </aside>
+      <article><section id="start"><h2><span>01</span>开始第一场比赛</h2><ol>
+<li>把压缩包<strong>完整解压</strong>到可写入的文件夹，双击 <code>BigHeadV6.3.exe</code>。无需安装 Python。移动游戏时请一起复制同一层的 <code>BigHeadV6.3.exe</code>、<code>Resources</code> 文件夹和 <code>README.md</code>。</li>
+<li>点击主菜单左上角 <strong>Language</strong> 旁的「文 / A」切换语言。将鼠标停在头像或球衣上，点选球员和装备。</li>
+<li>点 <strong>开始比赛 / Start</strong> 直接踢一场 60 秒计时赛。想换玩法，先在 <strong>比赛模式 / Modes</strong> 点模式名称两侧的箭头，选好后点 <strong>主菜单 / Menu</strong>，再开始比赛。</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>开场操作</th>
+<th>P1 · 左侧</th>
+<th>P2 · 右侧</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-key="开场操作">左移、右移</td>
+<td data-key="P1 · 左侧">A、D</td>
+<td data-key="P2 · 右侧">←、→</td>
+</tr>
+<tr>
+<td data-key="开场操作">跳跃</td>
+<td data-key="P1 · 左侧">W</td>
+<td data-key="P2 · 右侧">↑</td>
+</tr>
+<tr>
+<td data-key="开场操作">射门</td>
+<td data-key="P1 · 左侧">空格</td>
+<td data-key="P2 · 右侧">P</td>
+</tr>
+</tbody>
+</table>
+<p>按 <strong>Esc</strong> 暂停、<strong>Enter</strong> 继续、<strong>F11</strong> 切换全屏和窗口。鼠标移出球场时默认暂停，移回场内再按 <strong>Enter</strong> 即可。</p>
+<p><strong>两人同时按键时有动作没反应？</strong> 新版会同时检查游戏窗口和 Windows 的按键状态。进入 <strong>帮助 → 八键测试</strong>，两人一起按住表中的八个键。黄色表示已读到，红色表示按键缺失或读数不一致。若只有特定组合会变红，试试换一把支持多键同按的键盘。</p></section><section id="upgrade"><h2><span>02</span>从 V6.2 迁移存档</h2><p><strong>公开版</strong> 内置 15 名球员和 20 件球衣，首次启动使用默认设置。想保留 V6.2 的自定义内容，可以按下面的步骤迁移。</p>
+<p>先退出两个版本，备份旧版文件夹。将 V6.3 解压到新目录，只复制需要的存档，保留新版的程序、内置球衣、球场和声音文件。</p>
+<table class="adapt">
+<thead>
+<tr>
+<th>要迁移的内容</th>
+<th>V6.2 程序版和 V6.3 程序版中的相同路径</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-key="要迁移的内容">球员、照片和排列顺序</td>
+<td data-key="V6.2 程序版和 V6.3 程序版中的相同路径"><code>Resources/Character/Custom/</code></td>
+</tr>
+<tr>
+<td data-key="要迁移的内容">球衣、名称和排列顺序</td>
+<td data-key="V6.2 程序版和 V6.3 程序版中的相同路径"><code>Resources/Shirt/Custom/</code></td>
+</tr>
+<tr>
+<td data-key="要迁移的内容">语言、字体、动画及道具偏好</td>
+<td data-key="V6.2 程序版和 V6.3 程序版中的相同路径"><code>Resources/Settings/</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>球员和球衣分别复制整个 <code>Custom</code> 文件夹，包括 <code>order.json</code>、<code>Deleted</code> 和空文件夹。空目录也可能记录了已移除的内置项目。旧版中没有的文件夹可跳过。若新版已有修改，请先备份再复制。</li>
+<li>设置只需复制已有的 <code>language.txt</code>、<code>fonts.json</code>、<code>animation.json</code> 和 <code>items.json</code>。如果旧版是代码版，这四个文件在 <code>Main.py</code> 旁。新版会为新增选项补上默认值。</li>
+<li>重新启动后，到 <strong>自定义球员</strong> 和 <strong>衣柜</strong> 检查名单、衣物及顺序。在 <strong>设置</strong> 调整主客场规则、进球回放和声音后点 <strong>应用</strong>，下次启动仍会保留。主队选择、主场优势、球场布置和比赛时长只在本次运行中保留。</li>
+</ul></section><section id="match"><h2><span>03</span>自由赛与主客场比赛</h2><h3>不限时的第六种赛制</h3>
+<p>原有的计时赛、主客场比赛、抢分赛、点球大战和金球决胜都保留。<strong>在计时赛左侧点一次箭头</strong>，即可选中 <strong>自由赛 / Free Game</strong>。自由赛不限时、不限进球数，也没有自动中场休息。想收场时按 <strong>Esc</strong>，点 <strong>结束本局游戏</strong>。游戏按当时的比分结算，统计页会显示实际比赛时长。</p>
+<h3>两回合可以分开设置</h3>
+<p>先在 <strong>计时赛</strong> 选好每回合时长，再切到 <strong>主客场比赛</strong>。在顶部拖动横条或点箭头，指定 <strong>P1 主场</strong>、<strong>中立场地</strong> 或 <strong>P2 主场</strong>。选定首回合主队后，分别点两队的主场标签，为各自的主场选择背景和障碍。两回合共用球场大小。选中立场地时，两回合使用同一套场地。</p>
+<ul>
+<li><strong>主场优势</strong> 默认关闭。开启后，主队的加速度、速度上限、射门力量和起跳速度提高 10%，客队相应降低 10%。点球期间双方起跳速度不受影响。中立场地和帮助练习场没有主场加成。</li>
+<li><strong>换边和换键</strong> 现在可在 <strong>设置 → 主客场比赛</strong> 分别开关，默认都开启。第一回合结束后按 <strong>Enter</strong>，左边的 P2 改用 A、D、W 和空格，右边的 P1 改用方向键和 P。想换边又保留各自的键位，只关闭 <strong>主客场次回合换键</strong> 即可。关闭换边时，两人保持原来的左右位置，指定过主队的比赛仍会交换主客身份。</li>
+<li><strong>加时与点球</strong> 沿用次回合的场地、主客身份、站位和按键。重赛从第一回合开始。</li>
+</ul>
+<h3>总比分相同，谁能赢</h3>
+<p>默认打平后可以选加时赛或直接踢点球。新版在 <strong>设置 → 主客场比赛</strong> 增加两项独立规则，默认都关闭。中立场地启用其中任一项时，P1 默认先打主场，也可以改选 P2。</p>
+<table class="adapt">
+<thead>
+<tr>
+<th>规则</th>
+<th>什么时候生效</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-key="规则">客场进球优先</td>
+<td data-key="什么时候生效">两回合总分相同，客场进球多的一方获胜。客场进球也相同，先踢加时赛。</td>
+</tr>
+<tr>
+<td data-key="规则">加时赛客场进球优先</td>
+<td data-key="什么时候生效">加时结束后总分仍相同，比较包含加时赛在内的全部客场进球。仍平可踢点球。</td>
+</tr>
+</tbody>
+</table>
+<p>例如，P1 在自己的主场以 2 比 1 获胜，到了 P2 主场以 0 比 1 落败。双方总分都是 2 球，但 P2 有 1 个客场进球，P1 没有。开启第一项规则时，P2 直接获胜。</p></section><section id="pitch"><h2><span>04</span>球场、障碍与球衣</h2><p><strong>球场背景从 2 张增至 8 张。</strong> 主菜单点 <strong>白天 / 夜晚</strong> 循环切换，或点下方圆点直接选。原有球场之外，新增城市钟楼、拱顶和雪山球场，各有日景、夜景。</p>
+<p>在 <strong>比赛模式</strong> 中，把鼠标放在要调整的选项上，滚动滚轮或按 <strong>← / →</strong> 切换。小场、标准场和大场的长宽分别为标准场的 80%、100% 和 125%。画面始终显示全场。球员实际跑速不变，大场回防需要更早起跑。双方仍能单独调节各自防守的球门大小。</p>
+<table class="adapt">
+<thead>
+<tr>
+<th>场地障碍</th>
+<th>玩法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-key="场地障碍">无障碍</td>
+<td data-key="玩法">默认布局，顶部会把球弹回场内。</td>
+</tr>
+<tr>
+<td data-key="场地障碍">第 1–13 档</td>
+<td data-key="玩法">有中央大圆、对称圆阵、挡板、错位闸门、风车和低位障碍等。球可以借障碍反弹，球员站上去还能再次起跳。</td>
+</tr>
+<tr>
+<td data-key="场地障碍">第 14 档</td>
+<td data-key="玩法">顶棚降低 30%，高球会更早反弹。</td>
+</tr>
+<tr>
+<td data-key="场地障碍">第 15 档</td>
+<td data-key="玩法">从「无障碍」向左切一格进入无顶场地。整颗球飞出画面上沿后，双方归位，从中场重新开球，保留比分和已用时间。点球大战中出界算罚失。</td>
+</tr>
+</tbody>
+</table>
+<p><strong>球衣新增 14 款。</strong> 主菜单可直接换上阿森纳、阿根廷、北大女足红款或黑款、政信社等球衣。原有四款经典球衣也重新绘制。新增款排在旧衣物之后。进入 <strong>自定义球员 → 衣柜</strong> 添加球衣时，分别填写 1–16 个字符的中文名和英文名。V6.2 的单名自定义球衣会沿用原名，编辑时可以补上译名。</p></section><section id="items"><h2><span>05</span>道具和声音设置</h2><p><strong>道具出现得更频繁。</strong> 新版有 6 档频率，最高 2.5 倍。相同帧率设置下，新版 1 倍的基础生成频率是 V6.2 的两倍。若想保留旧版中档的节奏，到 <strong>设置 → 道具</strong> 选 <strong>极低（0.5 倍）</strong>。可拾取上限仍为 1–10 个，默认 5 个。</p>
+<p><strong>进球后保留未拾取道具</strong> 默认关闭。开启后，进球时还没被捡走的道具留在原位，重新开球后按剩余时间继续计时。已经生效的道具仍会重置。</p>
+<p><strong>设置</strong> 底部有两个独立的声音开关，调整后点 <strong>应用</strong> 保存。</p>
+<ul>
+<li><strong>音效</strong> 控制射门、碰撞、哨声、看台反应和道具提示。射门碰到球才会响，空挥无声。开球一声哨，中场两声短哨，终场两短一长。开启主场优势后，主客队持球时还会听到不同的看台反应。</li>
+<li><strong>背景音乐</strong> 控制菜单音乐、球场环境声和月球漫步音乐。只想听踢球声、哨声和欢呼时，可以单独关闭背景音乐。</li>
+</ul></section><section id="replays"><h2><span>06</span>回看与导出进球</h2><p><strong>赛中自动慢放默认关闭，不影响赛后回看。</strong> 回放通常从进球前最后一次有效触球的前 0.5 秒开始，到整颗球过线后 0.5 秒结束，保留沿途的反弹和过线动画。</p>
+<ol>
+<li><strong>赛中看慢动作。</strong> 在 <strong>设置 → 动画设置</strong> 勾选 <strong>进球回放</strong> 并点 <strong>应用</strong>。每次进球后以半速播放一遍，停在最后一帧。点击画面或按 <strong>Enter</strong> 继续。播放和等待期间比赛停表。</li>
+<li><strong>赛后找进球。</strong> 打开 <strong>比赛统计 → 概览</strong>，将鼠标移到事件线上的足球或点球大战的绿色对勾上，顶部会原速循环预览。事件太多时，在时间轴上左右拖动或滚动滚轮。也可以到 <strong>射门分布</strong> 或 <strong>点球大战射门图</strong>，悬停在进球轨迹或端点上，查看当时的场地并回放。单击标记、轨迹或预览画面可放大，按 <strong>Esc</strong> 或 <strong>Enter</strong> 返回。</li>
+<li><strong>离开本场前保存。</strong> 点回放右上角的 <strong>导出视频</strong>。等待保存成功后，到 <code>Resources/Replays/</code> 找到录像。导出的是 <strong>1050 × 750、每秒 50 帧的原速静音视频</strong>，不含操作按钮和末帧等待。程序优先用本机 FFmpeg 保存为 MP4。编码器不可用时会自动保存为 AVI。</li>
+</ol>
+<h3>音频来源与署名</h3>
+<p>菜单音乐和月球漫步音乐由本项目根据以下公版乐谱改编。</p>
+<ul>
+<li>菜单一　斯科特·乔普林<a href="https://www.loc.gov/item/2023864238/">《卖艺人》</a>，John Stark，1902 年版。</li>
+<li>菜单二　雅克·奥芬巴赫<a href="https://imslp.org/wiki/Orph%C3%A9e_aux_enfers_%28Offenbach%2C_Jacques%29">《地狱中的奥菲欧》</a>第四幕第 28 曲中的《康康舞》，Heugel，1874 年版。</li>
+<li>菜单三　传统吉格舞曲《爱尔兰洗衣妇》，J. Stewart-Robertson 编订的 <a href="https://imslp.org/wiki/The_Athole_Collection_of_the_Dance_Music_of_Scotland_%28Stewart-Robertson%2C_James%29">The Athole Collection</a>，1884 年版。</li>
+<li>月球漫步　爱德华·格里格<a href="https://imslp.org/wiki/Peer_Gynt_Suite_No.1%2C_Op.46_%28Grieg%2C_Edvard%29">《培尔·金特》第一组曲 Op. 46</a>第四曲《在山魔王的宫殿里》，1888 年版。</li>
+</ul>
+<p>「球迷闯入」的 Siu 喊声来自克里斯蒂亚诺·罗纳尔多在 2014 年金球奖颁奖典礼上的发言。片段来源为 <a href="https://instantsbutton.com/sound/ballon-dor-siu">InstantsButton</a>，参照 <a href="https://www.tonosfrikis.com/melodias/movil/cristiano_ronaldo_grito_balon_de_oro_1134.html">Tonos Frikis 典礼录音</a>。</p>
+<p><strong>取用素材</strong>　程序版解压后，打开 <code>Resources/素材浏览.html</code> 可离线看图。<code>Resources/素材索引.csv</code> 列出所有资源文件，<code>Resources/README.md</code> 说明替换和迁移方法。</p></section></article>
+    </div>
+  </main>
+  <footer><div class="wrap"><a href="index.html#v6.3">← 返回版本下载</a><a href="#top">回到顶部 ↑</a></div></footer>
+  <script>
+    if (location.protocol === 'file:') {
+      const file = new Blob(["# 大头足球 BigHead V6.3 · 从 V6.2 升级\r\n\r\nYuQirui · Windows 64 位 · 本地双人对战 · 中英双语\r\n\r\nV6.3 新增**自由赛**，两个人可以一直踢到想停为止。主客场比赛能为两队分别布置球场，还能用客场进球决胜。想试试新玩法，可以选「自由赛」和「中央大圆」，把球踢向圆形障碍借力破门，再去统计页回看这次反弹并导出视频。\r\n\r\n## 开始第一场比赛\r\n\r\n1. 把压缩包**完整解压**到可写入的文件夹，双击 `BigHeadV6.3.exe`。无需安装 Python。移动游戏时请一起复制同一层的 `BigHeadV6.3.exe`、`Resources` 文件夹和 `README.md`。\r\n2. 点击主菜单左上角 **Language** 旁的「文 / A」切换语言。将鼠标停在头像或球衣上，点选球员和装备。\r\n3. 点 **开始比赛 / Start** 直接踢一场 60 秒计时赛。想换玩法，先在 **比赛模式 / Modes** 点模式名称两侧的箭头，选好后点 **主菜单 / Menu**，再开始比赛。\r\n\r\n| 开场操作 | P1 · 左侧 | P2 · 右侧 |\r\n| --- | --- | --- |\r\n| 左移、右移 | A、D | ←、→ |\r\n| 跳跃 | W | ↑ |\r\n| 射门 | 空格 | P |\r\n\r\n按 **Esc** 暂停、**Enter** 继续、**F11** 切换全屏和窗口。鼠标移出球场时默认暂停，移回场内再按 **Enter** 即可。\r\n\r\n**两人同时按键时有动作没反应？** 新版会同时检查游戏窗口和 Windows 的按键状态。进入 **帮助 → 八键测试**，两人一起按住表中的八个键。黄色表示已读到，红色表示按键缺失或读数不一致。若只有特定组合会变红，试试换一把支持多键同按的键盘。\r\n\r\n## 从 V6.2 迁移存档\r\n\r\n**公开版** 内置 15 名球员和 20 件球衣，首次启动使用默认设置。想保留 V6.2 的自定义内容，可以按下面的步骤迁移。\r\n\r\n先退出两个版本，备份旧版文件夹。将 V6.3 解压到新目录，只复制需要的存档，保留新版的程序、内置球衣、球场和声音文件。\r\n\r\n| 要迁移的内容 | V6.2 程序版和 V6.3 程序版中的相同路径 |\r\n| --- | --- |\r\n| 球员、照片和排列顺序 | `Resources/Character/Custom/` |\r\n| 球衣、名称和排列顺序 | `Resources/Shirt/Custom/` |\r\n| 语言、字体、动画及道具偏好 | `Resources/Settings/` |\r\n\r\n- 球员和球衣分别复制整个 `Custom` 文件夹，包括 `order.json`、`Deleted` 和空文件夹。空目录也可能记录了已移除的内置项目。旧版中没有的文件夹可跳过。若新版已有修改，请先备份再复制。\r\n- 设置只需复制已有的 `language.txt`、`fonts.json`、`animation.json` 和 `items.json`。如果旧版是代码版，这四个文件在 `Main.py` 旁。新版会为新增选项补上默认值。\r\n- 重新启动后，到 **自定义球员** 和 **衣柜** 检查名单、衣物及顺序。在 **设置** 调整主客场规则、进球回放和声音后点 **应用**，下次启动仍会保留。主队选择、主场优势、球场布置和比赛时长只在本次运行中保留。\r\n\r\n## 自由赛与主客场比赛\r\n\r\n### 不限时的第六种赛制\r\n\r\n原有的计时赛、主客场比赛、抢分赛、点球大战和金球决胜都保留。**在计时赛左侧点一次箭头**，即可选中 **自由赛 / Free Game**。自由赛不限时、不限进球数，也没有自动中场休息。想收场时按 **Esc**，点 **结束本局游戏**。游戏按当时的比分结算，统计页会显示实际比赛时长。\r\n\r\n### 两回合可以分开设置\r\n\r\n先在 **计时赛** 选好每回合时长，再切到 **主客场比赛**。在顶部拖动横条或点箭头，指定 **P1 主场**、**中立场地** 或 **P2 主场**。选定首回合主队后，分别点两队的主场标签，为各自的主场选择背景和障碍。两回合共用球场大小。选中立场地时，两回合使用同一套场地。\r\n\r\n- **主场优势** 默认关闭。开启后，主队的加速度、速度上限、射门力量和起跳速度提高 10%，客队相应降低 10%。点球期间双方起跳速度不受影响。中立场地和帮助练习场没有主场加成。\r\n- **换边和换键** 现在可在 **设置 → 主客场比赛** 分别开关，默认都开启。第一回合结束后按 **Enter**，左边的 P2 改用 A、D、W 和空格，右边的 P1 改用方向键和 P。想换边又保留各自的键位，只关闭 **主客场次回合换键** 即可。关闭换边时，两人保持原来的左右位置，指定过主队的比赛仍会交换主客身份。\r\n- **加时与点球** 沿用次回合的场地、主客身份、站位和按键。重赛从第一回合开始。\r\n\r\n### 总比分相同，谁能赢\r\n\r\n默认打平后可以选加时赛或直接踢点球。新版在 **设置 → 主客场比赛** 增加两项独立规则，默认都关闭。中立场地启用其中任一项时，P1 默认先打主场，也可以改选 P2。\r\n\r\n| 规则 | 什么时候生效 |\r\n| --- | --- |\r\n| 客场进球优先 | 两回合总分相同，客场进球多的一方获胜。客场进球也相同，先踢加时赛。 |\r\n| 加时赛客场进球优先 | 加时结束后总分仍相同，比较包含加时赛在内的全部客场进球。仍平可踢点球。 |\r\n\r\n例如，P1 在自己的主场以 2 比 1 获胜，到了 P2 主场以 0 比 1 落败。双方总分都是 2 球，但 P2 有 1 个客场进球，P1 没有。开启第一项规则时，P2 直接获胜。\r\n\r\n## 球场、障碍与球衣\r\n\r\n**球场背景从 2 张增至 8 张。** 主菜单点 **白天 / 夜晚** 循环切换，或点下方圆点直接选。原有球场之外，新增城市钟楼、拱顶和雪山球场，各有日景、夜景。\r\n\r\n在 **比赛模式** 中，把鼠标放在要调整的选项上，滚动滚轮或按 **← / →** 切换。小场、标准场和大场的长宽分别为标准场的 80%、100% 和 125%。画面始终显示全场。球员实际跑速不变，大场回防需要更早起跑。双方仍能单独调节各自防守的球门大小。\r\n\r\n| 场地障碍 | 玩法 |\r\n| --- | --- |\r\n| 无障碍 | 默认布局，顶部会把球弹回场内。 |\r\n| 第 1–13 档 | 有中央大圆、对称圆阵、挡板、错位闸门、风车和低位障碍等。球可以借障碍反弹，球员站上去还能再次起跳。 |\r\n| 第 14 档 | 顶棚降低 30%，高球会更早反弹。 |\r\n| 第 15 档 | 从「无障碍」向左切一格进入无顶场地。整颗球飞出画面上沿后，双方归位，从中场重新开球，保留比分和已用时间。点球大战中出界算罚失。 |\r\n\r\n**球衣新增 14 款。** 主菜单可直接换上阿森纳、阿根廷、北大女足红款或黑款、政信社等球衣。原有四款经典球衣也重新绘制。新增款排在旧衣物之后。进入 **自定义球员 → 衣柜** 添加球衣时，分别填写 1–16 个字符的中文名和英文名。V6.2 的单名自定义球衣会沿用原名，编辑时可以补上译名。\r\n\r\n## 道具和声音设置\r\n\r\n**道具出现得更频繁。** 新版有 6 档频率，最高 2.5 倍。相同帧率设置下，新版 1 倍的基础生成频率是 V6.2 的两倍。若想保留旧版中档的节奏，到 **设置 → 道具** 选 **极低（0.5 倍）**。可拾取上限仍为 1–10 个，默认 5 个。\r\n\r\n**进球后保留未拾取道具** 默认关闭。开启后，进球时还没被捡走的道具留在原位，重新开球后按剩余时间继续计时。已经生效的道具仍会重置。\r\n\r\n**设置** 底部有两个独立的声音开关，调整后点 **应用** 保存。\r\n\r\n- **音效** 控制射门、碰撞、哨声、看台反应和道具提示。射门碰到球才会响，空挥无声。开球一声哨，中场两声短哨，终场两短一长。开启主场优势后，主客队持球时还会听到不同的看台反应。\r\n- **背景音乐** 控制菜单音乐、球场环境声和月球漫步音乐。只想听踢球声、哨声和欢呼时，可以单独关闭背景音乐。\r\n\r\n## 回看与导出进球\r\n\r\n**赛中自动慢放默认关闭，不影响赛后回看。** 回放通常从进球前最后一次有效触球的前 0.5 秒开始，到整颗球过线后 0.5 秒结束，保留沿途的反弹和过线动画。\r\n\r\n1. **赛中看慢动作。** 在 **设置 → 动画设置** 勾选 **进球回放** 并点 **应用**。每次进球后以半速播放一遍，停在最后一帧。点击画面或按 **Enter** 继续。播放和等待期间比赛停表。\r\n2. **赛后找进球。** 打开 **比赛统计 → 概览**，将鼠标移到事件线上的足球或点球大战的绿色对勾上，顶部会原速循环预览。事件太多时，在时间轴上左右拖动或滚动滚轮。也可以到 **射门分布** 或 **点球大战射门图**，悬停在进球轨迹或端点上，查看当时的场地并回放。单击标记、轨迹或预览画面可放大，按 **Esc** 或 **Enter** 返回。\r\n3. **离开本场前保存。** 点回放右上角的 **导出视频**。等待保存成功后，到 `Resources/Replays/` 找到录像。导出的是 **1050 × 750、每秒 50 帧的原速静音视频**，不含操作按钮和末帧等待。程序优先用本机 FFmpeg 保存为 MP4。编码器不可用时会自动保存为 AVI。\r\n\r\n### 音频来源与署名\r\n\r\n菜单音乐和月球漫步音乐由本项目根据以下公版乐谱改编。\r\n\r\n- 菜单一　斯科特·乔普林[《卖艺人》](https://www.loc.gov/item/2023864238/)，John Stark，1902 年版。\r\n- 菜单二　雅克·奥芬巴赫[《地狱中的奥菲欧》](https://imslp.org/wiki/Orph%C3%A9e_aux_enfers_%28Offenbach%2C_Jacques%29)第四幕第 28 曲中的《康康舞》，Heugel，1874 年版。\r\n- 菜单三　传统吉格舞曲《爱尔兰洗衣妇》，J. Stewart-Robertson 编订的 [The Athole Collection](https://imslp.org/wiki/The_Athole_Collection_of_the_Dance_Music_of_Scotland_%28Stewart-Robertson%2C_James%29)，1884 年版。\r\n- 月球漫步　爱德华·格里格[《培尔·金特》第一组曲 Op. 46](https://imslp.org/wiki/Peer_Gynt_Suite_No.1%2C_Op.46_%28Grieg%2C_Edvard%29)第四曲《在山魔王的宫殿里》，1888 年版。\r\n\r\n「球迷闯入」的 Siu 喊声来自克里斯蒂亚诺·罗纳尔多在 2014 年金球奖颁奖典礼上的发言。片段来源为 [InstantsButton](https://instantsbutton.com/sound/ballon-dor-siu)，参照 [Tonos Frikis 典礼录音](https://www.tonosfrikis.com/melodias/movil/cristiano_ronaldo_grito_balon_de_oro_1134.html)。\r\n\r\n**取用素材**　程序版解压后，打开 `Resources/素材浏览.html` 可离线看图。`Resources/素材索引.csv` 列出所有资源文件，`Resources/README.md` 说明替换和迁移方法。\r\n"], {type:'text/markdown;charset=utf-8'});
+      document.getElementById('save-md').href = URL.createObjectURL(file);
+    }
+  </script>
+</body>
+</html>
