@@ -50,7 +50,7 @@ function showVersion(card, watch) {
     const notes = info.querySelector('.release-link');
     if (notes) {
       const link = notes.cloneNode(true);
-      link.firstChild.textContent = '从 V6.2 升级 · 迁移存档与设置 ';
+      link.firstChild.textContent = '从 V6.3 升级 · 迁移存档与设置 ';
       body.append(link);
     }
   }

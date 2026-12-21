@@ -4,10 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>大头足球 BigHead · DJ YuQirui 的游戏厅</title>
-  <meta name="description" content="DJ YuQirui 的双人同屏小游戏《大头足球》。观看 18 个版本的对战实录，下载 V1.0 至 V6.3 的 Windows EXE 或 Python 代码版。">
+  <meta name="description" content="DJ YuQirui 的足球小游戏《大头足球》。观看 19 个版本的对战实录，下载 V1.0 至 V7.0 的 Windows EXE 或 Python 代码版。">
   <meta name="theme-color" content="#fffdf6">
   <meta property="og:title" content="大头足球 · YuQirui 的游戏厅">
-  <meta property="og:description" content="一块键盘，两颗大头。从 V1.0 到 V6.3，挑一版开赛！">
+  <meta property="og:description" content="一块键盘，两颗大头。从 V1.0 到 V7.0，挑一版开赛！">
   <meta property="og:image" content="https://pkubaogu.github.io/game.io/assets/stadium.png">
   <link rel="icon" href="assets/pad.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
@@ -53,9 +53,9 @@
           <h1 id="title"><img src="assets/title.svg" width="472" height="148" alt="大头足球"></h1>
           <svg class="spark one" aria-hidden="true"><use href="#i-spark"/></svg>
           <svg class="spark two" aria-hidden="true"><use href="#i-spark"/></svg>
-          <p>一块键盘，两颗大头，来场 1v1 对决！</p>
+          <p>单挑电脑，或和朋友来场 1v1 对决！</p>
           <div class="hero-actions">
-            <a class="btn primary" href="#v6.3" id="get-latest" aria-haspopup="dialog"><svg class="icon"><use href="#i-download"/></svg>下载最新版 <b>V6.3</b></a>
+            <a class="btn primary" href="#v7.0" id="get-latest" aria-haspopup="dialog"><svg class="icon"><use href="#i-download"/></svg>下载最新版 <b>V7.0</b></a>
             <button class="btn secondary" type="button" id="watch" aria-haspopup="dialog"><svg class="icon"><use href="#i-play"/></svg>观看对战</button>
           </div>
         </div>
@@ -66,13 +66,14 @@
         <div class="section-title">
           <img src="assets/cup.svg" alt="" width="34" height="34">
           <h2 id="versions-heading">版本下载</h2>
-          <span class="count" aria-live="polite">18</span>
+          <span class="count" aria-live="polite">19</span>
         </div>
         <div class="controls">
           <span class="hint"><svg class="icon"><use href="#i-pointer"/></svg>悬停卡片，预览对战</span>
           <label class="select">
             <select id="filter" aria-label="筛选版本">
               <option value="all">全部版本</option>
+              <option value="7">V7 系列</option>
               <option value="6">V6 系列</option>
               <option value="5">V5 系列</option>
               <option value="4">V4 系列</option>
@@ -90,9 +91,28 @@
         </div>
       </div>
       <div class="grid">
+      <article class="card" id="v7.0" data-version="7.0" aria-labelledby="name-7.0">
+        <div class="card-title">
+          <h3 id="name-7.0">V7.0</h3><span class="latest">最新</span>
+          <time datetime="2026-12-22" title="构建日期">2026.12.22</time>
+        </div>
+        <button type="button" class="preview" aria-label="放大观看 V7.0 对战" aria-haspopup="dialog">
+          <img src="media/v7.0.webp" loading="eager" alt="大头足球 V7.0 对战画面" width="1050" height="750">
+          <video muted playsinline loop preload="none" data-src="media/v7.0.mp4" aria-hidden="true"></video>
+          <span class="duration"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg> 0:10</span>
+        </button>
+        <div class="info">
+          <h4>人机对战与五种打法<a class="release-link" href="v7.0.html" aria-label="查看从 V6.3 到 V7.0 的升级说明">升级说明 <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a></h4>
+          <p>单人挑战五档难度，也能让电脑互踢。看包谷的劲射对上翔哥的争顶。</p>
+        </div>
+        <div class="links">
+          <a class="btn win" download href="downloads/BigHeadV7.0-windows.zip" title="Windows EXE · ZIP" aria-label="下载 V7.0 Windows EXE "><svg class="icon" aria-hidden="true"><use href="#i-windows"/></svg> EXE 版<svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></a>
+          <a class="btn code" download href="downloads/BigHeadV7.0-source.zip" title="Python 源代码 · ZIP" aria-label="下载 V7.0 代码版"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg> 代码版<svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></a>
+        </div>
+      </article>
       <article class="card" id="v6.3" data-version="6.3" aria-labelledby="name-6.3">
         <div class="card-title">
-          <h3 id="name-6.3">V6.3</h3><span class="latest">最新</span>
+          <h3 id="name-6.3">V6.3</h3>
           <time datetime="2026-12-21" title="构建日期">2026.12.21</time>
         </div>
         <button type="button" class="preview" aria-label="放大观看 V6.3 对战" aria-haspopup="dialog">
@@ -433,7 +453,7 @@
         </div>
       </article>
       </div>
-      <p class="note">V1.0 至 V3.1 的 EXE 由原版代码补制。V6 系列显示构建日期，早期版本显示原发布日期。</p>
+      <p class="note">V1.0 至 V3.1 的 EXE 由原版代码补制。V6、V7 系列显示构建日期，早期版本显示原发布日期。</p>
     </section>
   </main>
   <footer>
@@ -456,9 +476,9 @@
       <button class="close" type="button" aria-label="关闭"><svg class="icon"><use href="#i-close"/></svg></button>
     </div>
     <div class="guide-content">
-      <p>两人共用一块键盘，守住身后的球门，把球顶进或踢进对方球门。</p>
+      <p><b>单人对战</b>　用主菜单的箭头把任意一方切换为 CPU。真人默认用 <kbd>←</kbd> <kbd>→</kbd> 移动，<kbd>↑</kbd> 跳跃，<kbd>空格</kbd> 射门。悬停在 CPU 上可调节难度。</p>
       <table>
-        <caption>V6.3 默认键位</caption>
+        <caption>V7.0 双人默认键位</caption>
         <thead><tr><th>操作</th><th>P1 · 左侧</th><th>P2 · 右侧</th></tr></thead>
         <tbody>
           <tr><th>移动</th><td><kbd>A</kbd> <kbd>D</kbd></td><td><kbd>←</kbd> <kbd>→</kbd></td></tr>
@@ -469,10 +489,10 @@
       <p><kbd>Esc</kbd> 暂停，<kbd>Enter</kbd> 继续，<kbd>F11</kbd> 切换全屏。</p>
       <p>自由赛不限时。想结束比赛时按 <kbd>Esc</kbd>，点「结束本局游戏」。赛后在比赛统计里点进球标记，即可回看和导出视频。</p>
       <p>主客场模式第二回合默认换边换键。可以分别为两队设置主场，也可以在「设置」里开启客场进球优先。</p>
-      <a class="release-link" href="v6.3.html">查看 V6.3 新玩法与存档迁移说明 <svg class="icon"><use href="#i-out"/></svg></a>
+      <a class="release-link" href="v7.0.html">查看 V7.0 新玩法与存档迁移说明 <svg class="icon"><use href="#i-out"/></svg></a>
       <h3>怎样运行游戏？</h3>
       <p><b>Windows 版</b>　完整解压后双击 EXE，保留同目录的素材文件和文件夹。</p>
-      <p><b>代码版</b>　V6 系列推荐 Python 3.11。在解压目录打开终端，先运行 <code>python -m pip install -r requirements.txt</code>，再运行 <code>python Main.py</code>。</p>
+      <p><b>代码版</b>　V6、V7 系列推荐 Python 3.11。在解压目录打开终端，先运行 <code>python -m pip install -r requirements.txt</code>，再运行 <code>python Main.py</code>。</p>
       <p><b>早期版本</b>　V5.0 及以前请开启 Caps Lock。V1 系列靠跳跃顶球，V2.0 起支持射门。V2.1 起可在压缩包内查阅 ReadMe。</p>
     </div>
   </dialog>
