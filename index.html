@@ -4,10 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>大头足球 BigHead · DJ YuQirui 的游戏厅</title>
-  <meta name="description" content="DJ YuQirui 的足球小游戏《大头足球》。观看 19 个版本的对战实录，下载 V1.0 至 V7.0 的 Windows EXE 或 Python 代码版。">
+  <meta name="description" content="DJ YuQirui 的足球小游戏《大头足球》。观看 20 个版本的对战实录，下载 V1.0 至 V7.1 的 Windows EXE 或 Python 代码版。">
   <meta name="theme-color" content="#fffdf6">
   <meta property="og:title" content="大头足球 · YuQirui 的游戏厅">
-  <meta property="og:description" content="一块键盘，两颗大头。从 V1.0 到 V7.0，挑一版开赛！">
+  <meta property="og:description" content="一块键盘，两颗大头。从 V1.0 到 V7.1，挑一版开赛！">
   <meta property="og:image" content="https://pkubaogu.github.io/game.io/assets/stadium.png">
   <link rel="icon" href="assets/pad.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
@@ -53,9 +53,9 @@
           <h1 id="title"><img src="assets/title.svg" width="472" height="148" alt="大头足球"></h1>
           <svg class="spark one" aria-hidden="true"><use href="#i-spark"/></svg>
           <svg class="spark two" aria-hidden="true"><use href="#i-spark"/></svg>
-          <p>单挑电脑，或和朋友来场 1v1 对决！</p>
+          <p>和朋友各带一队，争夺冠军！</p>
           <div class="hero-actions">
-            <a class="btn primary" href="#v7.0" id="get-latest" aria-haspopup="dialog"><svg class="icon"><use href="#i-download"/></svg>下载最新版 <b>V7.0</b></a>
+            <a class="btn primary" href="#v7.1" id="get-latest" aria-haspopup="dialog"><svg class="icon"><use href="#i-download"/></svg>下载最新版 <b>V7.1</b></a>
             <button class="btn secondary" type="button" id="watch" aria-haspopup="dialog"><svg class="icon"><use href="#i-play"/></svg>观看对战</button>
           </div>
         </div>
@@ -66,7 +66,7 @@
         <div class="section-title">
           <img src="assets/cup.svg" alt="" width="34" height="34">
           <h2 id="versions-heading">版本下载</h2>
-          <span class="count" aria-live="polite">19</span>
+          <span class="count" aria-live="polite">20</span>
         </div>
         <div class="controls">
           <span class="hint"><svg class="icon"><use href="#i-pointer"/></svg>悬停卡片，预览对战</span>
@@ -91,9 +91,28 @@
         </div>
       </div>
       <div class="grid">
+      <article class="card" id="v7.1" data-version="7.1" aria-labelledby="name-7.1">
+        <div class="card-title">
+          <h3 id="name-7.1">V7.1</h3><span class="latest">最新</span>
+          <time datetime="2026-12-24" title="构建日期">2026.12.24</time>
+        </div>
+        <button type="button" class="preview" aria-label="放大观看 V7.1 对战" aria-haspopup="dialog">
+          <img src="media/v7.1.webp" loading="eager" alt="大头足球 V7.1 对战画面" width="1050" height="750">
+          <video muted playsinline loop preload="none" data-src="media/v7.1.mp4" aria-hidden="true"></video>
+          <span class="duration"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg> 0:10</span>
+        </button>
+        <div class="info">
+          <h4>锦标赛与冠军之路<a class="release-link" href="v7.1.html" aria-label="查看从 V7.0 到 V7.1 的升级说明">升级说明 <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a></h4>
+          <p>从抽签到捧杯，五种赛制任选。和朋友各带一队，在决赛球场争冠。</p>
+        </div>
+        <div class="links">
+          <a class="btn win" download href="downloads/BigHeadV7.1-windows.zip" title="Windows EXE · ZIP" aria-label="下载 V7.1 Windows EXE "><svg class="icon" aria-hidden="true"><use href="#i-windows"/></svg> EXE 版<svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></a>
+          <a class="btn code" download href="downloads/BigHeadV7.1-source.zip" title="Python 源代码 · ZIP" aria-label="下载 V7.1 代码版"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg> 代码版<svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></a>
+        </div>
+      </article>
       <article class="card" id="v7.0" data-version="7.0" aria-labelledby="name-7.0">
         <div class="card-title">
-          <h3 id="name-7.0">V7.0</h3><span class="latest">最新</span>
+          <h3 id="name-7.0">V7.0</h3>
           <time datetime="2026-12-22" title="构建日期">2026.12.22</time>
         </div>
         <button type="button" class="preview" aria-label="放大观看 V7.0 对战" aria-haspopup="dialog">
@@ -476,9 +495,9 @@
       <button class="close" type="button" aria-label="关闭"><svg class="icon"><use href="#i-close"/></svg></button>
     </div>
     <div class="guide-content">
-      <p><b>单人对战</b>　用主菜单的箭头把任意一方切换为 CPU。真人默认用 <kbd>←</kbd> <kbd>→</kbd> 移动，<kbd>↑</kbd> 跳跃，<kbd>空格</kbd> 射门。悬停在 CPU 上可调节难度。</p>
+      <p><b>单人对战</b>　用主菜单「玩家一」或「玩家二」旁的箭头选择电脑打法。真人默认用 <kbd>←</kbd> <kbd>→</kbd> 移动，<kbd>↑</kbd> 跳跃，<kbd>空格</kbd> 射门。可在「设置 → 键位与名称」改键。</p>
       <table>
-        <caption>V7.0 双人默认键位</caption>
+        <caption>V7.1 双人默认键位</caption>
         <thead><tr><th>操作</th><th>P1 · 左侧</th><th>P2 · 右侧</th></tr></thead>
         <tbody>
           <tr><th>移动</th><td><kbd>A</kbd> <kbd>D</kbd></td><td><kbd>←</kbd> <kbd>→</kbd></td></tr>
@@ -487,9 +506,9 @@
         </tbody>
       </table>
       <p><kbd>Esc</kbd> 暂停，<kbd>Enter</kbd> 继续，<kbd>F11</kbd> 切换全屏。</p>
-      <p>自由赛不限时。想结束比赛时按 <kbd>Esc</kbd>，点「结束本局游戏」。赛后在比赛统计里点进球标记，即可回看和导出视频。</p>
-      <p>主客场模式第二回合默认换边换键。可以分别为两队设置主场，也可以在「设置」里开启客场进球优先。</p>
-      <a class="release-link" href="v7.0.html">查看 V7.0 新玩法与存档迁移说明 <svg class="icon"><use href="#i-out"/></svg></a>
+      <p><b>锦标赛</b>　想快速捧杯，可选 8 队单回合杯赛，连赢三场夺冠。双人各带一队时，独自迎战电脑的一方默认使用单人键位。</p>
+      <p><b>中途保存</b>　在赛事中心返回主菜单即可续赛。正在比赛时退出会判弃赛方 0 比 3 负。</p>
+      <a class="release-link" href="v7.1.html">查看 V7.1 新玩法与存档迁移说明 <svg class="icon"><use href="#i-out"/></svg></a>
       <h3>怎样运行游戏？</h3>
       <p><b>Windows 版</b>　完整解压后双击 EXE，保留同目录的素材文件和文件夹。</p>
       <p><b>代码版</b>　V6、V7 系列推荐 Python 3.11。在解压目录打开终端，先运行 <code>python -m pip install -r requirements.txt</code>，再运行 <code>python Main.py</code>。</p>
