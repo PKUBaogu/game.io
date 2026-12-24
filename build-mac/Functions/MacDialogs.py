@@ -124,7 +124,8 @@ def _dialog(kind, item=None, **options):
         Display.toggle()
     committed = False
     try:
-        with socket.socketpair() as (parent, remote), Connection(parent.detach()) as pipe:
+        parent, remote = socket.socketpair()
+        with parent, remote, Connection(parent.detach()) as pipe:
             cmd += ["--mac-dialog", str(remote.fileno())]
             env = dict(os.environ, SDL_VIDEODRIVER="dummy", SDL_AUDIODRIVER="dummy")
             with subprocess.Popen(cmd, pass_fds=(remote.fileno(),), env=env) as process:
