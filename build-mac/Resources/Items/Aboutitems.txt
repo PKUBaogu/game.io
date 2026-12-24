@@ -1,0 +1,21 @@
+Big Goal – Green makes your opponent's goal taller.|Red makes your goal taller.
+High Jump – Green increases your takeoff speed by 40%.|Red increases your opponent's takeoff speed by 40%.
+Speed Up – Green boosts your acceleration and raises top speed by 60%.|Red boosts your opponent's acceleration and top speed (+60%).
+Power Shot – Green boosts your shot power to 2.5 times normal.|Red boosts your opponent's shot power to 2.5 times normal.
+Big Player – Green makes you bigger.|Red makes your opponent bigger.
+Small Player – Green makes your opponent smaller.|Red makes you smaller.
+Freeze – Green stops your opponent from moving left or right.|Red stops you from moving left or right.
+Injury – Green injures your opponent. No shots, slower runs and lower jumps.|Red injures you. No shots, slower runs and lower jumps.
+Wind – Green blows the ball and both players toward your opponent's goal.|Red blows the ball and both players toward your goal.
+Slope – Green raises your end and goal on a 30° slope.|Red raises your opponent's end and goal on a 30° slope.
+Big Ball – The ball grows larger and is easier to reach.
+Bouncy Ball – Increase bounce by 60% and halve the mass.
+Dull Ball – Reduce bounce by 60% and double the mass.
+Rain – Increase friction and reduce bounce and jumping.
+Slippery – Reduce ground friction by 90%.
+Sandstorm – A sandstorm obscures the pitch for both sides. A Beijing specialty!
+Moonwalk – Play on the Moon with one third of normal gravity.
+Deep Pit – Fall into the pit and sit out for 5". If the ball falls in, it restarts in the air.
+Bad Ground – Step here and suffer an injury. A goal heals you.
+Pond – The first player in the pond takes a penalty. The clock stops until the kick.
+Streaker – A fan runs onto the pitch and disrupts play.

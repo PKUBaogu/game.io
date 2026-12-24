@@ -1,0 +1,605 @@
+{
+  "archive": "50位球员_150张透明头像_320x360.zip",
+  "photos": {
+    "star-01/card-1.png": {
+      "file": "透明头像/01_亚马尔/01_亚马尔_1_正常.png",
+      "sha256": "3b4c45f02d77253628c82b281be6921937fd6d86e852623f404c85f083f1680c"
+    },
+    "star-01/card-2.png": {
+      "file": "透明头像/01_亚马尔/01_亚马尔_2_开心.png",
+      "sha256": "c7991f8c51f9cb547e6e6ea8186e678067b2d96eeca6f212c4fd714921d4cd01"
+    },
+    "star-01/card-3.png": {
+      "file": "透明头像/01_亚马尔/01_亚马尔_3_不开心.png",
+      "sha256": "e50d8d57a437680f6e9ce9d5f994f0b21ff26ab3278563999b14cec2ee819e71"
+    },
+    "star-02/card-1.png": {
+      "file": "透明头像/02_姆巴佩/02_姆巴佩_1_正常.png",
+      "sha256": "6794ea824498d9bf36d5aecd5f50e8646fdde17ded5429b48938dc0f5de42cbb"
+    },
+    "star-02/card-2.png": {
+      "file": "透明头像/02_姆巴佩/02_姆巴佩_2_开心.png",
+      "sha256": "71a6c427422350a4a21db91c6df4d3f89bbde226923e288ab8510e9f9f1e14b7"
+    },
+    "star-02/card-3.png": {
+      "file": "透明头像/02_姆巴佩/02_姆巴佩_3_不开心.png",
+      "sha256": "97534d1c01a6f132375b62b3c5cab81bdca40440bdb8d6741f243deec53c2127"
+    },
+    "star-03/card-1.png": {
+      "file": "透明头像/03_凯恩/03_凯恩_1_正常.png",
+      "sha256": "603c5d4e57ea754f853851e6e0f83fe2300074787392a9fea667aab67a792d72"
+    },
+    "star-03/card-2.png": {
+      "file": "透明头像/03_凯恩/03_凯恩_2_开心.png",
+      "sha256": "9b8c23bb5d985407f4d098f08564e12f0bb4a03b6374125d87f4c1993576f391"
+    },
+    "star-03/card-3.png": {
+      "file": "透明头像/03_凯恩/03_凯恩_3_不开心.png",
+      "sha256": "72f159d3e338d308ba4444bd4899683e84bc3d217f019d05a334799751ccde2b"
+    },
+    "star-04/card-1.png": {
+      "file": "透明头像/04_哈兰德/04_哈兰德_1_正常.png",
+      "sha256": "a8b38761974ae98e1f3749c6e96b5fcd9df40e512c53536271a0bae7bf22891d"
+    },
+    "star-04/card-2.png": {
+      "file": "透明头像/04_哈兰德/04_哈兰德_2_开心.png",
+      "sha256": "2152ebc07a82d49252b2d817bb7a7c47f778ba3519985fb6def4832018d6a1a8"
+    },
+    "star-04/card-3.png": {
+      "file": "透明头像/04_哈兰德/04_哈兰德_3_不开心.png",
+      "sha256": "a484596f40168f4858c5ad9a037450fdffe89e9d97f5bdacf1d578cfb63f1a0f"
+    },
+    "star-05/card-1.png": {
+      "file": "透明头像/05_厄德高/05_厄德高_1_正常.png",
+      "sha256": "81174c7009344977e2a02f1d7265dc11aedd1dd5ba3e04137e9cc3e9ecdcb0dc"
+    },
+    "star-05/card-2.png": {
+      "file": "透明头像/05_厄德高/05_厄德高_2_开心.png",
+      "sha256": "8836ff8180fab2c9cb8c84ad4a12f65c7edfeb1d59267eb9def33cfc204ac8ed"
+    },
+    "star-05/card-3.png": {
+      "file": "透明头像/05_厄德高/05_厄德高_3_不开心.png",
+      "sha256": "6b4433a515d5219ad54c4fce388511514322b358deb9f653cf3913f2acb59d28"
+    },
+    "star-06/card-1.png": {
+      "file": "透明头像/06_登贝莱/06_登贝莱_1_正常.png",
+      "sha256": "46ff6307a32f1f9157313d23608157fec5edf721800ffa6d1444ac0cf3fdeeef"
+    },
+    "star-06/card-2.png": {
+      "file": "透明头像/06_登贝莱/06_登贝莱_2_开心.png",
+      "sha256": "549dd4b9b6ee885e06853da6518237357fd3ada33a8184135f474ba9da52a9ed"
+    },
+    "star-06/card-3.png": {
+      "file": "透明头像/06_登贝莱/06_登贝莱_3_不开心.png",
+      "sha256": "fb381fdb2a6a198ea2421cda8d1c5c732a1df69faf44db060a039753fda93d00"
+    },
+    "star-07/card-1.png": {
+      "file": "透明头像/07_劳塔罗/07_劳塔罗_1_正常.png",
+      "sha256": "7b2f3708388e14aba7457d51f9df2a8614de1d6a07be9874aa02e13f809fd2fc"
+    },
+    "star-07/card-2.png": {
+      "file": "透明头像/07_劳塔罗/07_劳塔罗_2_开心.png",
+      "sha256": "e8047a78a66796b6d00dc7782a8999756f1d98d71d2da9fa8107683c90fbea5b"
+    },
+    "star-07/card-3.png": {
+      "file": "透明头像/07_劳塔罗/07_劳塔罗_3_不开心.png",
+      "sha256": "3d58f2f2e44a90ca872365cbf05fa7c5312321e319ce24bc1be8b3d0cac8d381"
+    },
+    "star-08/card-1.png": {
+      "file": "透明头像/08_阿尔瓦雷斯/08_阿尔瓦雷斯_1_正常.png",
+      "sha256": "3bf1cc2bc2998857090ff8ab7bf0cc695b294d0c522bcca49cfd61d00b873332"
+    },
+    "star-08/card-2.png": {
+      "file": "透明头像/08_阿尔瓦雷斯/08_阿尔瓦雷斯_2_开心.png",
+      "sha256": "d206beed9e9f9d8cafcc5919b02fdd8d3830e5682b2fa851f748e141c8dce559"
+    },
+    "star-08/card-3.png": {
+      "file": "透明头像/08_阿尔瓦雷斯/08_阿尔瓦雷斯_3_不开心.png",
+      "sha256": "6da131f08bb92e0cb592f0583960c4a017eec2a9e4a94d84909ff2ebcdc5f801"
+    },
+    "star-09/card-1.png": {
+      "file": "透明头像/09_萨拉赫/09_萨拉赫_1_正常.png",
+      "sha256": "77041ff3b9c20acdb0ba74ef5dde008c63a6a0c0c65f552587beec0e7ff8e0b7"
+    },
+    "star-09/card-2.png": {
+      "file": "透明头像/09_萨拉赫/09_萨拉赫_2_开心.png",
+      "sha256": "1358252244a61230afa6d012774b02b98dbffa9754f8e6a8870c660cf9cce7ec"
+    },
+    "star-09/card-3.png": {
+      "file": "透明头像/09_萨拉赫/09_萨拉赫_3_不开心.png",
+      "sha256": "746199cf4fd0fc897080473b9d0261d3b07a4dd060724e5381977b58fa472fb4"
+    },
+    "star-10/card-1.png": {
+      "file": "透明头像/10_帕尔默/10_帕尔默_1_正常.png",
+      "sha256": "db1b559a655a894b5caf286c5eaaa7ad029f3544ae8b4e1e88e80350cd6f552f"
+    },
+    "star-10/card-2.png": {
+      "file": "透明头像/10_帕尔默/10_帕尔默_2_开心.png",
+      "sha256": "1e8fda563a245bb971e2669fb018ae823ba96bb83bbf58d6e11ab761a59c74ba"
+    },
+    "star-10/card-3.png": {
+      "file": "透明头像/10_帕尔默/10_帕尔默_3_不开心.png",
+      "sha256": "2105117af0d18cb2bdaa70cf9d7a473bf53e4befbb2e3aa7fc6589cc47118f6c"
+    },
+    "star-11/card-1.png": {
+      "file": "透明头像/11_马奎尔/11_马奎尔_1_正常.png",
+      "sha256": "a08ce24bcc906947315030d3b4017ef247186258bfda6ac1255867dacc7387b1"
+    },
+    "star-11/card-2.png": {
+      "file": "透明头像/11_马奎尔/11_马奎尔_2_开心.png",
+      "sha256": "9a706fdfc32450ca297bd966d0f8f165f124caf5ef38e9119750a176751e5117"
+    },
+    "star-11/card-3.png": {
+      "file": "透明头像/11_马奎尔/11_马奎尔_3_不开心.png",
+      "sha256": "52729d70c9049d7a806472f9ffb0d2e82a7c7ebac85730442a42c7057c177aab"
+    },
+    "star-12/card-1.png": {
+      "file": "透明头像/12_罗伊斯/12_罗伊斯_1_正常.png",
+      "sha256": "1c883e1cc2caff8ce62633d04afe0f7bdd81b0e3949119c280ff7677f1785d6b"
+    },
+    "star-12/card-2.png": {
+      "file": "透明头像/12_罗伊斯/12_罗伊斯_2_开心.png",
+      "sha256": "39670c520b28e826b6da740f70bae89996c9e8fc438af2cb7b0f52a42cad1050"
+    },
+    "star-12/card-3.png": {
+      "file": "透明头像/12_罗伊斯/12_罗伊斯_3_不开心.png",
+      "sha256": "885deb2259eddc194a83a722cece9c52c92e6176888866e17481ecde20399a91"
+    },
+    "star-13/card-1.png": {
+      "file": "透明头像/13_B席/13_B席_1_正常.png",
+      "sha256": "1c55763144a8b0d8303aba7c2e0413ce8399ce822211e7ee682d77484086463f"
+    },
+    "star-13/card-2.png": {
+      "file": "透明头像/13_B席/13_B席_2_开心.png",
+      "sha256": "8f03c6c555ac017d6a7e937c80da1e04a38dd81d5696bc4796f965ae8974404a"
+    },
+    "star-13/card-3.png": {
+      "file": "透明头像/13_B席/13_B席_3_不开心.png",
+      "sha256": "b320a5b807834bcd6b13346ddf1d670e803360d3aab37a2ce35318415c4152b6"
+    },
+    "star-14/card-1.png": {
+      "file": "透明头像/14_佩佩/14_佩佩_1_正常.png",
+      "sha256": "65a8b187afb841f772c58b2999acd994a8e1971d8964f7223b106746921c4455"
+    },
+    "star-14/card-2.png": {
+      "file": "透明头像/14_佩佩/14_佩佩_2_开心.png",
+      "sha256": "f757f8bbe38ea76dc3080b385da07856510c97f5d395e98b2581ba7cec81fb31"
+    },
+    "star-14/card-3.png": {
+      "file": "透明头像/14_佩佩/14_佩佩_3_不开心.png",
+      "sha256": "4e653d3401dd7d865e679b3454d92bafa3b40359efad12ba9951bf12de4f2d88"
+    },
+    "star-15/card-1.png": {
+      "file": "透明头像/15_B费/15_B费_1_正常.png",
+      "sha256": "12bebb133b34346b14a96cab953bd29ccb774311a3039999a9c109ac687ac3a6"
+    },
+    "star-15/card-2.png": {
+      "file": "透明头像/15_B费/15_B费_2_开心.png",
+      "sha256": "d4935b7baa21c88d1ea62e299daee28e68f72aa6dbe41f9d08eb2f160004eade"
+    },
+    "star-15/card-3.png": {
+      "file": "透明头像/15_B费/15_B费_3_不开心.png",
+      "sha256": "ae2f5f3ddb7baa252fccc0b64dcc141cdb284d0ac9cc9664e256492645d7d0c6"
+    },
+    "star-16/card-1.png": {
+      "file": "透明头像/16_卢克曼/16_卢克曼_1_正常.png",
+      "sha256": "ff58392d9e6fa136e4b834eceedc8153573434f71ebb0c7ae9303c4a7fde8888"
+    },
+    "star-16/card-2.png": {
+      "file": "透明头像/16_卢克曼/16_卢克曼_2_开心.png",
+      "sha256": "db4f96893e64560de15b9ec0e8260d939fe808f27b0e3737d9a1a5f6ec90ef7a"
+    },
+    "star-16/card-3.png": {
+      "file": "透明头像/16_卢克曼/16_卢克曼_3_不开心.png",
+      "sha256": "2db811a1f66c02b88aa5ddc54eeab8796e8b67eb09d0eac87c6ac209dc55bfbf"
+    },
+    "star-17/card-1.png": {
+      "file": "透明头像/17_孙兴慜/17_孙兴慜_1_正常.png",
+      "sha256": "ea49e297f4b29803f636a1e5d5307fe6f1fa513968d77a0cfd66f3d29d6b261e"
+    },
+    "star-17/card-2.png": {
+      "file": "透明头像/17_孙兴慜/17_孙兴慜_2_开心.png",
+      "sha256": "3fa522f176bc1e468ebb3a898d1045d8deda4dae62595d373653b2f8409d6088"
+    },
+    "star-17/card-3.png": {
+      "file": "透明头像/17_孙兴慜/17_孙兴慜_3_不开心.png",
+      "sha256": "2ad8292f769b82a5bbdb3426b7e09d3a8e600a8abed37977d8eac7e869789a14"
+    },
+    "star-18/card-1.png": {
+      "file": "透明头像/18_沃特金斯/18_沃特金斯_1_正常.png",
+      "sha256": "1621f4e2c5c9c1018942a7e855eb3c649299e418faaa8ce83e83acc9c86207b5"
+    },
+    "star-18/card-2.png": {
+      "file": "透明头像/18_沃特金斯/18_沃特金斯_2_开心.png",
+      "sha256": "32cb10c471f47c5bb004bd3901d9c7d7c77f75e7df8bfef5c2e210b9d01bf065"
+    },
+    "star-18/card-3.png": {
+      "file": "透明头像/18_沃特金斯/18_沃特金斯_3_不开心.png",
+      "sha256": "2ae0279e635f74b97b9fbf2a5a466c621eb3a9c4790100fce2ced609dac45f40"
+    },
+    "star-19/card-1.png": {
+      "file": "透明头像/19_罗德里/19_罗德里_1_正常.png",
+      "sha256": "8af63511ce16da73103ff9b686ccda9a8ae017e44c303d9943bfcf724ec3a8fa"
+    },
+    "star-19/card-2.png": {
+      "file": "透明头像/19_罗德里/19_罗德里_2_开心.png",
+      "sha256": "fc47b63398c13691d1bfcc05869e43bbc80994445f50e898c749e3c22653a9e5"
+    },
+    "star-19/card-3.png": {
+      "file": "透明头像/19_罗德里/19_罗德里_3_不开心.png",
+      "sha256": "60bc76a94c35e7b699f8a4322c0036d517c5fb795146fb4c755dec1c0aa24f37"
+    },
+    "star-20/card-1.png": {
+      "file": "透明头像/20_赫苏斯·纳瓦斯/20_赫苏斯·纳瓦斯_1_正常.png",
+      "sha256": "401dd1f1666368e861fe326160d28ae3bcf790d995274354fc530d6f1101a8b3"
+    },
+    "star-20/card-2.png": {
+      "file": "透明头像/20_赫苏斯·纳瓦斯/20_赫苏斯·纳瓦斯_2_开心.png",
+      "sha256": "2b22d87525dcd6c3810362f21ee8f0d143e5d277c7db3ee54d5011a94fb8e3f0"
+    },
+    "star-20/card-3.png": {
+      "file": "透明头像/20_赫苏斯·纳瓦斯/20_赫苏斯·纳瓦斯_3_不开心.png",
+      "sha256": "99664a36c54b076c2dee7ca421c49a4793ec8f21e9479acde6f0026c4b108387"
+    },
+    "star-21/card-1.png": {
+      "file": "透明头像/21_本泽马/21_本泽马_1_正常.png",
+      "sha256": "f16d034679c7a9bde5f6b49a00e7d99d8e5a5949fe9db348adf446d4bf2fc09f"
+    },
+    "star-21/card-2.png": {
+      "file": "透明头像/21_本泽马/21_本泽马_2_开心.png",
+      "sha256": "7f1632dfb07a2bb016d3eb9a0f32297155f2b3486a715a48fa42a9fa382b0ad8"
+    },
+    "star-21/card-3.png": {
+      "file": "透明头像/21_本泽马/21_本泽马_3_不开心.png",
+      "sha256": "6f7c4363184c0b310a383baf8f857ff49c0633a1100978bca5dd857dcbcd2fc9"
+    },
+    "star-22/card-1.png": {
+      "file": "透明头像/22_布冯/22_布冯_1_正常.png",
+      "sha256": "942e2e2c811632b2b922788526a68a303648e0643a25e1527c62e61be6ccc885"
+    },
+    "star-22/card-2.png": {
+      "file": "透明头像/22_布冯/22_布冯_2_开心.png",
+      "sha256": "fd3f865feca76d706ed7efad0bf7bfa186a8c410c73467443836d920b43b7439"
+    },
+    "star-22/card-3.png": {
+      "file": "透明头像/22_布冯/22_布冯_3_不开心.png",
+      "sha256": "f0ce66f86bdbf2948b26a4d01ec522f6ac4e2231a3c56472068a7406be58f0c7"
+    },
+    "star-23/card-1.png": {
+      "file": "透明头像/23_卡卡/23_卡卡_1_正常.png",
+      "sha256": "30551f71098aa00b3beeae444a080932e7ea447f4c051e5045fd3a649eccab03"
+    },
+    "star-23/card-2.png": {
+      "file": "透明头像/23_卡卡/23_卡卡_2_开心.png",
+      "sha256": "d9e1720f4354d38b3cf7dba0f96af78aca7592c7ea01650bf87e5c2030951ba4"
+    },
+    "star-23/card-3.png": {
+      "file": "透明头像/23_卡卡/23_卡卡_3_不开心.png",
+      "sha256": "81f98415fd9e8d66d7b269b8052f23d770cdaf5005a01d0ba861fcdf74f3392c"
+    },
+    "star-24/card-1.png": {
+      "file": "透明头像/24_弗朗基·德容/24_弗朗基·德容_1_正常.png",
+      "sha256": "3985782e8ff6f57efb0d3020a642a19640c69b9d2ac7ef796dd8b866f0af9265"
+    },
+    "star-24/card-2.png": {
+      "file": "透明头像/24_弗朗基·德容/24_弗朗基·德容_2_开心.png",
+      "sha256": "f98e4225e99ff1cdda78b1d94077ccf2f4d22f78a9bc3a917dc9e4465715f801"
+    },
+    "star-24/card-3.png": {
+      "file": "透明头像/24_弗朗基·德容/24_弗朗基·德容_3_不开心.png",
+      "sha256": "7dfeaabe9b6f703c51192df0fcac2dc1cb76384f75154cfb0ed554c2f61d90c8"
+    },
+    "star-25/card-1.png": {
+      "file": "透明头像/25_武磊/25_武磊_1_正常.png",
+      "sha256": "860dd996dfbb4af533305d8fda734fb3f2e19625577377a752c3d4756f7879c5"
+    },
+    "star-25/card-2.png": {
+      "file": "透明头像/25_武磊/25_武磊_2_开心.png",
+      "sha256": "9cb9dafca0c8a71dd4125e0e1f09ef426308c2375aca09bba9344723c5e99201"
+    },
+    "star-25/card-3.png": {
+      "file": "透明头像/25_武磊/25_武磊_3_不开心.png",
+      "sha256": "ead03d6347a8666a55a6876ef68e0cffcc41d289ba273e81135c7fa777465f57"
+    },
+    "star-26/card-1.png": {
+      "file": "透明头像/26_齐达内/26_齐达内_1_正常.png",
+      "sha256": "f6bb170dc73cbb8d043ed5f26d0bfd4de0c7a13d7ee878b57ad3ba2c87db3a4b"
+    },
+    "star-26/card-2.png": {
+      "file": "透明头像/26_齐达内/26_齐达内_2_开心.png",
+      "sha256": "0b6b57f7160ee7857497c869b696664b73baef99626e0014ad600d0e84fdd40c"
+    },
+    "star-26/card-3.png": {
+      "file": "透明头像/26_齐达内/26_齐达内_3_不开心.png",
+      "sha256": "ca2d9bbe55e04e0da63b4f7ba5ded2619b69fb30efa499a40bdc61749aaa1a97"
+    },
+    "star-27/card-1.png": {
+      "file": "透明头像/27_霍伊伦/27_霍伊伦_1_正常.png",
+      "sha256": "815110809ebce7f2390e593c911595d8d13ffb9b98997baa236b4634d6c0135d"
+    },
+    "star-27/card-2.png": {
+      "file": "透明头像/27_霍伊伦/27_霍伊伦_2_开心.png",
+      "sha256": "ebdf293092a47a78551e102e112cf0d870de3e9e9ce7074f7b59975f0c93fb41"
+    },
+    "star-27/card-3.png": {
+      "file": "透明头像/27_霍伊伦/27_霍伊伦_3_不开心.png",
+      "sha256": "9c8128f2119eb0f3687b012e87cfcc15ac54961c05024984e00293284ddb4308"
+    },
+    "star-28/card-1.png": {
+      "file": "透明头像/28_莱万多夫斯基/28_莱万多夫斯基_1_正常.png",
+      "sha256": "4b26757516f45696030ba59edd0aa7b22ee039515f7e70b3074c858aa198c22c"
+    },
+    "star-28/card-2.png": {
+      "file": "透明头像/28_莱万多夫斯基/28_莱万多夫斯基_2_开心.png",
+      "sha256": "f87c5de7374554add84bbfe317464d6e71d9ff709f49a972b19f6720bad85983"
+    },
+    "star-28/card-3.png": {
+      "file": "透明头像/28_莱万多夫斯基/28_莱万多夫斯基_3_不开心.png",
+      "sha256": "68e284209e18ed71132f5d7ca8e0119d68614ab6385fbb3a0f32a51555075ee5"
+    },
+    "star-29/card-1.png": {
+      "file": "透明头像/29_莫德里奇/29_莫德里奇_1_正常.png",
+      "sha256": "b2ad18572534dd2b3bb8b6dee45bc6bd931751208c98f7f640a8b92c3fdad706"
+    },
+    "star-29/card-2.png": {
+      "file": "透明头像/29_莫德里奇/29_莫德里奇_2_开心.png",
+      "sha256": "9347f648500d3e00fe05ecf8121eb4edd7b515c964d03220b2ca6a875809ffbf"
+    },
+    "star-29/card-3.png": {
+      "file": "透明头像/29_莫德里奇/29_莫德里奇_3_不开心.png",
+      "sha256": "9307fad5dd3e381647557f6e27c39840dd4210d679184699e10b637cd028393d"
+    },
+    "star-30/card-1.png": {
+      "file": "透明头像/30_瑟罗特/30_瑟罗特_1_正常.png",
+      "sha256": "de97e7793b1ac455847fe5af00936e8891e7708a2888acc317117adf5405bd6f"
+    },
+    "star-30/card-2.png": {
+      "file": "透明头像/30_瑟罗特/30_瑟罗特_2_开心.png",
+      "sha256": "481280460adc2385320deac01f6b2026b57b517710a4672f047da2892e4488a2"
+    },
+    "star-30/card-3.png": {
+      "file": "透明头像/30_瑟罗特/30_瑟罗特_3_不开心.png",
+      "sha256": "853c63cb4ca2368e6db769f8a6fb196fc37598b7bb926e0ce5687715bf76fff1"
+    },
+    "star-31/card-1.png": {
+      "file": "透明头像/31_罗本/31_罗本_1_正常.png",
+      "sha256": "f709453ab7cc652eb74978204fab98f656e37a0e59a631456c3afc902b8c98fc"
+    },
+    "star-31/card-2.png": {
+      "file": "透明头像/31_罗本/31_罗本_2_开心.png",
+      "sha256": "97cbb88eba87426b5dbeb8c45fe52cd4c3d16843c58ce01c0e7c5a3af3a3a0fa"
+    },
+    "star-31/card-3.png": {
+      "file": "透明头像/31_罗本/31_罗本_3_不开心.png",
+      "sha256": "b090deb710fbb5213da8fba1073bfd9ebbb5d32c1d8a4b64d2baf62dedf217db"
+    },
+    "star-32/card-1.png": {
+      "file": "透明头像/32_范佩西/32_范佩西_1_正常.png",
+      "sha256": "47f0576123fdc4541d002ccb3f1dec7fc2c115fa046d01c915363c182f4cec49"
+    },
+    "star-32/card-2.png": {
+      "file": "透明头像/32_范佩西/32_范佩西_2_开心.png",
+      "sha256": "afaf55a57bee4ce21e3242dbf3158cc0297cb4dc8341673ae9a461b01fd87354"
+    },
+    "star-32/card-3.png": {
+      "file": "透明头像/32_范佩西/32_范佩西_3_不开心.png",
+      "sha256": "0b8e7ef3ee6daef998f76c3fba778ada2fc53e8dc57e96096bb32b99dd5a491e"
+    },
+    "star-33/card-1.png": {
+      "file": "透明头像/33_阿扎尔/33_阿扎尔_1_正常.png",
+      "sha256": "9a8fb355661cf72fe055b76ab315f84b5d397af55c5cddaa1bdf9efc29cbc58e"
+    },
+    "star-33/card-2.png": {
+      "file": "透明头像/33_阿扎尔/33_阿扎尔_2_开心.png",
+      "sha256": "f12d827fd7f7b21da7ad646be477afb5c34b5f364085b32c3dbfabd63f61ceac"
+    },
+    "star-33/card-3.png": {
+      "file": "透明头像/33_阿扎尔/33_阿扎尔_3_不开心.png",
+      "sha256": "5a035754e5d93f62ae255fdecaf8373ca92fd06310e65c3db5a37b27df7bdb40"
+    },
+    "star-34/card-1.png": {
+      "file": "透明头像/34_麦卡利斯特/34_麦卡利斯特_1_正常.png",
+      "sha256": "88fedc85ada29f9116ca74a94abb3127bca8f1d49ff12c7dbf38f0c8a8536819"
+    },
+    "star-34/card-2.png": {
+      "file": "透明头像/34_麦卡利斯特/34_麦卡利斯特_2_开心.png",
+      "sha256": "a05ddf4069929ccbdd0dbfe6b884e05ee81bbd965f89db771fa1ba99a11b3b57"
+    },
+    "star-34/card-3.png": {
+      "file": "透明头像/34_麦卡利斯特/34_麦卡利斯特_3_不开心.png",
+      "sha256": "5a32e5c0bea89cf94097b10b30121e50520899be4eb61620e6bd5980e38cddd6"
+    },
+    "star-35/card-1.png": {
+      "file": "透明头像/35_克洛泽/35_克洛泽_1_正常.png",
+      "sha256": "da9570b5a00c21ceeae6626e5e994193ea25cf9e57cf0a836a6edbb164023a2d"
+    },
+    "star-35/card-2.png": {
+      "file": "透明头像/35_克洛泽/35_克洛泽_2_开心.png",
+      "sha256": "c0382961445c208a5fad6572a063fdb0d08d81275473e2c40261261b6a5fbc8d"
+    },
+    "star-35/card-3.png": {
+      "file": "透明头像/35_克洛泽/35_克洛泽_3_不开心.png",
+      "sha256": "0860de0bb31525e607d10a7ab995733d6571a26ebbac596d974b24cbd587e2c3"
+    },
+    "star-36/card-1.png": {
+      "file": "透明头像/36_托蒂/36_托蒂_1_正常.png",
+      "sha256": "9cf15b82750c5459128c59972fca4d181161cd6521ec3f5571e310ddae7ce868"
+    },
+    "star-36/card-2.png": {
+      "file": "透明头像/36_托蒂/36_托蒂_2_开心.png",
+      "sha256": "5d2a9b44c3a11e791b99ab2ebac62df29fc185616e86aa73779c8fc3598296a7"
+    },
+    "star-36/card-3.png": {
+      "file": "透明头像/36_托蒂/36_托蒂_3_不开心.png",
+      "sha256": "43ec9fb6ad2ccd29798bff1e609791822d85d0c5788f8e4ac9d90499711bd0ed"
+    },
+    "star-37/card-1.png": {
+      "file": "透明头像/37_德布劳内/37_德布劳内_1_正常.png",
+      "sha256": "4a4aaa22153a50e53e5aab4f3e2d229b0170baebc8b6321f94f3c64c1dc9ff5b"
+    },
+    "star-37/card-2.png": {
+      "file": "透明头像/37_德布劳内/37_德布劳内_2_开心.png",
+      "sha256": "8ed39cd5c25c2dfd391be264382f8b69d724c0b47267e2389c9a668654ea5b19"
+    },
+    "star-37/card-3.png": {
+      "file": "透明头像/37_德布劳内/37_德布劳内_3_不开心.png",
+      "sha256": "7b7dc2b5b7f59bec3f6a9bd88530b1ea3f35e4919c2f54a0ec2fc0b93a0679ca"
+    },
+    "star-38/card-1.png": {
+      "file": "透明头像/38_大卫·比利亚/38_大卫·比利亚_1_正常.png",
+      "sha256": "8758cb5e7976a60b119b11ba212dad032f685bca59695a74ea9e60e53fad3ef7"
+    },
+    "star-38/card-2.png": {
+      "file": "透明头像/38_大卫·比利亚/38_大卫·比利亚_2_开心.png",
+      "sha256": "118731e631b6615648fa9329e697373ae3f6bf8b022a14cf6f99113b2e561e4c"
+    },
+    "star-38/card-3.png": {
+      "file": "透明头像/38_大卫·比利亚/38_大卫·比利亚_3_不开心.png",
+      "sha256": "400e59dccfad1601915b55f31e295c771c1bb2f3a59abda0bd60b83bfd7f6b89"
+    },
+    "star-39/card-1.png": {
+      "file": "透明头像/39_奥亚萨瓦尔/39_奥亚萨瓦尔_1_正常.png",
+      "sha256": "2436c2c09378c6e839e21a7408e083c359f903d94691d69950db7e96cff6904a"
+    },
+    "star-39/card-2.png": {
+      "file": "透明头像/39_奥亚萨瓦尔/39_奥亚萨瓦尔_2_开心.png",
+      "sha256": "72f446ff9ee22a00ca08e86478f435795618a16a703b7dbf4305a5c8fffea9ac"
+    },
+    "star-39/card-3.png": {
+      "file": "透明头像/39_奥亚萨瓦尔/39_奥亚萨瓦尔_3_不开心.png",
+      "sha256": "8843987abd14cea43a3c0dc2230289d1a603d917858f063c10a829fd206e5115"
+    },
+    "star-40/card-1.png": {
+      "file": "透明头像/40_皮克福德/40_皮克福德_1_正常.png",
+      "sha256": "ef26c23e1846be59060841b03e25ba4416dfeec87695bbf170b10d4891f2c069"
+    },
+    "star-40/card-2.png": {
+      "file": "透明头像/40_皮克福德/40_皮克福德_2_开心.png",
+      "sha256": "5c17d0173ae7428544c2aef9c19a1a08442272b436325711c94e49540519d216"
+    },
+    "star-40/card-3.png": {
+      "file": "透明头像/40_皮克福德/40_皮克福德_3_不开心.png",
+      "sha256": "c987d33049df8c82cdf8d33c96119f1d10fe66c8e9c794e95e362d12c5088565"
+    },
+    "star-41/card-1.png": {
+      "file": "透明头像/41_赖斯/41_赖斯_1_正常.png",
+      "sha256": "1cdb192d462f9c498d807729dccc03e75ed53f809a18152a331f47553779ef24"
+    },
+    "star-41/card-2.png": {
+      "file": "透明头像/41_赖斯/41_赖斯_2_开心.png",
+      "sha256": "12d69a63e66578d1cf8f07f73ed00ec8cf24e9fd2f3c4ce70ee9b2c404a83590"
+    },
+    "star-41/card-3.png": {
+      "file": "透明头像/41_赖斯/41_赖斯_3_不开心.png",
+      "sha256": "3b3c42c76ccd62364b4867c5cf6ca98bb7a03921277ff58899682a691731a205"
+    },
+    "star-42/card-1.png": {
+      "file": "透明头像/42_梅西/42_梅西_1_正常.png",
+      "sha256": "cf2a5c7a0232f4720c45eaf83e9d28e6f980d68121736c3bc14a1d54bbfbc8e4"
+    },
+    "star-42/card-2.png": {
+      "file": "透明头像/42_梅西/42_梅西_2_开心.png",
+      "sha256": "4ae1cb792973e17e61f5f4b650af34796ac0f7df342d817140b3cbf300989c5f"
+    },
+    "star-42/card-3.png": {
+      "file": "透明头像/42_梅西/42_梅西_3_不开心.png",
+      "sha256": "c5cb6a853fb8ed8dd77096115e9404f4ea774361890c74bbee3929618757c0c1"
+    },
+    "star-43/card-1.png": {
+      "file": "透明头像/43_C罗/43_C罗_1_正常.png",
+      "sha256": "7cd5867cbcfbb1df898e578061a4b0afbce09bb76a71317e1fe7381d29c796e2"
+    },
+    "star-43/card-2.png": {
+      "file": "透明头像/43_C罗/43_C罗_2_开心.png",
+      "sha256": "558924d3113f081b0e47660152b6aad1d7b043d12e7b73ea52d853db5fba3461"
+    },
+    "star-43/card-3.png": {
+      "file": "透明头像/43_C罗/43_C罗_3_不开心.png",
+      "sha256": "9fdfb87001757978beb5b1f3303e4358be72f9fa359c8d1438d6d63f50c7b3eb"
+    },
+    "star-44/card-1.png": {
+      "file": "透明头像/44_内马尔/44_内马尔_1_正常.png",
+      "sha256": "f55a0f885f76b01fc605848ccfe2bd16caf26e4b0c50912ecaab0a89036a4fe2"
+    },
+    "star-44/card-2.png": {
+      "file": "透明头像/44_内马尔/44_内马尔_2_开心.png",
+      "sha256": "8775c74547d0eeceb6cff6a6033282fc7c4acd081d1c4ed5fc1b767b71321846"
+    },
+    "star-44/card-3.png": {
+      "file": "透明头像/44_内马尔/44_内马尔_3_不开心.png",
+      "sha256": "da21adf588a488127c0114096f86127cad560edf8e1d720c1ed4787282d74c6a"
+    },
+    "star-45/card-1.png": {
+      "file": "透明头像/45_范戴克/45_范戴克_1_正常.png",
+      "sha256": "3c3c33be2b16d5c326e1b511c7b9d4271347047b0b60b758a0315ff72f81dae8"
+    },
+    "star-45/card-2.png": {
+      "file": "透明头像/45_范戴克/45_范戴克_2_开心.png",
+      "sha256": "8d3c9b84bba6b2c3be0248cb36bd8f7521b5e3fa3cb37a4ea71e9ecb13ce4673"
+    },
+    "star-45/card-3.png": {
+      "file": "透明头像/45_范戴克/45_范戴克_3_不开心.png",
+      "sha256": "06503ee64b8bea157ed323d55a9854fb1d7186e9d59e9bd1e132bd47079e0c6c"
+    },
+    "star-46/card-1.png": {
+      "file": "透明头像/46_阿尔特塔/46_阿尔特塔_1_正常.png",
+      "sha256": "ee19a13fe71320f7573dd3a8ec554a9842f8071dd155fec5dfba5a84d567d05b"
+    },
+    "star-46/card-2.png": {
+      "file": "透明头像/46_阿尔特塔/46_阿尔特塔_2_开心.png",
+      "sha256": "125b3171a45c91b0b177ad53a8ee1ff81df728a8d375925f98888557495190d7"
+    },
+    "star-46/card-3.png": {
+      "file": "透明头像/46_阿尔特塔/46_阿尔特塔_3_不开心.png",
+      "sha256": "727fcfbfacbf97add377aa3f15d71b32b331a85bbd982f05356ffe6e84529c88"
+    },
+    "star-47/card-1.png": {
+      "file": "透明头像/47_奥斯梅恩/47_奥斯梅恩_1_正常.png",
+      "sha256": "bb720b6a34c0f4d78247c610fe1c808897194beb32305194dddee878c8177682"
+    },
+    "star-47/card-2.png": {
+      "file": "透明头像/47_奥斯梅恩/47_奥斯梅恩_2_开心.png",
+      "sha256": "3cf275ae2816c2e8813f02829235042a3c46d9ae02493896aeec10e25bf01f42"
+    },
+    "star-47/card-3.png": {
+      "file": "透明头像/47_奥斯梅恩/47_奥斯梅恩_3_不开心.png",
+      "sha256": "c69ab72ca3f43f631a8ab34ed3dd34bee4325b601192d237d2c51768c730e38c"
+    },
+    "star-48/card-1.png": {
+      "file": "透明头像/48_哲科/48_哲科_1_正常.png",
+      "sha256": "6bd7361dcd62a51efb38ce3c7e45b631958a1e5b9c9836886050a1f23fdc47e6"
+    },
+    "star-48/card-2.png": {
+      "file": "透明头像/48_哲科/48_哲科_2_开心.png",
+      "sha256": "f9fa9f0faf77fa0cea1b7283f2a47e35550011ea0ad80970d5337ec63f239c17"
+    },
+    "star-48/card-3.png": {
+      "file": "透明头像/48_哲科/48_哲科_3_不开心.png",
+      "sha256": "ebf476df13d6335ef16fadd55130f91a914250355532d222588da2042ee12ca6"
+    },
+    "star-49/card-1.png": {
+      "file": "透明头像/49_维尼修斯/49_维尼修斯_1_正常.png",
+      "sha256": "f1c8dc7d09b66faa238670fe770e7f27a1b8e8cc4a5f17eeda152d5cae09d321"
+    },
+    "star-49/card-2.png": {
+      "file": "透明头像/49_维尼修斯/49_维尼修斯_2_开心.png",
+      "sha256": "de3dd5cbaae9a8f214ce92800c6710617746f51724e4a73541e07b5a7ecf77de"
+    },
+    "star-49/card-3.png": {
+      "file": "透明头像/49_维尼修斯/49_维尼修斯_3_不开心.png",
+      "sha256": "ec4bc3696e45a28831d09963b5df1bc2d9e51bda86bbc79caaf615d02b76b87e"
+    },
+    "star-50/card-1.png": {
+      "file": "透明头像/50_夸雷斯马/50_夸雷斯马_1_正常.png",
+      "sha256": "52dfb5697535199ff1a157cbf94ec59f1b779302d72ff5a94f801c2ecd34f1f1"
+    },
+    "star-50/card-2.png": {
+      "file": "透明头像/50_夸雷斯马/50_夸雷斯马_2_开心.png",
+      "sha256": "94f6df77df3b64f578ece92307cae6fd1b99f677cf599281c6ffeeb286fcb44d"
+    },
+    "star-50/card-3.png": {
+      "file": "透明头像/50_夸雷斯马/50_夸雷斯马_3_不开心.png",
+      "sha256": "983c6a93b23a565622706c5aa4ba44ee1fc6869c8517bdb7caf49c1dbb0b9b08"
+    }
+  }
+}
