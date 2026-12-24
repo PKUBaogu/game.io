@@ -6,8 +6,17 @@ const viewer = get('#viewer');
 const player = viewer.querySelector('video');
 const guide = get('#guide');
 const filter = get('#filter');
+const search = get('#search');
 const sort = get('#sort');
 const nav = [...document.querySelectorAll('nav a.nav-link')];
+const normalize = text => text.normalize('NFKC').toLowerCase();
+const searchable = new Map(cards.map(card => [card, normalize([
+  card.querySelector('h3').textContent,
+  card.querySelector('time').textContent,
+  card.querySelector('.info').textContent,
+  card.dataset.keywords || '',
+  ...[...card.querySelectorAll('.links a')].map(a => a.title + ' ' + a.textContent)
+].join(' '))]));
 let current = null;
 
 function stopPreview() {
@@ -50,11 +59,21 @@ function showVersion(card, watch) {
     const notes = info.querySelector('.release-link');
     if (notes) {
       const link = notes.cloneNode(true);
-      link.firstChild.textContent = '从 V7.0 升级 · 迁移存档与设置 ';
+      link.firstChild.textContent = '从 V' + cards[cards.indexOf(card) + 1].dataset.version + ' 升级 · 迁移存档与设置 ';
       body.append(link);
     }
   }
   body.append(card.querySelector('.links').cloneNode(true));
+  if (card.querySelector('.mac')) {
+    const help = guide.querySelector('.mac-help').cloneNode(true);
+    if (watch) {
+      const link = info.querySelector('.release-link').cloneNode(true);
+      link.firstChild.textContent = '安装与迁移说明 ';
+      link.removeAttribute('aria-label');
+      help.replaceChildren('Mac 版未经 Apple 公证。', link);
+    }
+    body.append(help);
+  }
   player.hidden = !watch;
   if (watch) {
     player.poster = card.querySelector('.preview img').src;
@@ -125,14 +144,24 @@ viewer.addEventListener('close', () => {
 function updateCards() {
   stopPreview();
   const items = sort.value === 'asc' ? [...cards].reverse() : cards;
+  const terms = normalize(search.value.trim()).split(/\s+/);
   let count = 0;
   for (const card of items) {
-    card.hidden = filter.value !== 'all' && card.dataset.version.split('.')[0] !== filter.value;
+    const inSeries = filter.value === 'all' || card.dataset.version.split('.')[0] === filter.value;
+    card.hidden = !inSeries || !terms.every(term => searchable.get(card).includes(term));
     if (!card.hidden) count++;
   }
-  grid.replaceChildren(...items);
+  if (grid.firstElementChild !== items[0]) grid.replaceChildren(...items);
   get('.count').textContent = count;
+  get('.empty').hidden = count !== 0;
 }
+search.addEventListener('input', updateCards);
+get('#reset-filter').addEventListener('click', () => {
+  search.value = '';
+  filter.value = 'all';
+  updateCards();
+  search.focus();
+});
 filter.addEventListener('change', updateCards);
 sort.addEventListener('change', updateCards);
 window.addEventListener('pageshow', updateCards);

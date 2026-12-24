@@ -4,10 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>大头足球 BigHead · DJ YuQirui 的游戏厅</title>
-  <meta name="description" content="DJ YuQirui 的足球小游戏《大头足球》。观看 20 个版本的对战实录，下载 V1.0 至 V7.1 的 Windows EXE 或 Python 代码版。">
+  <meta name="description" content="观看《大头足球》V1.0 至 V7.2 共 21 个版本的对战实录，下载 Windows 版或 Python 源码。V7.2 欧冠版还支持 Apple 芯片和 Intel 芯片的 Mac。">
   <meta name="theme-color" content="#fffdf6">
   <meta property="og:title" content="大头足球 · YuQirui 的游戏厅">
-  <meta property="og:description" content="一块键盘，两颗大头。从 V1.0 到 V7.1，挑一版开赛！">
+  <meta property="og:description" content="从 V1.0 到 V7.2，挑一版开赛！欧冠版新增 50 家俱乐部，还可在 Mac 上对战。">
   <meta property="og:image" content="https://pkubaogu.github.io/game.io/assets/stadium.png">
   <link rel="icon" href="assets/pad.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
@@ -24,6 +24,8 @@
     <symbol id="i-sort" viewBox="0 0 24 24"><path d="M7 4v16m-4-4 4 4 4-4m2-11h8m-8 5h6m-6 5h4"/></symbol>
     <symbol id="i-pointer" viewBox="0 0 24 24"><path d="m8 8 5 14 2-6 6-2ZM3 3l1.5 1.5M9 1v2M1 9h2m0 6 1.5-1.5m9-9L15 3"/></symbol>
     <symbol id="i-code" viewBox="0 0 24 24"><path d="m6 6-5 6 5 6m12 0 5-6-5-6m-4-3-4 18"/></symbol>
+    <symbol id="i-mac" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M1 20h22M10 14h4"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
     <symbol id="i-windows" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M1 4 10 2.75V11H1ZM12 2.5 23 1v10H12ZM1 13h9v8.25L1 20ZM12 13h11v10l-11-1.5Z"/></symbol>
     <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
     <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 21V3m-7 7 7-7 7 7"/></symbol>
@@ -53,9 +55,9 @@
           <h1 id="title"><img src="assets/title.svg" width="472" height="148" alt="大头足球"></h1>
           <svg class="spark one" aria-hidden="true"><use href="#i-spark"/></svg>
           <svg class="spark two" aria-hidden="true"><use href="#i-spark"/></svg>
-          <p>和朋友各带一队，争夺冠军！</p>
+          <p>和朋友各带一队，向欧冠奖杯发起挑战！</p>
           <div class="hero-actions">
-            <a class="btn primary" href="#v7.1" id="get-latest" aria-haspopup="dialog"><svg class="icon"><use href="#i-download"/></svg>下载最新版 <b>V7.1</b></a>
+            <a class="btn primary" href="#v7.2" id="get-latest" aria-haspopup="dialog"><svg class="icon"><use href="#i-download"/></svg>下载最新版 <b>V7.2</b></a>
             <button class="btn secondary" type="button" id="watch" aria-haspopup="dialog"><svg class="icon"><use href="#i-play"/></svg>观看对战</button>
           </div>
         </div>
@@ -66,10 +68,14 @@
         <div class="section-title">
           <img src="assets/cup.svg" alt="" width="34" height="34">
           <h2 id="versions-heading">版本下载</h2>
-          <span class="count" aria-live="polite">20</span>
+          <span class="count" aria-live="polite">21</span>
         </div>
         <div class="controls">
           <span class="hint"><svg class="icon"><use href="#i-pointer"/></svg>悬停卡片，预览对战</span>
+          <label class="search">
+            <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+            <input id="search" type="search" aria-label="搜索版本或玩法" placeholder="版本或玩法" autocomplete="off" spellcheck="false">
+          </label>
           <label class="select">
             <select id="filter" aria-label="筛选版本">
               <option value="all">全部版本</option>
@@ -90,10 +96,34 @@
           </label>
         </div>
       </div>
+      <div class="empty" hidden>
+        <p>没有找到匹配的版本。</p><button type="button" id="reset-filter">查看全部版本</button>
+      </div>
       <div class="grid">
+      <article class="card" id="v7.2" data-version="7.2" aria-labelledby="name-7.2" data-keywords="欧洲冠军联赛 Champions League UEFA UCL 苹果 芯片 arm64 x86_64 macOS 利物浦 皇马 皇家马德里">
+        <div class="card-title">
+          <h3 id="name-7.2">V7.2</h3><span class="latest">最新</span>
+          <time datetime="2026-12-25" title="构建日期">2026.12.25</time>
+        </div>
+        <button type="button" class="preview" aria-label="放大观看 V7.2 欧冠决赛" aria-haspopup="dialog">
+          <img src="media/v7.2.webp" loading="eager" alt="大头足球 V7.2 欧冠决赛，利物浦对阵皇家马德里" width="1050" height="750">
+          <video muted playsinline loop preload="none" data-src="media/v7.2.mp4" aria-hidden="true"></video>
+          <span class="duration"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg> 0:10</span>
+        </button>
+        <div class="info">
+          <h4>欧冠版<a class="release-link" href="v7.2.html" aria-label="查看从 V7.1 到 V7.2 的升级说明">升级说明 <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a></h4>
+          <p>从 50 家俱乐部中选队，闯过瑞士轮和淘汰赛。经典、黑马、狂野三种模式任选。</p>
+        </div>
+        <div class="links platforms">
+          <a class="btn win" download href="https://github.com/PKUBaogu/game.io/releases/download/v7.2/BigHeadV7.2-windows.zip" title="Windows 64 位 EXE · ZIP" aria-label="下载 V7.2 Windows EXE 版"><svg class="icon" aria-hidden="true"><use href="#i-windows"/></svg> EXE 版<svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></a>
+          <a class="btn code" download href="https://github.com/PKUBaogu/game.io/releases/download/v7.2/BigHeadV7.2-source.zip" title="Python 源代码 · ZIP" aria-label="下载 V7.2 代码版"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg> 代码版<svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></a>
+          <a class="btn mac arm64" download href="https://github.com/PKUBaogu/game.io/releases/download/v7.2/BigHeadV7.2-macOS-arm64.zip" title="macOS · Apple 芯片 · 尚未经过 Apple 公证" aria-label="下载 V7.2 Mac 版，适用 Apple 芯片，未经 Apple 公证"><svg class="icon" aria-hidden="true"><use href="#i-mac"/></svg> Mac · Apple 芯片</a>
+          <a class="btn mac intel" download href="https://github.com/PKUBaogu/game.io/releases/download/v7.2/BigHeadV7.2-macOS-intel.zip" title="macOS · Intel · 尚未经过 Apple 公证" aria-label="下载 V7.2 Mac 版，适用 Intel 芯片，未经 Apple 公证"><svg class="icon" aria-hidden="true"><use href="#i-mac"/></svg> Mac · Intel</a>
+        </div>
+      </article>
       <article class="card" id="v7.1" data-version="7.1" aria-labelledby="name-7.1">
         <div class="card-title">
-          <h3 id="name-7.1">V7.1</h3><span class="latest">最新</span>
+          <h3 id="name-7.1">V7.1</h3>
           <time datetime="2026-12-24" title="构建日期">2026.12.24</time>
         </div>
         <button type="button" class="preview" aria-label="放大观看 V7.1 对战" aria-haspopup="dialog">
@@ -497,7 +527,7 @@
     <div class="guide-content">
       <p><b>单人对战</b>　用主菜单「玩家一」或「玩家二」旁的箭头选择电脑打法。真人默认用 <kbd>←</kbd> <kbd>→</kbd> 移动，<kbd>↑</kbd> 跳跃，<kbd>空格</kbd> 射门。可在「设置 → 键位与名称」改键。</p>
       <table>
-        <caption>V7.1 双人默认键位</caption>
+        <caption>V7.2 双人默认键位</caption>
         <thead><tr><th>操作</th><th>P1 · 左侧</th><th>P2 · 右侧</th></tr></thead>
         <tbody>
           <tr><th>移动</th><td><kbd>A</kbd> <kbd>D</kbd></td><td><kbd>←</kbd> <kbd>→</kbd></td></tr>
@@ -506,11 +536,13 @@
         </tbody>
       </table>
       <p><kbd>Esc</kbd> 暂停，<kbd>Enter</kbd> 继续，<kbd>F11</kbd> 切换全屏。</p>
+      <p><b>欧冠</b>　进入「锦标赛 → 开始新的锦标赛」，在赛制页切换到「欧洲冠军联赛」。双人模式下，两人各选一家俱乐部。狂野模式还能更换球员头像。</p>
       <p><b>锦标赛</b>　想快速捧杯，可选 8 队单回合杯赛，连赢三场夺冠。双人各带一队时，独自迎战电脑的一方默认使用单人键位。</p>
       <p><b>中途保存</b>　在赛事中心返回主菜单即可续赛。正在比赛时退出会判弃赛方 0 比 3 负。</p>
-      <a class="release-link" href="v7.1.html">查看 V7.1 新玩法与存档迁移说明 <svg class="icon"><use href="#i-out"/></svg></a>
+      <a class="release-link" href="v7.2.html">查看 V7.2 新玩法与存档迁移说明 <svg class="icon"><use href="#i-out"/></svg></a>
       <h3>怎样运行游戏？</h3>
       <p><b>Windows 版</b>　完整解压后双击 EXE，保留同目录的素材文件和文件夹。</p>
+      <p class="mac-help"><b>Mac 版</b>　在「关于本机」查看芯片，选择 Apple 芯片版或 Intel 版。Mac 版未经 Apple 公证。存档和设置保存在 <code>~/Library/Application Support/BigHeadV7.2/Resources</code>。</p>
       <p><b>代码版</b>　V6、V7 系列推荐 Python 3.11。在解压目录打开终端，先运行 <code>python -m pip install -r requirements.txt</code>，再运行 <code>python Main.py</code>。</p>
       <p><b>早期版本</b>　V5.0 及以前请开启 Caps Lock。V1 系列靠跳跃顶球，V2.0 起支持射门。V2.1 起可在压缩包内查阅 ReadMe。</p>
     </div>
