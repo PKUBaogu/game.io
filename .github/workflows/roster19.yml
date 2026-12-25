@@ -1,0 +1,135 @@
+name: BigHead 19-player edition for Mac
+on:
+  push:
+    branches: [codex/roster19]
+permissions:
+  contents: read
+jobs:
+  sources:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Retrieve and authenticate staged source packages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          gh api repos/PKUBaogu/game.io/releases/496922331 > draft.json
+          jq -e '.draft and .tag_name=="v7.2-r2"' draft.json
+          for v in 7.0 7.1 7.2; do
+            file="BigHeadV$v-source.zip"
+            id=$(jq -er --arg n "$file" '.assets[]|select(.name==$n)|.id' draft.json)
+            gh api -H 'Accept: application/octet-stream' "repos/PKUBaogu/game.io/releases/assets/$id" > "$file"
+          done
+          echo '5d8145d96dd69d4eaabe099293f4fca5a329e2fa47515bea4f4cc3489741d6fa  BigHeadV7.0-source.zip' | sha256sum -c
+          echo 'bc189c4b84c98a2a3a5ee74cfb8118923f9483c3f68d32f1f92f5061f5924584  BigHeadV7.1-source.zip' | sha256sum -c
+          echo '5af2b3256cff323fad229f95398643a9978d3189fc46ede9bd73c8f9725e5001  BigHeadV7.2-source.zip' | sha256sum -c
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sources
+          path: BigHeadV*-source.zip
+          retention-days: 1
+          compression-level: 0
+  build:
+    needs: sources
+    strategy:
+      fail-fast: false
+      matrix:
+        version: ["7.0", "7.1", "7.2"]
+        runner: [macos-15, macos-15-intel]
+        include:
+          - runner: macos-15
+            cpu: arm64
+            edition: arm64
+          - runner: macos-15-intel
+            cpu: x86_64
+            edition: intel
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: build-mac
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: sources
+      - name: Expand clean version
+        working-directory: .
+        run: |
+          unzip -q "BigHeadV${{ matrix.version }}-source.zip"
+          mv "BigHeadV${{ matrix.version }}-source" build-mac
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install native wheels
+        run: |
+          python -m pip install --only-binary=:all: -r requirements.txt 'pyinstaller>=6.12,<7'
+          python -c 'import tkinter, pygame, pymunk, PIL.ImageTk, platform; print(tkinter.TkVersion); assert platform.machine()=="${{ matrix.cpu }}"'
+      - name: Create application bundle
+        run: |
+          set -e
+          python -m PyInstaller --log-level WARN --noconfirm --name BigHeadV${{ matrix.version }} --windowed --onedir \
+            --osx-bundle-identifier io.github.pkubaogu.bighead.v${{ matrix.version }} \
+            --hidden-import=_cffi_backend --hidden-import=_tkinter --hidden-import=PIL._imagingtk \
+            --hidden-import=PIL._webp --hidden-import=PIL.WebPImagePlugin --hidden-import=PIL.PngImagePlugin \
+            --hidden-import=PIL.JpegImagePlugin --add-data "Resources:Resources" --icon Resources/ball.png Main.py
+          APP="$PWD/dist/BigHeadV${{ matrix.version }}.app"
+          PLIST="$APP/Contents/Info.plist"
+          /usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString ${{ matrix.version }}" "$PLIST"
+          /usr/libexec/PlistBuddy -c "Set :CFBundleVersion ${{ matrix.version }}" "$PLIST" || /usr/libexec/PlistBuddy -c "Add :CFBundleVersion string ${{ matrix.version }}" "$PLIST"
+          codesign --force --deep --sign - "$APP"
+          codesign --verify --deep --strict --verbose=2 "$APP" 2> "$RUNNER_TEMP/signature.txt" || { tail -30 "$RUNNER_TEMP/signature.txt"; exit 1; }
+          lipo "$APP/Contents/MacOS/BigHeadV${{ matrix.version }}" -verify_arch ${{ matrix.cpu }}
+      - name: Check the distributed app with a fresh home folder
+        run: |
+          set -e
+          DEST="$RUNNER_TEMP/package"
+          mkdir -p "$DEST"
+          mv dist/BigHeadV${{ matrix.version }}.app "$DEST/"
+          cp README-macOS.md "$DEST/README.md"
+          ZIP="$PWD/BigHeadV${{ matrix.version }}-macOS-${{ matrix.edition }}.zip"
+          ditto -c -k --sequesterRsrc "$DEST" "$ZIP"
+          shasum -a 256 "$ZIP"
+          export HOME="$RUNNER_TEMP/bighead-test"
+          export SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy
+          mkdir -p "$HOME/游戏 Test"
+          cd "$HOME/游戏 Test"
+          ditto -x -k "$ZIP" .
+          APP="$PWD/BigHeadV${{ matrix.version }}.app"
+          codesign --verify --deep --strict "$APP"
+          mkdir -p "$HOME/Library/Application Support/BigHeadV${{ matrix.version }}/Resources/Character/Custom"
+          "$APP/Contents/MacOS/BigHeadV${{ matrix.version }}" --mac-smoke-test --lang=zh
+          "$APP/Contents/MacOS/BigHeadV${{ matrix.version }}" --self-test --lang=en
+          test -d "$HOME/Library/Application Support/BigHeadV${{ matrix.version }}/Resources/Saves"
+          codesign --verify --deep --strict "$APP"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mac-${{ matrix.version }}-${{ matrix.edition }}
+          path: build-mac/BigHeadV${{ matrix.version }}-macOS-${{ matrix.edition }}.zip
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 3
+  draft:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: mac-*
+          merge-multiple: true
+      - name: Attach all six checked apps to the draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          test "$(gh api repos/PKUBaogu/game.io/releases/496922331 --jq '.draft and .tag_name=="v7.2-r2"')" = true
+          for name in BigHeadV7.{0,1,2}-macOS-{arm64,intel}.zip; do
+            test -s "$name"
+            gh api --method POST -H 'Content-Type: application/zip' "https://uploads.github.com/repos/PKUBaogu/game.io/releases/496922331/assets?name=$name" --input "$name" --jq '[.name,.state,.size,.digest]'
+          done
+
+
+
