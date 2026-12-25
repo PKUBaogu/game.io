@@ -62,6 +62,12 @@ jobs:
         run: |
           python -X utf8 -m zipfile -e "BigHeadV${{ matrix.version }}-source.zip" .
           mv "BigHeadV${{ matrix.version }}-source" build-mac
+          python - <<'PY'
+          from pathlib import Path
+          p=Path("build-mac/Functions/GamePaths.py")
+          t=p.read_text("utf-8").replace("        relative = item.relative_to(source)","        if not item.is_file():\n            continue\n        relative = item.relative_to(source)").replace("if item.is_file() and item.name not in","if item.name not in")
+          p.write_text(t,"utf-8")
+          PY
       - name: Install native wheels
         run: |
           python -m pip install --only-binary=:all: -r requirements.txt 'pyinstaller>=6.12,<7'
