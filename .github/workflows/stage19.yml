@@ -1,0 +1,35 @@
+name: Verify the two compatibility downloads
+on:
+  push:
+    branches: [codex/verify-roster19]
+permissions:
+  contents: write
+jobs:
+  stage:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: bc7c86b194c79968d22a09181672edc10e424524
+          sparse-checkout: downloads
+      - name: Check two source archives and fast-forward only the staging branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GIT_AUTHOR_DATE: "1798173695 +0800"
+          GIT_COMMITTER_DATE: "1798173695 +0800"
+        run: |
+          set -eu
+          gh api repos/PKUBaogu/game.io/releases/496922331 > "$RUNNER_TEMP/assets.json"
+          for n in 0 1; do
+            file="BigHeadV7.$n-source.zip"
+            id=$(jq -er --arg n "$file" '.assets[]|select(.name==$n)|.id' "$RUNNER_TEMP/assets.json")
+            gh api -H 'Accept: application/octet-stream' "repos/PKUBaogu/game.io/releases/assets/$id" > "downloads/$file"
+          done
+          echo 'f68c5dd090f0a3b86a8bca096b6f8001b4cd5f4a9c3cbcaa8aa33c53de04bb2a  downloads/BigHeadV7.0-source.zip' | sha256sum -c
+          echo '81a391845d9d42867af50253abc7c6d61ac271b5d3c911e78a18a1b9493e8417  downloads/BigHeadV7.1-source.zip' | sha256sum -c
+          git add downloads/BigHeadV7.0-source.zip downloads/BigHeadV7.1-source.zip
+          test "$(git write-tree)" = 62686edd459c445369046ebc1e82c5fc3ad10e60
+          git -c user.name=PKUBaogu -c user.email=127721830+PKUBaogu@users.noreply.github.com commit -m '在 Mac 导入 19 人名单前跳过目录项'
+          test "$(git rev-parse HEAD)" = 17cb57247f86b44efc39a8f7e3ced78e485d432a
+          git push origin HEAD:refs/heads/codex/site-roster19
+
