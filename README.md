@@ -7,11 +7,13 @@
 
 ### BigHead V7.2 欧冠版 · 2026.12.25
 
-从 50 家俱乐部中选队，参加经典、黑马或狂野模式，挑战瑞士轮和主客场淘汰赛。支持单人挑战电脑和本地双人对战。
+V7.0、V7.1、V7.2 均提供 Windows、Apple 芯片 Mac、Intel Mac 及 Python 源码版。每版包含 19 名自定义球员，首次开赛时没有预置存档。
 
-[游戏主页与 21 个版本的实机预览](https://pkubaogu.github.io/game.io/)　·　[从 V7.1 升级与存档迁移](https://pkubaogu.github.io/game.io/v7.2.html)　·　[GitHub Release](https://github.com/PKUBaogu/game.io/releases/tag/v7.2)
+V7.2 另有 50 名世界球星。从 50 家俱乐部中选队，参加经典、黑马或狂野模式，挑战瑞士轮和主客场淘汰赛。支持单人挑战电脑和本地双人对战。
 
-[Windows 64 位](https://github.com/PKUBaogu/game.io/releases/download/v7.2/BigHeadV7.2-windows.zip)　·　[Mac · Apple 芯片](https://github.com/PKUBaogu/game.io/releases/download/v7.2/BigHeadV7.2-macOS-arm64.zip)　·　[Mac · Intel](https://github.com/PKUBaogu/game.io/releases/download/v7.2/BigHeadV7.2-macOS-intel.zip)　·　[Python 源码](https://github.com/PKUBaogu/game.io/releases/download/v7.2/BigHeadV7.2-source.zip)
+[游戏主页与 21 个版本的实机预览](https://pkubaogu.github.io/game.io/)　·　[从 V7.1 升级与存档迁移](https://pkubaogu.github.io/game.io/v7.2.html)　·　[GitHub Release](https://github.com/PKUBaogu/game.io/releases/tag/v7.2-r2)
+
+[Windows 64 位](https://github.com/PKUBaogu/game.io/releases/download/v7.2-r2/BigHeadV7.2-windows.zip)　·　[Mac · Apple 芯片](https://github.com/PKUBaogu/game.io/releases/download/v7.2-r2/BigHeadV7.2-macOS-arm64.zip)　·　[Mac · Intel](https://github.com/PKUBaogu/game.io/releases/download/v7.2-r2/BigHeadV7.2-macOS-intel.zip)　·　[Python 源码](https://github.com/PKUBaogu/game.io/releases/download/v7.2-r2/BigHeadV7.2-source.zip)
 
 Windows 请完整解压，保留 EXE 旁的 `Resources` 文件夹。Mac 版按「关于本机」中的芯片类型选择，应用未经 Apple 公证。各版本的默认键位和升级说明见包内 README。
 

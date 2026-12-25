@@ -54,7 +54,7 @@ function showVersion(card, watch) {
   body.replaceChildren();
   if (!watch) {
     const intro = document.createElement('p');
-    intro.textContent = 'Windows 64 位用户请完整解压，保留 Resources 文件夹，双击 BigHeadV' + version + '.exe 开赛。代码版使用 Python 3.11。';
+    intro.textContent = '含 19 名自定义球员，无预置存档。Windows 请完整解压到新目录，双击 BigHeadV' + version + '.exe。代码版使用 Python 3.11。';
     body.append(intro);
     const notes = info.querySelector('.release-link');
     if (notes) {
@@ -66,6 +66,7 @@ function showVersion(card, watch) {
   body.append(card.querySelector('.links').cloneNode(true));
   if (card.querySelector('.mac')) {
     const help = guide.querySelector('.mac-help').cloneNode(true);
+    help.querySelector('code').textContent = '~/Library/Application Support/BigHeadV' + version + (version === '7.0' ? '/' : '/Resources');
     if (watch) {
       const link = info.querySelector('.release-link').cloneNode(true);
       link.firstChild.textContent = '安装与迁移说明 ';
