@@ -1,18 +1,22 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-game="football">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>大头足球 BigHead · DJ YuQirui 的游戏厅</title>
-  <meta name="description" content="观看《大头足球》V1.0 至 V7.2 共 21 个版本的对战实录，下载 Windows 版或 Python 源码。V7.0 至 V7.2 均有 19 名自定义球员，支持 Apple 芯片和 Intel 芯片的 Mac。">
+  <meta name="description" content="观看《大头足球》V1.0 至 V7.3 共 22 个版本的对战实录，下载 Windows、Mac 版或 Python 源码。V7.3 新增世界杯和在线对战，保留 19 名自定义球员。左右滑动还可在线玩《304 博士模拟器》。">
   <meta name="theme-color" content="#fffdf6">
   <meta property="og:title" content="大头足球 · YuQirui 的游戏厅">
-  <meta property="og:description" content="从 V1.0 到 V7.2，挑一版开赛！欧冠版新增 50 家俱乐部，还可在 Mac 上对战。">
+  <meta property="og:description" content="从 V1.0 到 V7.3，挑一版开赛！从 49 支国家队中选队征战世界杯，或用 4 位房间号与好友在线对战。">
   <meta property="og:image" content="https://pkubaogu.github.io/game.io/assets/stadium.png">
   <link rel="icon" href="assets/pad.svg" type="image/svg+xml">
+  <style>@view-transition { navigation:auto }</style>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="arcade.css">
+  <link rel="prefetch" href="lab.html">
   <link rel="preload" as="image" href="assets/stadium.png">
   <script src="app.js" defer></script>
+  <script src="arcade.js" defer></script>
 </head>
 <body id="home">
   <svg width="0" height="0" aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
@@ -37,6 +41,17 @@
         <img src="assets/pad.svg" width="50" height="40" alt="">
         <span>YuQirui</span> <b>的游戏厅</b>
       </a>
+      <div class="game-switch" role="navigation" aria-label="切换游戏，可左右滑动或按方向键" title="左右滑动或按方向键切换游戏">
+        <a href="#home" aria-current="page">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="white"/><path d="m12 7 5 4-2 5H9l-2-5z" fill="currentColor"/><path d="M12 2v5m5 4 4-2m-6 7 3 4M9 16l-3 4m1-9L3 9"/></svg>
+          大头足球
+        </a>
+        <a href="lab.html" aria-keyshortcuts="ArrowRight">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 3h8m-6 0v6L3 19q-1 2 2 2h14q3 0 2-2L14 9V3"/><path d="M7 14q3-2 5 0t5 0l4 5q1 2-2 2H5q-3 0-2-2z" fill="#45ddb7"/></svg>
+          304 博士模拟器
+          <svg class="switch-arrow icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+        </a>
+      </div>
       <nav aria-label="主导航">
         <a class="nav-link active" href="#home">首页</a>
         <a class="nav-link" href="#versions">版本下载</a>
@@ -55,9 +70,9 @@
           <h1 id="title"><img src="assets/title.svg" width="472" height="148" alt="大头足球"></h1>
           <svg class="spark one" aria-hidden="true"><use href="#i-spark"/></svg>
           <svg class="spark two" aria-hidden="true"><use href="#i-spark"/></svg>
-          <p>和朋友各带一队，向欧冠奖杯发起挑战！</p>
+          <p>约好友在线开赛，带国家队冲击世界杯！</p>
           <div class="hero-actions">
-            <a class="btn primary" href="#v7.2" id="get-latest" aria-haspopup="dialog"><svg class="icon"><use href="#i-download"/></svg>下载最新版 <b>V7.2</b></a>
+            <a class="btn primary" href="#v7.3" id="get-latest" aria-haspopup="dialog"><svg class="icon"><use href="#i-download"/></svg>下载最新版 <b>V7.3</b></a>
             <button class="btn secondary" type="button" id="watch" aria-haspopup="dialog"><svg class="icon"><use href="#i-play"/></svg>观看对战</button>
           </div>
         </div>
@@ -68,7 +83,7 @@
         <div class="section-title">
           <img src="assets/cup.svg" alt="" width="34" height="34">
           <h2 id="versions-heading">版本下载</h2>
-          <span class="count" aria-live="polite">21</span>
+          <span class="count" aria-live="polite">22</span>
         </div>
         <div class="controls">
           <span class="hint"><svg class="icon"><use href="#i-pointer"/></svg>悬停卡片，预览对战</span>
@@ -100,9 +115,30 @@
         <p>没有找到匹配的版本。</p><button type="button" id="reset-filter">查看全部版本</button>
       </div>
       <div class="grid">
+      <article class="card" id="v7.3" data-version="7.3" aria-labelledby="name-7.3" data-keywords="World Cup WC 联机 公网 局域网 房间号 苹果 芯片 arm64 x86_64 macOS">
+        <div class="card-title">
+          <h3 id="name-7.3">V7.3</h3><span class="latest">最新</span>
+          <time datetime="2026-12-28" title="构建日期">2026.12.28</time>
+        </div>
+        <button type="button" class="preview" aria-label="放大观看 V7.3 对战实录" aria-haspopup="dialog">
+          <img src="media/v7.3.webp" loading="eager" alt="大头足球 V7.3 对战实录" width="1050" height="750">
+          <video muted playsinline loop preload="none" data-src="media/v7.3.mp4" aria-hidden="true"></video>
+          <span class="duration"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg> 0:10</span>
+        </button>
+        <div class="info">
+          <h4>世界杯与在线对战<a class="release-link" href="v7.3.html" aria-label="查看从 V7.2 到 V7.3 的升级说明">升级说明 <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a></h4>
+          <p>49 支国家队征战世界杯，输入 4 位房间号与好友对战。保留 19 名自定义球员，无预置存档。</p>
+        </div>
+        <div class="links platforms">
+          <a class="btn win" download href="https://github.com/PKUBaogu/game.io/releases/download/v7.3/BigHeadV7.3-windows.zip" title="Windows 64 位 EXE · ZIP" aria-label="下载 V7.3 Windows EXE 版"><svg class="icon" aria-hidden="true"><use href="#i-windows"/></svg> EXE 版<svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></a>
+          <a class="btn code" download href="https://github.com/PKUBaogu/game.io/releases/download/v7.3/BigHeadV7.3-source.zip" title="Python 源代码 · ZIP" aria-label="下载 V7.3 代码版"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg> 代码版<svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></a>
+          <a class="btn mac arm64" download href="https://github.com/PKUBaogu/game.io/releases/download/v7.3/BigHeadV7.3-macOS-arm64.zip" title="macOS · Apple 芯片 · 尚未经过 Apple 公证" aria-label="下载 V7.3 Mac 版，适用 Apple 芯片，未经 Apple 公证"><svg class="icon" aria-hidden="true"><use href="#i-mac"/></svg> Mac · Apple 芯片</a>
+          <a class="btn mac intel" download href="https://github.com/PKUBaogu/game.io/releases/download/v7.3/BigHeadV7.3-macOS-intel.zip" title="macOS · Intel · 尚未经过 Apple 公证" aria-label="下载 V7.3 Mac 版，适用 Intel 芯片，未经 Apple 公证"><svg class="icon" aria-hidden="true"><use href="#i-mac"/></svg> Mac · Intel</a>
+        </div>
+      </article>
       <article class="card" id="v7.2" data-version="7.2" aria-labelledby="name-7.2" data-keywords="欧洲冠军联赛 Champions League UEFA UCL 苹果 芯片 arm64 x86_64 macOS 利物浦 皇马 皇家马德里">
         <div class="card-title">
-          <h3 id="name-7.2">V7.2</h3><span class="latest">最新</span>
+          <h3 id="name-7.2">V7.2</h3>
           <time datetime="2026-12-25" title="构建日期">2026.12.25</time>
         </div>
         <button type="button" class="preview" aria-label="放大观看 V7.2 欧冠决赛" aria-haspopup="dialog">
@@ -531,7 +567,7 @@
     <div class="guide-content">
       <p><b>单人对战</b>　用主菜单「玩家一」或「玩家二」旁的箭头选择电脑打法。真人默认用 <kbd>←</kbd> <kbd>→</kbd> 移动，<kbd>↑</kbd> 跳跃，<kbd>空格</kbd> 射门。可在「设置 → 键位与名称」改键。</p>
       <table>
-        <caption>V7.2 双人默认键位</caption>
+        <caption>V7.3 双人默认键位</caption>
         <thead><tr><th>操作</th><th>P1 · 左侧</th><th>P2 · 右侧</th></tr></thead>
         <tbody>
           <tr><th>移动</th><td><kbd>A</kbd> <kbd>D</kbd></td><td><kbd>←</kbd> <kbd>→</kbd></td></tr>
@@ -540,13 +576,15 @@
         </tbody>
       </table>
       <p><kbd>Esc</kbd> 暂停，<kbd>Enter</kbd> 继续，<kbd>F11</kbd> 切换全屏。</p>
+      <p><b>世界杯</b>　从「锦标赛」新建赛事，在赛制页切换到「世界杯」。从 49 支国家队中选队，争夺大力神杯。</p>
+      <p><b>在线对战</b>　两台设备都打开「在线对战」，选择相同的网络模式，输入相同的 4 位房间号。选择局域网时，两台设备需连入同一局域网。</p>
       <p><b>欧冠</b>　进入「锦标赛 → 开始新的锦标赛」，在赛制页切换到「欧洲冠军联赛」。双人模式下，两人各选一家俱乐部。狂野模式还能更换球员头像。</p>
       <p><b>锦标赛</b>　想快速捧杯，可选 8 队单回合杯赛，连赢三场夺冠。双人各带一队时，独自迎战电脑的一方默认使用单人键位。</p>
       <p><b>中途保存</b>　在赛事中心返回主菜单即可续赛。正在比赛时退出会判弃赛方 0 比 3 负。</p>
-      <a class="release-link" href="v7.2.html">查看 V7.2 新玩法与存档迁移说明 <svg class="icon"><use href="#i-out"/></svg></a>
+      <a class="release-link" href="v7.3.html">查看 V7.3 新玩法与存档迁移说明 <svg class="icon"><use href="#i-out"/></svg></a>
       <h3>怎样运行游戏？</h3>
       <p><b>Windows 版</b>　完整解压后双击 EXE，保留同目录的素材文件和文件夹。</p>
-      <p class="mac-help"><b>Mac 版</b>　在「关于本机」查看芯片，选择 Apple 芯片版或 Intel 版。Mac 版未经 Apple 公证。存档和设置保存在 <code>~/Library/Application Support/BigHeadV7.2/Resources</code>。</p>
+      <p class="mac-help"><b>Mac 版</b>　在「关于本机」查看芯片，选择 Apple 芯片版或 Intel 版。Mac 版未经 Apple 公证。存档和设置保存在 <code>~/Library/Application Support/BigHeadV7.3/Resources</code>。</p>
       <p><b>代码版</b>　V6、V7 系列推荐 Python 3.11。在解压目录打开终端，先运行 <code>python -m pip install -r requirements.txt</code>，再运行 <code>python Main.py</code>。</p>
       <p><b>早期版本</b>　V5.0 及以前请开启 Caps Lock。V1 系列靠跳跃顶球，V2.0 起支持射门。V2.1 起可在压缩包内查阅 ReadMe。</p>
     </div>

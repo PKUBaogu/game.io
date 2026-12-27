@@ -1,9 +1,24 @@
-# DJ YuQirui的小游戏系列
+# DJ YuQirui 的游戏厅
 
+打开[游戏主页](https://pkubaogu.github.io/game.io/)，左右滑动、按方向键或点击顶部游戏名切换游戏。
 
-本页面用于更新由DJ YuQirui设计的最新小游戏！点击下载链接即可下载对应游戏（可能需要一段时间响应）
+## 304 博士模拟器 V1.0
+
+在 304 实验室开始读博。每周选择一项行动，安排作业、调光、实验和投稿，一路走到答辩。可在浏览器中直接玩，也可从介绍页下载 HTML 离线游玩。进度保存在当前浏览器。
+
+[游戏介绍与离线下载](https://pkubaogu.github.io/game.io/lab.html)　·　[在线玩](https://pkubaogu.github.io/game.io/304.html)
 
 ## 大头足球系列
+
+### BigHead V7.3 世界杯与在线对战 · 2026.12.28
+
+从 49 支国家队中选队挑战世界杯，或与朋友约定四位房间号，在线踢一场双人赛。保留原有欧冠、自定义锦标赛和本地对战。公开版含 19 名自定义球员和 81 名世界球星，未附带个人存档、偏好设置或录像。
+
+[全部 22 个版本与实机预览](https://pkubaogu.github.io/game.io/)　·　[从 V7.2 升级与存档迁移](https://pkubaogu.github.io/game.io/v7.3.html)　·　[发布页](https://github.com/PKUBaogu/game.io/releases/tag/v7.3)
+
+[Windows 64 位](https://github.com/PKUBaogu/game.io/releases/download/v7.3/BigHeadV7.3-windows.zip)　·　[Mac · Apple 芯片](https://github.com/PKUBaogu/game.io/releases/download/v7.3/BigHeadV7.3-macOS-arm64.zip)　·　[Mac · Intel](https://github.com/PKUBaogu/game.io/releases/download/v7.3/BigHeadV7.3-macOS-intel.zip)　·　[Python 源码](https://github.com/PKUBaogu/game.io/releases/download/v7.3/BigHeadV7.3-source.zip)
+
+Windows 版请先完整解压，保留程序同级的 Resources 文件夹。Mac 版按「关于本机」中的芯片类型选择，应用未经 Apple 公证。
 
 ### BigHead V7.2 欧冠版 · 2026.12.25
 
@@ -11,7 +26,7 @@ V7.0、V7.1、V7.2 均提供 Windows、Apple 芯片 Mac、Intel Mac 及 Python �
 
 V7.2 的平衡更新调整了主客场优势和电脑难度，旧赛事保留已赛比分。另有 50 名世界球星。从 50 家俱乐部中选队，参加经典、黑马或狂野模式，挑战瑞士轮和主客场淘汰赛。支持单人挑战电脑和本地双人对战。
 
-[游戏主页与 21 个版本的实机预览](https://pkubaogu.github.io/game.io/)　·　[从 V7.1 升级与存档迁移](https://pkubaogu.github.io/game.io/v7.2.html)　·　[GitHub Release](https://github.com/PKUBaogu/game.io/releases/tag/v7.2-r3)
+[查看 V7.2 和历史版本](https://pkubaogu.github.io/game.io/)　·　[从 V7.1 升级与存档迁移](https://pkubaogu.github.io/game.io/v7.2.html)　·　[GitHub Release](https://github.com/PKUBaogu/game.io/releases/tag/v7.2-r3)
 
 [Windows 64 位](https://github.com/PKUBaogu/game.io/releases/download/v7.2-r3/BigHeadV7.2-windows.zip)　·　[Mac · Apple 芯片](https://github.com/PKUBaogu/game.io/releases/download/v7.2-r3/BigHeadV7.2-macOS-arm64.zip)　·　[Mac · Intel](https://github.com/PKUBaogu/game.io/releases/download/v7.2-r3/BigHeadV7.2-macOS-intel.zip)　·　[Python 源码](https://github.com/PKUBaogu/game.io/releases/download/v7.2-r3/BigHeadV7.2-source.zip)
 

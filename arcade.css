@@ -1,0 +1,179 @@
+/* Game picker shared by both pages. */
+.game-switch {
+  display:flex;
+  align-items:center;
+  gap:3px;
+  padding:3px;
+  border:var(--line);
+  border-radius:14px;
+  background:white;
+  box-shadow:2px 2px var(--ink);
+  white-space:nowrap;
+}
+.game-switch a {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  height:34px;
+  padding:0 12px;
+  font-weight:800;
+  font-size:15px;
+  border-radius:9px;
+}
+.game-switch .switch-arrow { width:1em; stroke-width:3 }
+.game-switch [aria-current] { background:var(--gold) }
+[data-game="lab"] .game-switch [aria-current] { background:#88ebca }
+.game-switch a:not([aria-current]):hover { background:#e5f1fd }
+header,main { touch-action:pan-y pinch-zoom }
+.hero,.lab-hero,.game-switch { user-select:none; -webkit-user-select:none }
+.hero img,.lab-hero img { -webkit-user-drag:none }
+
+@media(max-width:1190px) {
+  .game-switch a { padding-inline:9px; font-size:14px; gap:4px }
+  .header-inner nav { gap:18px }
+}
+@media(max-width:1024px) {
+  .header-inner .brand b,.header-inner .github span,.header-inner .github .icon:last-child { display:none }
+  .header-inner .github { padding:7px 9px }
+}
+@media(max-width:820px) {
+  html { scroll-padding-top:114px }
+  .header-inner { flex-wrap:wrap; height:auto; padding:10px 0 12px; row-gap:9px }
+  .game-switch { order:1; margin-inline:auto; flex-basis:100%; max-width:360px }
+  .game-switch a { height:32px; flex-grow:1; padding-inline:6px }
+  .header-inner nav { gap:14px }
+}
+@media(min-width:621px) and (max-width:820px) {
+  .header-inner .brand b { display:inline }
+  .header-inner .brand { margin-right:calc(100% - 530px) }
+}
+@media(max-width:620px) {
+  .header-inner .github { padding:2px }
+  .header-inner nav { gap:12px }
+}
+@media(max-width:355px) {
+  .header-inner nav { gap:8px }
+  .game-switch a { font-size:13px }
+}
+
+/* The destination page sets the direction of cross-document transitions. */
+@media(prefers-reduced-motion:no-preference) {
+  header { view-transition-name:arcade-header }
+  html { --incoming:-100%; --outgoing:100% }
+  html[data-game="lab"] { --incoming:100%; --outgoing:-100% }
+  ::view-transition-old(root) { animation:leave .36s cubic-bezier(.23,.78,.32,1) both }
+  ::view-transition-new(root) { animation:enter .36s cubic-bezier(.23,.78,.32,1) both }
+  @keyframes leave { to { transform:translateX(var(--outgoing)) } }
+  @keyframes enter { from { transform:translateX(var(--incoming)) } }
+}
+@media(prefers-reduced-motion:reduce) {
+  ::view-transition-group(*),::view-transition-new(*),::view-transition-old(*) { animation:none }
+}
+
+/* 304 laboratory. */
+.lab-hero {
+  --rule:#19877821;
+  background:
+    linear-gradient(90deg,var(--rule) 1px,transparent 1px) center / 26px 26px,
+    linear-gradient(var(--rule) 1px,transparent 1px) center / 26px 26px,
+    linear-gradient(115deg,#b1ecd9 12%,#dcf9cd 60%,#ffde9a);
+  border-bottom:3px solid var(--ink);
+}
+.lab-hero .wrap {
+  display:grid;
+  grid-template-columns:37% 59%;
+  gap:4%;
+  align-items:center;
+  padding-block:clamp(38px,4.1vw,70px);
+}
+.lab-copy { position:relative; text-align:center; padding-bottom:8px }
+.lab-copy h1 {
+  width:auto;
+  margin:0 0 .36em;
+  white-space:nowrap;
+  font-size:min(5.8vw,86px);
+  letter-spacing:-.025em;
+  font-weight:1000;
+  line-height:1.12;
+  transform:skew(-8deg) rotate(-3deg);
+  color:#fffdfa;
+  -webkit-text-stroke:.105em var(--ink);
+  paint-order:stroke fill;
+  filter:drop-shadow(.05em .07em var(--ink));
+}
+.lab-copy h1 span {
+  display:block;
+  font:800 1.78em/1 var(--latin);
+  letter-spacing:-.035em;
+  color:var(--gold);
+  -webkit-text-stroke:.065em var(--ink);
+}
+.edition {
+  position:absolute;
+  right:8%;
+  top:17%;
+  color:white;
+  padding:.18em .5em .24em;
+  border-radius:6px;
+  background:var(--ink);
+  font:800 min(1.65vw,24px)/1 var(--latin);
+  transform:rotate(9deg);
+}
+.lab-copy .spark { left:11%; top:23%; width:7%; height:9% }
+.lab-copy p { font-size:min(1.52vw,22px); font-weight:800 }
+.lab-copy .btn { min-width:38% }
+.lab-art { position:relative; transform:rotate(1.2deg); padding:1%; border:3px solid var(--ink); background:#fffdf5; box-shadow:5px 6px var(--ink) }
+.lab-art img { height:auto; width:100% }
+.lab-art::before,.lab-art::after {
+  content:"";
+  position:absolute;
+  top:3%;
+  left:-6%;
+  width:21%;
+  height:8%;
+  transform:rotate(-36deg);
+  background:repeating-linear-gradient(115deg,#ffc85eeb 0 10px,#ffdd78eb 10px 20px);
+  box-shadow:0 2px #6f37145e;
+}
+.lab-art::after { top:auto; bottom:3%; left:auto; right:-6% }
+.freshman { padding-block:clamp(32px,3.1vw,50px) 56px }
+.freshman .icon { width:38px; height:38px }
+.freshman ol { margin:22px 0 0; display:grid; grid-template-columns:repeat(3,1fr); gap:clamp(15px,2vw,30px); padding:0; list-style:none }
+.freshman li {
+  display:flex;
+  align-items:flex-start;
+  gap:12px;
+  padding:clamp(16px,1.5vw,24px);
+  border:var(--line);
+  border-radius:16px;
+  background:white;
+  box-shadow:3px 4px var(--ink);
+}
+.freshman li svg { width:42px; flex:none; stroke:var(--ink); stroke-linejoin:round; stroke-linecap:round; stroke-width:2.8; fill:none }
+.freshman h3 { font-size:20px; margin:4px 0 8px }
+.freshman p { font-size:15px; line-height:1.8; color:var(--sub) }
+
+@media(max-width:1000px) {
+  .lab-copy .eyebrow { font-size:1.6vw }
+  .lab-copy p { font-size:1.7vw }
+  .lab-copy .hero-actions .btn { font-size:1.72vw }
+  .freshman li { display:block }
+}
+@media(max-width:760px) {
+  .lab-hero .wrap { grid-template-columns:100%; gap:28px; padding-block:28px 36px; max-width:490px }
+  .lab-copy .eyebrow { font-size:clamp(14px,3.4vw,18px) }
+  .lab-copy h1 { font-size:min(11.8vw,62px) }
+  .lab-copy h1 span { font-size:1.65em }
+  .lab-copy .edition { font-size:min(4.6vw,22px); right:13% }
+  .lab-copy .spark { left:14% }
+  .lab-copy p { font-size:clamp(14px,4vw,19px) }
+  .lab-copy .hero-actions .btn { height:clamp(44px,11vw,52px); font-size:clamp(16px,4.1vw,19px) }
+  .lab-art { width:96%; margin:auto; box-shadow:3px 4px var(--ink) }
+  .freshman ol { grid-template-columns:1fr; gap:18px; margin-top:18px }
+  .freshman li { display:flex }
+  .freshman li svg { width:34px }
+  .freshman h3 { font-size:18px }
+  .freshman p { font-size:14px }
+  .freshman .icon { width:30px; height:30px }
+}

@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>大头足球 V7.3 升级指南 · YuQirui 的游戏厅</title>
+  <meta name="description" content="下载大头足球 V7.3 的 Windows 版、Mac 版或源代码。迁移 V7.2 存档，带队挑战世界杯，和朋友约一场在线对战。">
+  <link rel="icon" href="assets/pad.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="assets/upgrade.css">
+  <style>
+    section a { color:#0d519e; text-decoration:underline; text-underline-offset:3px }
+    section code { font:0.9em/1.6 Consolas,monospace; color:#1b4b82; background:#eef5fd; padding:1px 4px; border-radius:4px }
+    @media screen {
+      .actions.releases73 { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); max-width:480px; gap:12px }
+      .releases73 a { height:44px; font-size:clamp(13px,2vw,15px); padding:0 2px }
+      .releases73 .mac { background-color:#f6fbff }
+      .releases73 .mac:hover { background-color:#c8e6ff }
+      .cover h1 { font-size:clamp(24px,4vw,46px); text-wrap:balance }
+      .cover h1 span { display:inline-block }
+      .cover { background:linear-gradient(115deg,#dff4ff 10%,#ddfae8 90%) }
+      @media(max-width:380px) { .releases73 a { font-size:12px } .cover { padding:15px } }
+      @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto } }
+    }
+  </style>
+</head>
+<body class="upgrade" id="top">
+  <header>
+    <div class="wrap header-inner">
+      <a href="index.html" class="brand"><img src="assets/pad.svg" width="48" height="38" alt=""><span>YuQirui</span><b>的游戏厅</b></a>
+      <a class="back" href="index.html#v7.3">← 返回版本下载</a>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="cover">
+      <div class="cover-copy">
+        <div class="edition"><img src="assets/cup.svg" width="22" height="22" alt="">V7.2 → V7.3</div>
+        <h1>大头足球<span>升级指南</span></h1>
+        <p>从 V7.2 升到 V7.3，可以带一支国家队打完世界杯，也可以和朋友约一个四位房间号，分处两地踢一场双人赛。原有的欧冠、自定义锦标赛和本地对战都可继续玩。</p>
+        <div class="actions releases73">
+          <a class="btn win" href="https://github.com/PKUBaogu/game.io/releases/download/v7.3/BigHeadV7.3-windows.zip" download>Windows · EXE</a>
+          <a class="btn code" href="https://github.com/PKUBaogu/game.io/releases/download/v7.3/BigHeadV7.3-source.zip" download>Python 源码</a>
+          <a class="btn mac" href="https://github.com/PKUBaogu/game.io/releases/download/v7.3/BigHeadV7.3-macOS-arm64.zip" download>Mac · Apple 芯片</a>
+          <a class="btn mac" href="https://github.com/PKUBaogu/game.io/releases/download/v7.3/BigHeadV7.3-macOS-intel.zip" download>Mac · Intel</a>
+        </div>
+      </div>
+      <video src="media/v7.3.mp4" poster="media/v7.3.webp" preload="metadata" loop muted playsinline controls aria-label="大头足球 V7.3 比赛实录"></video>
+    </div>
+    <div class="layout">
+      <aside>
+        <nav aria-label="升级指南目录"><a href="#start"><span>01</span>安装开赛</a><a href="#upgrade"><span>02</span>迁移存档</a><a href="#worldcup"><span>03</span>世界杯赛制</a><a href="#online"><span>04</span>在线对战</a><a href="#network"><span>05</span>联机诊断</a><a href="#keys"><span>06</span>按键与回放</a></nav>
+        <a class="release-link" id="save-md" href="downloads/BigHeadV7.3-README.md" download="BigHeadV7.3-README.md">↓ 保存 README.md</a>
+      </aside>
+      <article><section id="start"><h2><span>01</span>安装与首次开赛</h2><ul>
+<li><strong>Windows</strong>　把 ZIP 完整解压到有写入权限的新文件夹，双击 <code>BigHeadV7.3.exe</code>。移动游戏时请连同旁边的 <code>Resources</code> 一起复制。</li>
+<li><strong>Mac</strong>　在「关于本机」查看芯片。Apple 芯片选 arm64，Intel 处理器选 Intel。解压后将 <code>BigHeadV7.3.app</code> 拖到「应用程序」并启动。应用未经 Apple 公证。若系统提示无法验证开发者，请先核对<a href="https://github.com/PKUBaogu/game.io/releases/tag/v7.3">项目发布页</a>。仅在确认来源可信后，前往「系统设置 → 隐私与安全性」选择「仍要打开」。</li>
+<li><strong>代码版</strong>　完整解压后，使用带 Tk 的 Python 3.11。在 <code>Main.py</code> 所在文件夹打开终端，先运行 <code>python -m pip install -r requirements.txt</code>，再运行 <code>python Main.py</code>。macOS 上可将两条命令中的 <code>python</code> 换成 <code>python3.11</code>。</li>
+</ul>
+<p><strong>Mac 应用的数据目录</strong>　先启动一次后退出，在访达按 <strong>⌘⇧G</strong>，输入 <code>~/Library/Application Support/BigHeadV7.3/Resources</code>。迁移文件时以此目录为准。</p>
+<p><strong>包内数据</strong>　公开包保留 <strong>19 名自定义人物</strong>，不附带私人设置、赛事存档或录像。不需要旧进度时，直接开始新比赛即可。</p>
+<ul>
+<li><strong>踢世界杯</strong>　选择 <strong>锦标赛 → 开始新的锦标赛</strong> 或空档，在自定义锦标赛标题旁点 <strong>左箭头</strong>。右箭头进入欧冠。</li>
+<li><strong>与朋友联机</strong>　在主菜单的 <strong>锦标赛</strong> 下方点 <strong>在线对战</strong>。两人先约定连接方式和四位数字房间号。</li>
+<li><strong>调整节奏</strong>　默认游戏速度由 V7.2 的 22 调至 <strong>24</strong>。想沿用原来的节奏，可在 <strong>设置 → 高级设置</strong> 调整。</li>
+</ul></section><section id="upgrade"><h2><span>02</span>从 V7.2 迁移存档</h2><p><strong>先保留旧版和备份。</strong> 把 V7.3 与 V7.2 分开放置，避免覆盖新版球衣和球星。Windows 和代码版使用游戏目录下的 <code>Resources</code>，Mac 应用使用 <code>~/Library/Application Support/BigHeadV7.3/Resources</code>。下列路径均相对于相应的资源目录。</p>
+<ol>
+<li><strong>迁移一届赛事</strong>　在 V7.2 的存档列表选择要保留的赛事，点 <strong>导出 TXT</strong>。到 V7.3 的 30 个存档位中选一个空档，点 <strong>导入 TXT</strong>。TXT 只记录赛事配置与赛果，图片需另行复制。</li>
+<li><strong>迁移自定义素材</strong>　先完全退出游戏。备份新旧两边的 <code>Character/Custom</code> 和 <code>Shirt/Custom</code>，再把旧版用到的自定义人物、替换过的球星照片与自制服装一并迁入新版。遇到同名文件先核对，保留原始文件名和子目录，以免关联错位。</li>
+<li><strong>批量迁移</strong>　如要保留原存档位置，也可在退出游戏后复制 <code>Saves</code> 中对应的文件。第 1 档是 <code>tournament.json</code>，第 2 至第 30 档是 <code>tournament-2.json</code> 至 <code>tournament-30.json</code>。若目标位置已有赛事，改用 TXT 导入其他空档。旧设置和录像可分别从 <code>Settings</code>、<code>Replays</code> 备份。想使用新版默认设置时，保留新目录中的设置即可。</li>
+<li><strong>检查结果</strong>　在 <strong>锦标赛</strong> 打开原赛事，核对比分、球员和球衣。打开旧存档会直接续赛，想尝试世界杯时请另选空档。新版存档请用 V7.3 继续。</li>
+</ol>
+<p><strong>欧冠和世界杯的最终排名仅计正赛。</strong> 欧冠从瑞士轮开始，包含其后的淘汰赛附加赛。世界杯从 32 强小组赛开始，包含三四名决赛。正赛前的预选赛只决定晋级，场次、进失球、净胜球、积分和相互战绩均不带入最终排名。未进正赛的球队列在末尾，预选赛比分仍可在赛程中查看。已有存档在读取后按同一规则统计。</p></section><section id="worldcup"><h2><span>03</span>从选队到捧起世界杯</h2><ol>
+<li>在赛制页用 <strong>← →</strong> 切到世界杯，选好模式、时长和难度，点 <strong>下一步</strong>。</li>
+<li>国家队按英文名排序。用滚轮或页码旁的箭头翻页。两人一起参加时，切换玩家标签，各选一支不同的国家队。</li>
+<li>点 <strong>抽签至存档</strong> 或 <strong>随机抽签</strong>，查看分档、附加赛对阵和本届未入选的球队。直通正赛或轮空时，可点 <strong>模拟本轮</strong>。</li>
+<li>按页面提示开始比赛。每组对阵结束点 <strong>继续</strong> 后自动保存。到 <strong>赛程赛果</strong> 查看比分，在 <strong>赛事总览</strong> 查最终排名和 <strong>重播颁奖</strong>。</li>
+</ol>
+<h3>三种模式</h3>
+<ul>
+<li><strong>经典</strong>　49 支国家队各有对应球星，实力、打法和可抽到的档位受球队设定约束。新西兰由克里斯·伍德代表，塞尔维亚由弗拉霍维奇代表。</li>
+<li><strong>黑马</strong>　球星仍代表原来的国家队，电脑强度按所选难度随机分配，打法和抽签档位也会变化。</li>
+<li><strong>狂野</strong>　沿用黑马的抽签方式，可以逐队换脸，也可一次打乱 49 队的形象。已占用的形象会互换，球队、球衣和洲别不变。抽签前可以还原。</li>
+</ul>
+<h3>晋级路线</h3>
+<table class="adapt">
+<thead>
+<tr>
+<th>阶段</th>
+<th>规则</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-key="阶段">分档</td>
+<td data-key="规则">49 队先抽 8、8、8、4、21 个名额，从第五档随机排除 5 支电脑队。玩家保证参赛，只有第一档是种子队。</td>
+</tr>
+<tr>
+<td data-key="阶段">附加赛</td>
+<td data-key="规则">28 队直通。第五档选出 16 队分成 4 个小组，每组 4 队单循环。每组欧洲最多 2 队，其他各洲最多 1 队。每组第一进入正赛第四档。点 <strong>附加赛积分</strong> 查看四组积分榜。</td>
+</tr>
+<tr>
+<td data-key="阶段">小组赛</td>
+<td data-key="规则">32 队分 A 至 H 共 8 组，每档各 1 队。每组欧洲最多 2 队，其他各洲最多 1 队，澳大利亚归入亚足联。每队踢 3 场，按积分、净胜球、进球数排序，仍相同时按抽签顺序。前两名出线。</td>
+</tr>
+<tr>
+<td data-key="阶段">上半区</td>
+<td data-key="规则">A1 对 B2、C1 对 D2、E1 对 F2、G1 对 H2。相邻场次的胜队在下一轮交手。</td>
+</tr>
+<tr>
+<td data-key="阶段">下半区</td>
+<td data-key="规则">B1 对 A2、D1 对 C2、F1 对 E2、H1 对 G2。两个半区的胜者在决赛相遇。</td>
+</tr>
+</tbody>
+</table>
+<p>全程中立场单回合，共 <strong>88 场</strong>，包括附加赛 24 场、小组赛 48 场、淘汰赛 15 场和三四名决赛 1 场。附加赛和正赛小组赛允许平局，胜、平、负分别积 3、1、0 分。淘汰赛和三四名决赛打平先加时再点球。半决赛的两支负方在决赛前争夺季军。打开 <strong>晋级之路</strong> 可拖动下方滑条，查看上半区、决赛区、下半区。</p>
+<p><strong>继续踢欧冠</strong>　在自定义锦标赛标题旁点右箭头。50 支候选球队中有 40 队参赛，32 队直通，8 队经两回合附加赛争 4 个名额。36 强进入瑞士轮，每队踢 8 场。前 8 名直进十六强，第 9 至 24 名踢淘汰赛附加赛。</p></section><section id="online"><h2><span>04</span>在线对战与再战</h2><ol>
+<li>两位玩家使用同一版本和相同的球员、球衣资源。在主菜单的 <strong>锦标赛</strong> 下方选择 <strong>在线对战</strong>。</li>
+<li>双方选择相同的连接方式，输入相同的 <strong>4 位数字房间号</strong>，例如 0027，点 <strong>加入房间</strong>。前导零有效。公网无需配置地址，局域网需在同一网络，自建服务器需事先设置相同地址。房间号只用于配对，请私下约定。</li>
+<li>两边各自点选位置，或按 <strong>1 / 2</strong>。P1 固定在左，P2 固定在右。选到同一侧时，一人改选即可。然后各选球员和球衣，双方 <strong>确认换装</strong> 后进入 Mode。自定义素材需两端都有，客户端只交换素材编号。</li>
+<li>P1 默认负责设置。P1 可以点 <strong>交给 P2 设置</strong>，P2 也可点 <strong>申请接管设置</strong>。只有另一方同意才会移交，也能用相同方式交回。移交不会换边或改变键位。<strong>我的键位</strong> 只影响本机本次运行。</li>
+<li>Mode 支持计时赛、主客场双回合、抢分赛、点球大战、金球决胜和自由赛。可调时长、目标进球、主客场优势、两边球门大小、球场大小、背景、障碍和速度。指定主队后，双回合可分开配置两个主场，次回合交换主客身份并保留左右位置。双方点 <strong>确认比赛</strong> 后开球，修改规则会取消就绪。</li>
+<li>自由赛需双方点击结束。正常终场会播放动画，双方可分别查看 <strong>比赛统计</strong>。<strong>再来一局</strong> 沿用同一设置，需对方同意。次回合、加时和点球也需要双方确认。结算页左上角返回或 Esc 可离开，统计页 Esc 回到结算页。</li>
+<li>在比赛进行中返回、按 <strong>Esc</strong> 或断开按退出方 <strong>0–3</strong> 负。联机关闭随机道具及赛中慢放，不写入锦标赛存档。极长的比赛在同步统计时可能简化轨迹并只保留近期事件。终场后球和球员会按惯性继续运动，比分和统计锁定。对方离开后可继续查看统计，再战、加时等需要双方参与的按钮会隐藏。</li>
+</ol></section><section id="network"><h2><span>05</span>连接方式与联机诊断</h2><p><strong>公网</strong>　可跨网络加入，客户端使用 <code>wss://bighead.yifan-zhang.me/v1/room</code>。每间房最多两人，知道房间号的人均可在房间未满时加入。中转服务转发配对、素材编号、比赛设置、操作、比赛状态和统计，不上传头像照片、键位表或存档。</p>
+<p><strong>公网服务可能暂时不可用。</strong> 先确认两端版本、连接方式和房间号一致，再查看<a href="https://bighead.yifan-zhang.me/health">服务状态</a>。正常响应应包含 <code>BigHead Rooms</code> 和 <code>status</code> 为 <code>ok</code>。若无法访问或出现浏览器验证，可尝试局域网或自建服务器。旧版的 <code>RoomServer.txt</code> 可能使客户端默认选中自建连接，可手动选回 <strong>公网</strong>。</p>
+<p><strong>局域网</strong>　两台设备连入同一局域网，确认网络允许设备互访与 UDP 广播。两人选择局域网并填同一房间号即可自动配对。</p>
+<p><strong>自建服务器</strong>　在双方都能访问的电脑上运行 Windows 版的 <code>BigHeadV7.3.exe --room-server</code>，或代码版的 <code>python RoomServer.py</code>。默认使用 TCP 37673。两人选择 <strong>自建服务器</strong> 并填写同一地址。局域网直连和自建 TCP 连接均未启用 TLS，请限于可信网络。</p>
+<h3>为什么看到的位置偶尔会变？</h3>
+<p>双方会先在本地看到自己的动作。先入房的一端根据游戏往返时间调整本机操作的生效时刻，目标等待不超过 75 毫秒。这个数值指补偿等待时间，网络往返仍可能更久。碰撞、进球和赛果由先入房端统一判定，网络波动时画面可能短暂修正。</p>
+<h3>查看本机诊断</h3>
+<p>日志写入游戏目录下的 <code>Logs</code> 文件夹，Mac 应用写入 <code>~/Library/Application Support/BigHeadV7.3/Logs</code>。联机开赛约 2 秒后首次写入，之后约每 5 秒及终场更新。每回合记录一组同名 TXT 和 JSON，保留最近 30 组。先看 TXT 中的中文诊断，再用 JSON 核对具体时段。</p>
+<p>记录包含站位、入房顺序、连接方式、收发与绘制耗时等汇总，不含房间号、IP、实际按键、照片或存档，不自动上传。启动前将环境变量 <code>BIGHEAD_NET_STATS</code> 设为 <code>0</code> 可关闭本机记录。</p></section><section id="keys"><h2><span>06</span>球星、按键与进球回放</h2><p><strong>世界杯阵容</strong>　49 位国家队代表中，18 位沿用已有球星形象，新增 31 位。每人都有常态、进球、丢球三张照片。国家队球衣沿用 8 套，新增 41 套。</p>
+<p><strong>换球员和球衣</strong>　主菜单把鼠标移到玩家身上，可在自定义球员和世界球星之间切换，也可按国家队、俱乐部和自定义球衣筛选。衣柜、自定义球员和世界球星默认按英文名 A–Z 排列。手动排序另存，旧版顺序文件会保留。衣柜每页 12 件，点 <strong>A-Z</strong> 可按英文名重排当前分类。</p>
+<p><strong>编辑球星</strong>　在 <strong>自定义球员 → 世界球星</strong> 点球星卡片，可分别替换常态、进球和丢球三张照片。球星的姓名、简称和球队保持固定。想为一届赛事临时换人，直接用狂野模式的 <strong>换脸</strong> 即可。</p>
+<table class="adapt">
+<thead>
+<tr>
+<th>操作</th>
+<th>单人对战电脑 · 初始设置</th>
+<th>双人 P1</th>
+<th>双人 P2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-key="操作">左移、右移</td>
+<td data-key="单人对战电脑 · 初始设置">←、→</td>
+<td data-key="双人 P1">A、D</td>
+<td data-key="双人 P2">←、→</td>
+</tr>
+<tr>
+<td data-key="操作">跳跃</td>
+<td data-key="单人对战电脑 · 初始设置">↑</td>
+<td data-key="双人 P1">W</td>
+<td data-key="双人 P2">↑</td>
+</tr>
+<tr>
+<td data-key="操作">射门</td>
+<td data-key="单人对战电脑 · 初始设置">空格</td>
+<td data-key="双人 P1">空格</td>
+<td data-key="双人 P2">P</td>
+</tr>
+</tbody>
+</table>
+<p><strong>两人参赛时按当场的人数选键位。</strong> 例如 P2 单独对阵电脑，默认用空格射门。与 P1 交手时，P2 默认用 P 射门。换边、加时和点球时键位跟随玩家身份。可在 <strong>设置 → 键位与名称</strong> 修改。关闭 <strong>单人键位</strong> 后，两人始终用各自的双人键位。</p>
+<p>本地比赛按 <strong>Esc</strong> 暂停，<strong>Enter</strong> 继续。Windows 按 <strong>F11</strong> 切换全屏，Mac 应用按 <strong>⌘F</strong> 切换全屏、<strong>⌘Q</strong> 退出。联机比赛中按 <strong>Esc</strong> 会按弃赛处理。</p>
+<p><strong>保存进球</strong>　离开本场前打开 <strong>比赛统计 → 概览</strong>，悬停在足球图标或点球大战的绿色对勾上预览。点击放大，再点 <strong>导出视频</strong>。录像为 1050 × 750、每秒 50 帧的原速静音视频，优先用本机 FFmpeg 保存为 MP4，编码器不可用时保存为 AVI。赛中自动慢放可在 <strong>设置 → 高级设置 → 进球回放</strong> 开启。</p>
+<p><strong>取用素材</strong>　在资源目录中双击 <code>素材浏览.html</code> 可离线查看球员和球衣。<code>素材索引.csv</code> 列出素材文件，<code>README.md</code> 说明资源结构。</p>
+<h3>音频来源与署名</h3>
+<p>世界杯菜单音乐剪辑自项目提供的视频 <code>909669418-1-208.mp4</code>，加入轻度像素音色、均衡与首尾交叉淡化。比赛时切换为现场声，回到赛事中心继续播放。</p>
+<p>欧冠专属音乐由项目提供的音轨剪辑而成。进入欧冠选择页或读取欧冠存档时播放，开赛后切到球场环境声和比赛音效，回到赛事中心接着播放。在 <strong>设置 → 高级设置</strong> 可分别开关背景音乐和音效。</p>
+<p>菜单四《看台上的二过一》（One-Two on the Terraces）为本项目原创，旋律由像素风铜管和马林巴琴交替演奏。前三首菜单音乐和月球漫步音乐由本项目根据以下公版乐谱改编。</p>
+<ul>
+<li>菜单一　斯科特·乔普林<a href="https://www.loc.gov/item/2023864238/">《卖艺人》</a>，John Stark，1902 年版。</li>
+<li>菜单二　雅克·奥芬巴赫<a href="https://imslp.org/wiki/Orph%C3%A9e_aux_enfers_%28Offenbach%2C_Jacques%29">《地狱中的奥菲欧》</a>第四幕第 28 曲中的《康康舞》，Heugel，1874 年版。</li>
+<li>菜单三　传统吉格舞曲《爱尔兰洗衣妇》，J. Stewart-Robertson 编订的 <a href="https://imslp.org/wiki/The_Athole_Collection_of_the_Dance_Music_of_Scotland_%28Stewart-Robertson%2C_James%29">The Athole Collection</a>，1884 年版。</li>
+<li>月球漫步　爱德华·格里格<a href="https://imslp.org/wiki/Peer_Gynt_Suite_No.1%2C_Op.46_%28Grieg%2C_Edvard%29">《培尔·金特》第一组曲 Op. 46</a>第四曲《在山魔王的宫殿里》，1888 年版。</li>
+</ul>
+<p>「球迷闯入」的 Siu 喊声来自克里斯蒂亚诺·罗纳尔多在 2014 年金球奖颁奖典礼上的发言。片段来源为 <a href="https://instantsbutton.com/sound/ballon-dor-siu">InstantsButton</a>，参照 <a href="https://www.tonosfrikis.com/melodias/movil/cristiano_ronaldo_grito_balon_de_oro_1134.html">Tonos Frikis 典礼录音</a>。</p></section></article>
+    </div>
+  </main>
+  <footer><div class="wrap"><a href="index.html#v7.3">← 返回版本下载</a><a href="#top">回到顶部 ↑</a></div></footer>
+  <script>
+    if (location.protocol === 'file:') {
+      const file = new Blob(["# 大头足球 BigHead V7.3\r\n\r\nYuQirui · Windows · macOS · Python 源码 · 单人、本地双人、在线双人 · 中英双语\r\n\r\n从 V7.2 升到 V7.3，可以带一支国家队打完世界杯，也可以和朋友约一个四位房间号，分处两地踢一场双人赛。原有的欧冠、自定义锦标赛和本地对战都可继续玩。\r\n\r\n## 安装与首次开赛\r\n\r\n- **Windows**　把 ZIP 完整解压到有写入权限的新文件夹，双击 `BigHeadV7.3.exe`。移动游戏时请连同旁边的 `Resources` 一起复制。\r\n- **Mac**　在「关于本机」查看芯片。Apple 芯片选 arm64，Intel 处理器选 Intel。解压后将 `BigHeadV7.3.app` 拖到「应用程序」并启动。应用未经 Apple 公证。若系统提示无法验证开发者，请先核对[项目发布页](https://github.com/PKUBaogu/game.io/releases/tag/v7.3)。仅在确认来源可信后，前往「系统设置 → 隐私与安全性」选择「仍要打开」。\r\n- **代码版**　完整解压后，使用带 Tk 的 Python 3.11。在 `Main.py` 所在文件夹打开终端，先运行 `python -m pip install -r requirements.txt`，再运行 `python Main.py`。macOS 上可将两条命令中的 `python` 换成 `python3.11`。\r\n\r\n**Mac 应用的数据目录**　先启动一次后退出，在访达按 **⌘⇧G**，输入 `~/Library/Application Support/BigHeadV7.3/Resources`。迁移文件时以此目录为准。\r\n\r\n**包内数据**　公开包保留 **19 名自定义人物**，不附带私人设置、赛事存档或录像。不需要旧进度时，直接开始新比赛即可。\r\n\r\n- **踢世界杯**　选择 **锦标赛 → 开始新的锦标赛** 或空档，在自定义锦标赛标题旁点 **左箭头**。右箭头进入欧冠。\r\n- **与朋友联机**　在主菜单的 **锦标赛** 下方点 **在线对战**。两人先约定连接方式和四位数字房间号。\r\n- **调整节奏**　默认游戏速度由 V7.2 的 22 调至 **24**。想沿用原来的节奏，可在 **设置 → 高级设置** 调整。\r\n\r\n## 从 V7.2 迁移存档\r\n\r\n**先保留旧版和备份。** 把 V7.3 与 V7.2 分开放置，避免覆盖新版球衣和球星。Windows 和代码版使用游戏目录下的 `Resources`，Mac 应用使用 `~/Library/Application Support/BigHeadV7.3/Resources`。下列路径均相对于相应的资源目录。\r\n\r\n1. **迁移一届赛事**　在 V7.2 的存档列表选择要保留的赛事，点 **导出 TXT**。到 V7.3 的 30 个存档位中选一个空档，点 **导入 TXT**。TXT 只记录赛事配置与赛果，图片需另行复制。\r\n2. **迁移自定义素材**　先完全退出游戏。备份新旧两边的 `Character/Custom` 和 `Shirt/Custom`，再把旧版用到的自定义人物、替换过的球星照片与自制服装一并迁入新版。遇到同名文件先核对，保留原始文件名和子目录，以免关联错位。\r\n3. **批量迁移**　如要保留原存档位置，也可在退出游戏后复制 `Saves` 中对应的文件。第 1 档是 `tournament.json`，第 2 至第 30 档是 `tournament-2.json` 至 `tournament-30.json`。若目标位置已有赛事，改用 TXT 导入其他空档。旧设置和录像可分别从 `Settings`、`Replays` 备份。想使用新版默认设置时，保留新目录中的设置即可。\r\n4. **检查结果**　在 **锦标赛** 打开原赛事，核对比分、球员和球衣。打开旧存档会直接续赛，想尝试世界杯时请另选空档。新版存档请用 V7.3 继续。\r\n\r\n**欧冠和世界杯的最终排名仅计正赛。** 欧冠从瑞士轮开始，包含其后的淘汰赛附加赛。世界杯从 32 强小组赛开始，包含三四名决赛。正赛前的预选赛只决定晋级，场次、进失球、净胜球、积分和相互战绩均不带入最终排名。未进正赛的球队列在末尾，预选赛比分仍可在赛程中查看。已有存档在读取后按同一规则统计。\r\n\r\n## 从选队到捧起世界杯\r\n\r\n1. 在赛制页用 **← →** 切到世界杯，选好模式、时长和难度，点 **下一步**。\r\n2. 国家队按英文名排序。用滚轮或页码旁的箭头翻页。两人一起参加时，切换玩家标签，各选一支不同的国家队。\r\n3. 点 **抽签至存档** 或 **随机抽签**，查看分档、附加赛对阵和本届未入选的球队。直通正赛或轮空时，可点 **模拟本轮**。\r\n4. 按页面提示开始比赛。每组对阵结束点 **继续** 后自动保存。到 **赛程赛果** 查看比分，在 **赛事总览** 查最终排名和 **重播颁奖**。\r\n\r\n### 三种模式\r\n\r\n- **经典**　49 支国家队各有对应球星，实力、打法和可抽到的档位受球队设定约束。新西兰由克里斯·伍德代表，塞尔维亚由弗拉霍维奇代表。\r\n- **黑马**　球星仍代表原来的国家队，电脑强度按所选难度随机分配，打法和抽签档位也会变化。\r\n- **狂野**　沿用黑马的抽签方式，可以逐队换脸，也可一次打乱 49 队的形象。已占用的形象会互换，球队、球衣和洲别不变。抽签前可以还原。\r\n\r\n### 晋级路线\r\n\r\n| 阶段 | 规则 |\r\n| --- | --- |\r\n| 分档 | 49 队先抽 8、8、8、4、21 个名额，从第五档随机排除 5 支电脑队。玩家保证参赛，只有第一档是种子队。 |\r\n| 附加赛 | 28 队直通。第五档选出 16 队分成 4 个小组，每组 4 队单循环。每组欧洲最多 2 队，其他各洲最多 1 队。每组第一进入正赛第四档。点 **附加赛积分** 查看四组积分榜。 |\r\n| 小组赛 | 32 队分 A 至 H 共 8 组，每档各 1 队。每组欧洲最多 2 队，其他各洲最多 1 队，澳大利亚归入亚足联。每队踢 3 场，按积分、净胜球、进球数排序，仍相同时按抽签顺序。前两名出线。 |\r\n| 上半区 | A1 对 B2、C1 对 D2、E1 对 F2、G1 对 H2。相邻场次的胜队在下一轮交手。 |\r\n| 下半区 | B1 对 A2、D1 对 C2、F1 对 E2、H1 对 G2。两个半区的胜者在决赛相遇。 |\r\n\r\n全程中立场单回合，共 **88 场**，包括附加赛 24 场、小组赛 48 场、淘汰赛 15 场和三四名决赛 1 场。附加赛和正赛小组赛允许平局，胜、平、负分别积 3、1、0 分。淘汰赛和三四名决赛打平先加时再点球。半决赛的两支负方在决赛前争夺季军。打开 **晋级之路** 可拖动下方滑条，查看上半区、决赛区、下半区。\r\n\r\n**继续踢欧冠**　在自定义锦标赛标题旁点右箭头。50 支候选球队中有 40 队参赛，32 队直通，8 队经两回合附加赛争 4 个名额。36 强进入瑞士轮，每队踢 8 场。前 8 名直进十六强，第 9 至 24 名踢淘汰赛附加赛。\r\n\r\n## 在线对战与再战\r\n\r\n1. 两位玩家使用同一版本和相同的球员、球衣资源。在主菜单的 **锦标赛** 下方选择 **在线对战**。\r\n2. 双方选择相同的连接方式，输入相同的 **4 位数字房间号**，例如 0027，点 **加入房间**。前导零有效。公网无需配置地址，局域网需在同一网络，自建服务器需事先设置相同地址。房间号只用于配对，请私下约定。\r\n3. 两边各自点选位置，或按 **1 / 2**。P1 固定在左，P2 固定在右。选到同一侧时，一人改选即可。然后各选球员和球衣，双方 **确认换装** 后进入 Mode。自定义素材需两端都有，客户端只交换素材编号。\r\n4. P1 默认负责设置。P1 可以点 **交给 P2 设置**，P2 也可点 **申请接管设置**。只有另一方同意才会移交，也能用相同方式交回。移交不会换边或改变键位。**我的键位** 只影响本机本次运行。\r\n5. Mode 支持计时赛、主客场双回合、抢分赛、点球大战、金球决胜和自由赛。可调时长、目标进球、主客场优势、两边球门大小、球场大小、背景、障碍和速度。指定主队后，双回合可分开配置两个主场，次回合交换主客身份并保留左右位置。双方点 **确认比赛** 后开球，修改规则会取消就绪。\r\n6. 自由赛需双方点击结束。正常终场会播放动画，双方可分别查看 **比赛统计**。**再来一局** 沿用同一设置，需对方同意。次回合、加时和点球也需要双方确认。结算页左上角返回或 Esc 可离开，统计页 Esc 回到结算页。\r\n7. 在比赛进行中返回、按 **Esc** 或断开按退出方 **0–3** 负。联机关闭随机道具及赛中慢放，不写入锦标赛存档。极长的比赛在同步统计时可能简化轨迹并只保留近期事件。终场后球和球员会按惯性继续运动，比分和统计锁定。对方离开后可继续查看统计，再战、加时等需要双方参与的按钮会隐藏。\r\n\r\n## 连接方式与联机诊断\r\n\r\n**公网**　可跨网络加入，客户端使用 `wss://bighead.yifan-zhang.me/v1/room`。每间房最多两人，知道房间号的人均可在房间未满时加入。中转服务转发配对、素材编号、比赛设置、操作、比赛状态和统计，不上传头像照片、键位表或存档。\r\n\r\n**公网服务可能暂时不可用。** 先确认两端版本、连接方式和房间号一致，再查看[服务状态](https://bighead.yifan-zhang.me/health)。正常响应应包含 `BigHead Rooms` 和 `status` 为 `ok`。若无法访问或出现浏览器验证，可尝试局域网或自建服务器。旧版的 `RoomServer.txt` 可能使客户端默认选中自建连接，可手动选回 **公网**。\r\n\r\n**局域网**　两台设备连入同一局域网，确认网络允许设备互访与 UDP 广播。两人选择局域网并填同一房间号即可自动配对。\r\n\r\n**自建服务器**　在双方都能访问的电脑上运行 Windows 版的 `BigHeadV7.3.exe --room-server`，或代码版的 `python RoomServer.py`。默认使用 TCP 37673。两人选择 **自建服务器** 并填写同一地址。局域网直连和自建 TCP 连接均未启用 TLS，请限于可信网络。\r\n\r\n### 为什么看到的位置偶尔会变？\r\n\r\n双方会先在本地看到自己的动作。先入房的一端根据游戏往返时间调整本机操作的生效时刻，目标等待不超过 75 毫秒。这个数值指补偿等待时间，网络往返仍可能更久。碰撞、进球和赛果由先入房端统一判定，网络波动时画面可能短暂修正。\r\n\r\n### 查看本机诊断\r\n\r\n日志写入游戏目录下的 `Logs` 文件夹，Mac 应用写入 `~/Library/Application Support/BigHeadV7.3/Logs`。联机开赛约 2 秒后首次写入，之后约每 5 秒及终场更新。每回合记录一组同名 TXT 和 JSON，保留最近 30 组。先看 TXT 中的中文诊断，再用 JSON 核对具体时段。\r\n\r\n记录包含站位、入房顺序、连接方式、收发与绘制耗时等汇总，不含房间号、IP、实际按键、照片或存档，不自动上传。启动前将环境变量 `BIGHEAD_NET_STATS` 设为 `0` 可关闭本机记录。\r\n\r\n## 球星、按键与进球回放\r\n\r\n**世界杯阵容**　49 位国家队代表中，18 位沿用已有球星形象，新增 31 位。每人都有常态、进球、丢球三张照片。国家队球衣沿用 8 套，新增 41 套。\r\n\r\n**换球员和球衣**　主菜单把鼠标移到玩家身上，可在自定义球员和世界球星之间切换，也可按国家队、俱乐部和自定义球衣筛选。衣柜、自定义球员和世界球星默认按英文名 A–Z 排列。手动排序另存，旧版顺序文件会保留。衣柜每页 12 件，点 **A-Z** 可按英文名重排当前分类。\r\n\r\n**编辑球星**　在 **自定义球员 → 世界球星** 点球星卡片，可分别替换常态、进球和丢球三张照片。球星的姓名、简称和球队保持固定。想为一届赛事临时换人，直接用狂野模式的 **换脸** 即可。\r\n\r\n| 操作 | 单人对战电脑 · 初始设置 | 双人 P1 | 双人 P2 |\r\n| --- | --- | --- | --- |\r\n| 左移、右移 | ←、→ | A、D | ←、→ |\r\n| 跳跃 | ↑ | W | ↑ |\r\n| 射门 | 空格 | 空格 | P |\r\n\r\n**两人参赛时按当场的人数选键位。** 例如 P2 单独对阵电脑，默认用空格射门。与 P1 交手时，P2 默认用 P 射门。换边、加时和点球时键位跟随玩家身份。可在 **设置 → 键位与名称** 修改。关闭 **单人键位** 后，两人始终用各自的双人键位。\r\n\r\n本地比赛按 **Esc** 暂停，**Enter** 继续。Windows 按 **F11** 切换全屏，Mac 应用按 **⌘F** 切换全屏、**⌘Q** 退出。联机比赛中按 **Esc** 会按弃赛处理。\r\n\r\n**保存进球**　离开本场前打开 **比赛统计 → 概览**，悬停在足球图标或点球大战的绿色对勾上预览。点击放大，再点 **导出视频**。录像为 1050 × 750、每秒 50 帧的原速静音视频，优先用本机 FFmpeg 保存为 MP4，编码器不可用时保存为 AVI。赛中自动慢放可在 **设置 → 高级设置 → 进球回放** 开启。\r\n\r\n**取用素材**　在资源目录中双击 `素材浏览.html` 可离线查看球员和球衣。`素材索引.csv` 列出素材文件，`README.md` 说明资源结构。\r\n\r\n### 音频来源与署名\r\n\r\n世界杯菜单音乐剪辑自项目提供的视频 `909669418-1-208.mp4`，加入轻度像素音色、均衡与首尾交叉淡化。比赛时切换为现场声，回到赛事中心继续播放。\r\n\r\n欧冠专属音乐由项目提供的音轨剪辑而成。进入欧冠选择页或读取欧冠存档时播放，开赛后切到球场环境声和比赛音效，回到赛事中心接着播放。在 **设置 → 高级设置** 可分别开关背景音乐和音效。\r\n\r\n菜单四《看台上的二过一》（One-Two on the Terraces）为本项目原创，旋律由像素风铜管和马林巴琴交替演奏。前三首菜单音乐和月球漫步音乐由本项目根据以下公版乐谱改编。\r\n\r\n- 菜单一　斯科特·乔普林[《卖艺人》](https://www.loc.gov/item/2023864238/)，John Stark，1902 年版。\r\n- 菜单二　雅克·奥芬巴赫[《地狱中的奥菲欧》](https://imslp.org/wiki/Orph%C3%A9e_aux_enfers_%28Offenbach%2C_Jacques%29)第四幕第 28 曲中的《康康舞》，Heugel，1874 年版。\r\n- 菜单三　传统吉格舞曲《爱尔兰洗衣妇》，J. Stewart-Robertson 编订的 [The Athole Collection](https://imslp.org/wiki/The_Athole_Collection_of_the_Dance_Music_of_Scotland_%28Stewart-Robertson%2C_James%29)，1884 年版。\r\n- 月球漫步　爱德华·格里格[《培尔·金特》第一组曲 Op. 46](https://imslp.org/wiki/Peer_Gynt_Suite_No.1%2C_Op.46_%28Grieg%2C_Edvard%29)第四曲《在山魔王的宫殿里》，1888 年版。\r\n\r\n「球迷闯入」的 Siu 喊声来自克里斯蒂亚诺·罗纳尔多在 2014 年金球奖颁奖典礼上的发言。片段来源为 [InstantsButton](https://instantsbutton.com/sound/ballon-dor-siu)，参照 [Tonos Frikis 典礼录音](https://www.tonosfrikis.com/melodias/movil/cristiano_ronaldo_grito_balon_de_oro_1134.html)。\r\n"], {type:'text/markdown;charset=utf-8'});
+      document.getElementById('save-md').href = URL.createObjectURL(file);
+    }
+  </script>
+</body>
+</html>
