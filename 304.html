@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#eef6f4">
-  <title>304博士模拟器</title>
+  <title>304博士模拟器 V1.1</title>
   <style>
 :root{
   color-scheme:light;
@@ -73,6 +73,22 @@ hr{border:none;border-top:2px dashed #d2d8dc;margin:8px 0}
 .quick{font-size:12px;border:1.5px solid #42586a;background:#e1f3fa;padding:2px 8px;display:flex;align-items:center;gap:3px;border-radius:5px;font-weight:bold;box-shadow:1px 1px #42586a}
 .quick.ready{background:#ffdd8a}
 .quick:disabled{opacity:.7}
+.thrift-switch{
+  display:flex;align-items:center;gap:7px;grid-column:1/-1;width:100%;min-height:38px;
+  padding:5px 9px;background:#f1f4f7;border:1.5px solid #a2b3be;border-radius:6px;
+  font-size:14px;font-weight:750;line-height:1.4
+}
+.thrift-switch small{margin-left:auto;color:#49596d;font-size:12px}
+.thrift-switch i{display:block;border:2px solid var(--ink);border-radius:12px;width:36px;padding:2px;background:#bfc8d2}
+.thrift-switch i:after{content:"";display:block;border-radius:50%;width:12px;height:12px;border:1px solid var(--ink);background:white}
+.thrift-switch[aria-checked=true]{border-color:#79bfa7;background:#e1f8ef}
+.thrift-switch[aria-checked=true] i{background:#5adab4}
+.thrift-switch[aria-checked=true] i:after{margin-left:auto}
+.thrift-switch.forced{background:#fff1d3;border-color:#d6a156}
+.thrift-switch.forced small{color:#9d411d}
+.thrift-switch:not(:disabled):hover{border-color:var(--ink)}
+.thrift-switch:not(:disabled):active{transform:translateY(1px)}
+@media(min-width:771px){.stat-body .thrift-switch{margin-top:7px}}
 .stat-info{display:flex;align-items:center;gap:6px;justify-content:flex-end;min-height:25px}
 .stat-info .dim{font-size:12px;margin-right:auto}
 .data-watch{border-top:1.5px solid #e4c57f;background:#fff5d9;padding:8px 13px;color:#714511;font-size:14px;font-weight:700;line-height:1.4}
@@ -177,10 +193,41 @@ details[open] summary{margin-bottom:6px}
 .welcome{background:#e8f6f0;border:1.5px solid #86c2ab;padding:14px;border-radius:8px;gap:13px}
 .welcome h3{font-size:19px}
 .welcome span{font-size:14px;color:#40665c}
-.name-entry label,.save-player{justify-content:space-between}
-.name-entry label{font-weight:700;margin:18px 0 6px}
+.name-entry>label,.save-player{justify-content:space-between}
+.name-entry>label{font-weight:700;margin:12px 0 5px}
 .name-entry input{display:block;width:100%;padding:9px 12px;font-size:16px;border:2px solid var(--ink);border-radius:6px;background:white;color:var(--ink)}
 .name-entry input:focus{outline:3px solid #72d6b8;outline-offset:1px}
+.starter{padding:0;margin:12px 0 0;border:0;min-width:0}
+.starter legend{padding:0;margin-bottom:4px;font-weight:800}
+.starter>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.start-card{position:relative;min-width:0;cursor:pointer}
+.start-card>span{
+  position:relative;width:100%;display:grid;justify-items:center;align-content:center;
+  gap:3px;line-height:1.3;padding:7px 0;border:2px solid #a5b2bf;box-shadow:0 2px #a5b2bf;
+  border-radius:7px;background:#f4f7fa;text-align:center
+}
+.start-card small{color:#485568;font-size:13px}
+.name-entry .start-card input{position:absolute;inset:0;margin:0;width:100%;height:100%;opacity:0;cursor:pointer;z-index:1}
+.start-card input:focus-visible+span{outline:3px solid #1871ad;outline-offset:2px}
+.start-card input:hover+span{border-color:var(--ink)}
+.start-card input:checked+span{border-color:var(--ink);box-shadow:1px 3px var(--ink);background:#c8f2df}
+.boss-select .start-card input:checked+span{background:#ffdf94}
+.start-card input:checked+span:after{content:"";position:absolute;right:8px;top:8px;width:5px;height:9px;
+  border:solid var(--ink);border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.starter p{margin-top:8px;line-height:1.45;font-size:13px;color:#49596d}
+dialog:has([data-cmd=enroll]) .close{display:none}
+@media(max-width:490px){
+  .starter>div{gap:7px}
+  .starter{margin-top:10px}
+  .start-card>span{font-size:13px;padding:7px 0}
+  .start-card svg{width:23px;height:23px}
+  .start-card small,.starter p{font-size:12px}
+}
+@media(max-width:350px){
+  .start-card>span{font-size:12px}
+  .start-card small{font-size:11px}
+  .start-card input:checked+span:after{top:6px;right:5px}
+}
 .name-entry .btn{min-height:44px}
 .name-entry .btn.primary{flex:1}
 .save-player{margin:6px 0}
@@ -260,6 +307,69 @@ details[open] summary{margin-bottom:6px}
   .job-link svg{display:none}
 }
 .box.job-card{padding:12px 14px;line-height:1.5;background:#fffefa}
+.life-summary,.life-summary span,.life-action span:first-child,.aid-row{display:flex;align-items:center;gap:6px}
+.life-summary,.aid-row{justify-content:space-between}
+.life-summary{background:#e1f6eb;border:1.5px solid #8ac9b0;border-radius:6px;padding:8px 12px;color:#165645}
+.life-summary b{font-size:17px}
+.life-feedback{padding:6px 0 0;font-weight:700;color:var(--teal);font-size:13px;line-height:1.5}
+.life-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin:13px 2px 16px 0}
+.life-action{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;text-align:left;gap:4px;line-height:1.4;min-height:96px;padding:10px 12px;border:2px solid var(--ink);box-shadow:2px 3px var(--ink);border-radius:7px;font-size:14px}
+.life-action.eat{background:#ffead4}
+.life-action.exercise{background:#dbf2fa}
+.life-action.sidejob{background:#efe7ff}
+.life-action.care{background:#fce2e9}
+.life-action strong{font-size:16px;letter-spacing:.3px}
+.life-action small{margin-left:auto;font-size:12px;color:#38445b;white-space:nowrap}
+.life-action .life-delta{display:inline-flex;align-items:center;gap:3px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.life-action .life-delta svg{width:15px;height:15px}
+.life-action .life-delta svg+svg{margin-left:3px}
+.life-note{margin:-7px 0 9px;line-height:1.4}
+.life-action:not(:disabled):hover{filter:saturate(1.35);transform:translateY(-1px)}
+.life-action:not(:disabled):active{transform:translate(2px,2px);box-shadow:none}
+.life-action:disabled{background:#f0f2f3;color:#5b6573;border-color:#8795a6;box-shadow:1px 2px #9ba9b1}
+.life-action:disabled svg{filter:grayscale(.7)}
+.life-action span:nth-child(2){font-weight:700}
+.budget-box{padding:11px 13px;border-radius:7px;background:#f9fbff;border:2px solid #aebec9;line-height:1.6}
+.budget-box.low{background:#fffaed;border-color:#cf9549}
+.budget-box p,.club-box p{margin-top:6px;font-size:14px}
+.aid-row{border-top:1px dashed #adbfca;padding-top:9px;margin-top:8px;flex-wrap:wrap}
+.aid-row .btn{font-size:13px}
+.club-box .pair{flex-wrap:wrap;gap:5px}
+.club-box strong{font-size:14px;color:var(--teal)}
+#content .party-path{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;list-style:none;margin:10px 0;padding:0}
+#content .party-path li{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:7px 2px;margin:0;border:1px solid #afc0ca;border-radius:5px;background:#fffefa;color:#475972;line-height:1.35}
+.party-path span{font-size:13px;font-weight:700}
+.party-path small{font-size:12px}
+#content .party-path .done{color:#266454;background:#dff6ef;border-color:#8abfab}
+#content .party-path .current{color:#6a3c19;background:#ffeaad;border-color:#ba8130}
+@media(max-width:490px){
+  .life-summary{padding:7px;font-size:13px}
+  .life-summary span{gap:3px}
+  .life-summary b{font-size:15px}
+  .life-action{font-size:12px;padding:8px;gap:4px}
+  .life-action span:first-child{gap:4px}
+  .life-action strong{font-size:14px}
+  .life-action svg{width:21px;height:21px}
+  .life-action small{font-size:11px}
+  .life-grid{gap:9px}
+  .budget-box{padding:10px}
+  .budget-box p,.club-box p,.club-box strong{font-size:13px}
+  #content .party-path{grid-template-columns:1fr 1fr}
+  #content .party-path li{gap:2px}
+}
+@media(max-width:380px){
+  .life-summary{font-size:12px;flex-wrap:wrap}
+  .life-summary svg{width:16px;height:16px}
+  .life-action{padding:8px 6px;min-height:86px}
+  .life-action span:first-child{gap:3px}
+  .life-action svg{width:18px;height:18px}
+  .life-action strong{font-size:13px;letter-spacing:0}
+  .life-action small{font-size:10px}
+  .life-action .life-delta{gap:1px;font-size:11px}
+  .life-action .life-delta svg{width:13px;height:13px}
+  .life-action .life-delta svg+svg{margin-left:2px}
+  .aid-row .btn{min-height:36px;padding:5px 8px;font-size:12px}
+}
 .job-card h3 span{font-size:13px;font-weight:700;border-radius:5px;padding:2px 8px;background:#ffeac0;color:#76400b}
 .job-research h3 span{background:#deedff;color:#245584}
 .job-company h3 span{background:#d8f4e9;color:#12614c}
@@ -678,7 +788,7 @@ dialog.academic{width:min(93%,690px)}
       <section id="action" class="panel" aria-label="选择本周行动"></section>
       <section id="journal" class="panel" aria-label="实验周记"></section>
     </main>
-    <footer><span id="saved"></span><button data-open="help">游戏规则</button></footer>
+    <footer><span id="saved"></span><button data-open="help">V1.1 · 游戏规则</button></footer>
   </div>
   <dialog id="modal" aria-labelledby="modalTitle">
     <header><h2 id="modalTitle"></h2><button class="plain close" data-cmd="close" title="关闭" aria-label="关闭"><i data-ui="close"></i></button></header>
@@ -704,6 +814,57 @@ dialog.academic{width:min(93%,690px)}
   };
 
   const sprites = {
+    thrift: `
+......###.......
+.....#Yyy#......
+.....#yyo#......
+..##..###.......
+..#P#######.....
+..#PPp####P##...
+.#PWWPPPPPPPp#.#
+##PP#PPPPPPpp##p
+#pPP#PPPPPPpp#.#
+#qPppPPPPPppp#..
+.##PPPPPpppq#...
+..#ppppppqq#....
+...##qqqq##.....
+...#p####p#.....
+...##...##......
+................`,
+    club: `
+.......##.......
+......#yy#......
+...####YY####...
+...#YYyyyyyy#...
+....#yyyyyo#....
+.....#yyy#......
+..##.#o#o#.##...
+.#HH###.###HH#..
+.#HH#.###.#HH#..
+..###oHHHo###...
+.#AAA#HHH#LLL#..
+#AGGG##H##LBBB#.
+#gGG#PWWWp#BBb#.
+.###PPppppp###..
+...#ppppppq#....
+....#######.....`,
+    care: `
+................
+.....######.....
+....#WWFFFc#....
+.....######.....
+....#WWFFTc#....
+...#WWFFFFTc#...
+...#FTTTTTTc#...
+...#CFFWWFFc#...
+...#CFWRRWFc#...
+...#CWRRRRWc#...
+...#CWRRRRWc#...
+...#CFWRRWFc#...
+...#CFFWWFFc#...
+...#cTTTTTcc#...
+....########....
+................`,
     discuss: `
 .##########.....
 #WFFFFFFFFL#....
@@ -1778,15 +1939,46 @@ globalThis.CAMPUS_SCENES = {
 // 学期、兼岗与培养。自然月使用从公元元年起算的连续月份序号，避免跨年时对 YYYYMM 直接相减。
 (() => {
   'use strict';
-  const names = {ta:'助教值班',talk:'谈心谈话',office:'学工办打杂',emergency:'学生突发事件',party:'参加党建',secretary:'组织党建'};
+  const names = {ta:'助教值班',talk:'谈心谈话',office:'学工办打杂',emergency:'学生突发事件',party:'参加党建',secretary:'组织党建',club:'社团活动'};
   const roles = {ta:'助教',advisor:'班主任'};
   const monthlyPay=Object.freeze([4600,4700,4800,4900,5000]);
   const salary=grade=>monthlyPay[Math.min(grade,monthlyPay.length)-1];
   const rolePay=Object.freeze({ta:6000,advisor:1200});
   const month = c => c.y*12+c.m-1;
   const date = n => Math.floor(n/12)+'年'+(n%12+1)+'月';
+  // joined 记录提交申请的自然月。旧版已经转正的玩家保留党员身份。
+  const partyStages=[
+    {label:'入党积极分子',months:12},{label:'发展对象',months:2},
+    {label:'预备党员',months:12},{label:'正式党员',months:0}
+  ];
+  function partyProgress(s){
+    if(s.party)return {index:3,label:partyStages[3].label,left:0};
+    if(!s.joined)return null;
+    let due=s.joined;
+    const now=month(Lab.calendar(s));
+    for (const [index,stage] of partyStages.entries()){
+      due+=stage.months;
+      if(now<due||!stage.months)return {index,label:stage.label,left:Math.max(0,due-now),due};
+    }
+  }
+  function advanceParty(s){
+    if(!s.joined||s.party)return;
+    const stage=partyProgress(s);
+    if(stage.index===3){
+      s.party=true;
+      s.notes.push('预备期结束，正式转为党员。每年 9 月可以申请党支书。');
+    } else if(stage.index&&stage.left===partyStages[stage.index].months){
+      s.notes.push('入党进度更新，成为'+stage.label+'。');
+    }
+  }
+  function nextClubMonth(s){
+    if(!s.clubMonth)return 0;
+    const now=month(Lab.calendar(s));
+    if(s.duties.some(x=>x.kind==='club'&&x.week>=s.week))return now;
+    return s.clubMonth+2*(1+Math.floor((now-s.clubMonth)/2));
+  }
   function init(s) {
-    Object.assign(s,{version:2,role:null,roleMonth:0,serviceWeeks:0,party:false,joined:0,secretary:false,secretaryStart:0,
+    Object.assign(s,{version:2,role:null,roleMonth:0,serviceWeeks:0,party:false,joined:0,clubMonth:0,secretary:false,secretaryStart:0,
       duties:[],backlog:[],awards:0,awardYear:0,scholarship:0,grants:[],jobs:[],mentorCount:0,mentorMonth:0,
       cloneWeek:0,cloneGood:false,flirtWeek:0,flirtMonth:0,crushMonth:0,meetAfter:0,guest:0});
   }
@@ -1810,7 +2002,7 @@ globalThis.CAMPUS_SCENES = {
     return weeks;
   }
   function addParty(s) {
-    if(!s.party) return;
+    if(!s.joined&&!s.party) return;
     const n=month(Lab.calendar(s));
     if(!s.secretary && (n<=s.joined || (n-s.joined)%3!==0)) return;
     const entry=s.duties.find(x=>['party','secretary'].includes(x.kind));
@@ -1834,6 +2026,7 @@ globalThis.CAMPUS_SCENES = {
   }
   function schedule(s,roll) {
     // 旧存档可从最后一次支书排班继续计时。本月先保留固定的支书周，再随机排班主任。
+    advanceParty(s);
     if(s.secretary && !s.secretaryStart) s.secretaryStart=s.duties.find(x=>x.kind==='secretary')?.week||0;
     s.duties=[];
     if(s.secretary) addParty(s);
@@ -1847,10 +2040,17 @@ globalThis.CAMPUS_SCENES = {
       }
     }
     if(!s.secretary) addParty(s);
+    // 固定活动排完后选择剩余周，满排时保留在待补办列表。
+    const elapsed=month(Lab.calendar(s))-s.clubMonth;
+    if(s.clubMonth&&elapsed>0&&elapsed%2===0){
+      const week=slots(s).find(w=>!s.duties.some(x=>x.week===w));
+      if(week)s.duties.push({kind:'club',week});
+      else if(!s.backlog.includes('club'))s.backlog.push('club');
+    }
   }
   function canSecretary(s) {
     const c=Lab.calendar(s);
-    return !s.outcome && s.party && !s.secretary && [3,4].includes(c.grade) && c.m===9 &&
+    return !s.outcome && s.party && !s.secretary && c.m===9 &&
       (s.duties.some(x=>x.kind==='party')||slots(s).some(w=>!s.duties.some(x=>x.week===w)&&!(w===s.week&&s.errand)));
   }
   function choose(s,k,roll) {
@@ -1862,9 +2062,12 @@ globalThis.CAMPUS_SCENES = {
       s.roleMonth=n+Number(k==='ta'&&slots(s).length<2);
       schedule(s,roll);
       s.notes.push('选择担任'+roles[k]+'，从'+date(s.roleMonth)+'起履职。');
-    } else if(k==='party' && !s.party && c.grade===1){
-      s.party=true;s.joined=n;
-      s.notes.push('你成为党员。每三个月安排一周党团活动。');
+    } else if(k==='party' && !s.party && !s.joined && c.grade===1){
+      s.joined=n;
+      s.notes.push('已成为入党积极分子。每三个月安排一周党团活动。');
+    } else if(k==='club' && !s.clubMonth){
+      s.clubMonth=n;
+      s.notes.push('已加入社团。首次活动安排在'+date(n+2)+'，之后每两个月参加一次。');
     } else if(k==='secretary' && canSecretary(s)){
       s.secretary=true;addParty(s);
       s.notes.push('当选党支书。每隔六到七周组织一周党团活动。');
@@ -1875,9 +2078,16 @@ globalThis.CAMPUS_SCENES = {
     const a=CAMPUS_SCENES[id];
     return a[roll(s,0,a.length-1)];
   }
-  function work(s,roll,alter) {
+  function work(s,roll,alter,activity) {
     const k=duty(s);
     if(!scheduled(s)) s.backlog.shift();
+    if(k==='club'){
+      if(activity==='free')return '社团活动 · 在活动现场帮忙签到，本次没有额外开销。';
+      const physical=activity==='health'||(activity!=='mood'&&roll(s,0,1)===1);
+      const effects=physical?{health:roll(s,5,10)}:{mood:roll(s,5,20)};
+      const change=alter(s,{cash:-roll(s,50,200),...effects});
+      return '社团活动 · '+(physical?'和社友一起爬山':'和社友一起看展')+'，'+change+'。';
+    }
     let line=names[k]+' · '+scene(s,k,roll);
     if(k==='party'||k==='secretary') return line;
     s.serviceWeeks++;
@@ -1930,11 +2140,11 @@ globalThis.CAMPUS_SCENES = {
     s.notes.push(y+' 年奖学金'+(amount?'到账 +¥'+amount.toLocaleString('en-US')+'！':'未入选。'));
   }
   function valid(s,int) {
-    return [s.roleMonth,s.joined,s.awards,s.awardYear??0,s.secretaryStart??0,s.scholarship,s.mentorMonth,s.cloneWeek,s.flirtWeek,s.flirtMonth,s.crushMonth,s.meetAfter,s.guest].every(n=>int(n)) &&
+    return [s.roleMonth,s.joined,s.clubMonth,s.awards,s.awardYear??0,s.secretaryStart??0,s.scholarship,s.mentorMonth,s.cloneWeek,s.flirtWeek,s.flirtMonth,s.crushMonth,s.meetAfter,s.guest].every(n=>int(n)) &&
       [s.party,s.secretary,s.cloneGood].every(x=>typeof x==='boolean') && (!s.secretary||s.party) &&
       [null,'ta','advisor'].includes(s.role) && int(s.serviceWeeks,s.role==='ta'?8:48) &&
       int(s.mentorCount,4) && s.cloneWeek<=s.week && s.flirtWeek<=s.week &&
-      Array.isArray(s.duties) && s.duties.length<=3 && s.duties.every(d=>d && int(d.week) && Object.hasOwn(names,d.kind)) &&
+      Array.isArray(s.duties) && s.duties.length<=4 && s.duties.every(d=>d && int(d.week) && Object.hasOwn(names,d.kind)) &&
       Array.isArray(s.backlog)&&s.backlog.every(k=>Object.hasOwn(names,k))&&
       new Set(s.duties.map(d=>d.week)).size===s.duties.length &&
       Array.isArray(s.grants) && s.grants.every(g=>g && int(g.y) && int(g.amount,30000) &&
@@ -1942,7 +2152,7 @@ globalThis.CAMPUS_SCENES = {
       Array.isArray(s.jobs) && s.jobs.every(j=>j && Object.hasOwn(Career.tracks,j.track)&&int(j.start,s.week)&&int(j.due)&&
         ['good','ordinary','pending','rejected'].includes(j.result) && [j.hit,j.good].every(p=>Number.isFinite(p)&&p>=0&&p<=1));
   }
-  globalThis.Campus={init,mandatory,duty,schedule,choose,canSecretary,names,roles,monthlyPay,salary,rolePay,month,date,work,hasPost,awardRate,awards,scholarship,grants,train,scene,valid,defer,scheduled};
+  globalThis.Campus={init,nextClubMonth,partyProgress,partyStages,mandatory,duty,schedule,choose,canSecretary,names,roles,monthlyPay,salary,rolePay,month,date,work,hasPost,awardRate,awards,scholarship,grants,train,scene,valid,defer,scheduled};
 })();
 
 </script>
@@ -1955,6 +2165,8 @@ globalThis.CAMPUS_SCENES = {
     Object.assign(s, {patents:0, instrumentAwards:0, bossLevel:0, healWeek:0, errand:''});
   }
 
+  // 每篇已接收论文使下一次晋升的周概率增加 0.1 个百分点。
+  const promotionRate=s=>s.bossLevel>=2?0:Math.min(1,(5+Lab.accepted(s))*Research.styleFor(s).promotion/1000);
   function draw(s, random, roll) {
     const incident = random(s);
     if (incident < .005) {
@@ -1966,7 +2178,7 @@ globalThis.CAMPUS_SCENES = {
     if (incident < .015) {
       return {id:'chiller_failure', title:'水冷机故障', text:'熟悉的嗡嗡声突然停了，水冷机亮起红灯。激光输出开始忽高忽低。', effects:{laser:-roll(s,20,40)}};
     }
-    if (s.bossLevel < 2 && random(s) < .005) {
+    if (s.bossLevel < 2 && random(s) < promotionRate(s)) {
       s.bossLevel++;
       return {
         id:'promotion', title:s.bossLevel === 1 ? '老板获评杰青' : '老板当选院士',
@@ -1974,7 +2186,7 @@ globalThis.CAMPUS_SCENES = {
         effects:{}
       };
     }
-    if (Lab.calendar(s).grade < 2 || Campus.mandatory(s) || Campus.duty(s) || s.errand || random(s) >= .06) return null;
+    if (Lab.calendar(s).grade < 2 || Campus.mandatory(s) || Campus.duty(s) || s.errand || random(s) >= Research.styleFor(s).errand) return null;
     s.errand = ['chores','instrument','host'][roll(s,0,2)];
     if (s.errand === 'host') {
       return {id:'host', title:'老板安排接待', text:'合作课题组来访，本周必须搞接待。茶歇时也许能和来访导师聊出一个 Idea。', effects:{}};
@@ -2042,7 +2254,7 @@ globalThis.CAMPUS_SCENES = {
       ['','chores','host','instrument'].includes(s.errand);
   }
 
-  globalThis.Surprises = {init,draw,work,injury,valid};
+  globalThis.Surprises = {init,promotionRate,draw,work,injury,valid};
 })();
 
 </script>
@@ -2053,16 +2265,37 @@ globalThis.CAMPUS_SCENES = {
   const weeklyCost=Object.freeze([800,1200]);
   const rentPrice=3000;
   const costRange=weeklyCost.map(n=>n.toLocaleString('en-US')).join('～');
+  const aidThreshold=2000, aidAmount=3000, aidChance=.8;
+  const poor=s=>s.cash<aidThreshold;
+  const frugal=s=>poor(s)||s.thrift;
+  const expenses=s=>frugal(s)?[400,600]:weeklyCost;
+  const costLabel=s=>frugal(s)?'400～600':costRange;
+  const budgetDefaults={thrift:false,savedExpenses:0,aidDue:0,aidCount:0,insured:false};
+  function aidStatus(s){
+    if(s.aidDue)return '还需 '+(s.aidDue-s.week)+' 周';
+    return poor(s)?'':'余额需低于 ¥2,000';
+  }
+  function settleAid(s,random) {
+    if(!s.aidDue||s.week<s.aidDue)return;
+    s.aidDue=0;
+    if(random(s)<aidChance){
+      s.cash+=aidAmount;
+      s.aidCount++;
+      s.notes.push('助学金申请成功，到账 +¥3,000。');
+    }else s.notes.push('助学金申请未通过。余额低于 ¥2,000 时可重新申请。');
+  }
   const worries = [
     '对象的汇报临时被取消了', '对象在雨里摔了一跤', '对象弄丢了珍藏的钥匙扣',
     '对象和好朋友闹了别扭', '对象错过了回家的末班车', '对象忙了一天，回家才发现忘带钥匙'
   ];
   function init(s) {
-    Object.assign(s,{hospital:0,bike:false,bicycle:false,renting:false,rentPaid:false,partnerMood:80,breakupWeek:0,bond:0,upset:'',totalExpense:0});
+    Object.assign(s,budgetDefaults,{hospital:0,bike:false,bicycle:false,renting:false,rentPaid:false,partnerMood:80,breakupWeek:0,bond:0,upset:'',totalExpense:0});
   }
 
   function valid(s,int) {
-    return int(s.hospital,2) && int(s.partnerMood+100,200) && int(s.bond,100) && int(s.totalExpense) &&
+    return typeof s.thrift==='boolean' && typeof s.insured==='boolean' && (!s.insured||s.hospital>0) &&
+      int(s.savedExpenses) && int(s.aidCount) && int(s.aidDue,s.week+2) && (!s.aidDue||s.aidDue>s.week) &&
+      int(s.hospital,2) && int(s.partnerMood+100,200) && int(s.bond,100) && int(s.totalExpense) &&
       int(s.breakupWeek,s.week) && (s.partnerMood<0
         ? s.relationship==='partner'&&(s.breakupWeek>0||!!s.pendingTurn)
         : s.breakupWeek===0) &&
@@ -2071,10 +2304,12 @@ globalThis.CAMPUS_SCENES = {
       (s.relationship==='partner' || (!s.bond && !s.upset));
   }
 
-  function admit(s,reason) {
+  function admit(s,reason,voluntary=false) {
+    if(s.hospital)return false;
     s.hospital=2;
-    s.cash-=2000;
-    s.notes.push(reason+'，住院费 −¥2,000。两周内只能睡觉，出院时健康至少恢复至 80。');
+    s.insured=!voluntary;
+    s.cash-=voluntary?2000:200;
+    s.notes.push(reason+'。'+(voluntary?'主动住院自费 ¥2,000。':'感谢医保，住院只需自付 ¥200。')+'两周内只能爽睡，出院时健康至少恢复至 80。');
     return true;
   }
 
@@ -2113,8 +2348,10 @@ globalThis.CAMPUS_SCENES = {
     const current=Lab.calendar(s),next=Lab.calendar({week:s.week+1});
     if(next.ym===current.ym||next.ym>=Lab.studyDeadline)return null;
     const salary=Campus.salary(next.grade);
-    const balance=s.cash+salary-rentPrice;
-    return {month:next.m, salary,low:s.cash<rentPrice,min:balance-weeklyCost[1],max:balance-weeklyCost[0]};
+    const support=Lab.allowance(s);
+    const balance=s.cash+salary+support-rentPrice;
+    const [low,high]=expenses(s);
+    return {month:next.m, salary,support,low:s.cash<rentPrice,min:balance-high,max:balance-low};
   }
 
   function payRent(s,alter) {
@@ -2126,6 +2363,13 @@ globalThis.CAMPUS_SCENES = {
 
   function option(s,k,roll,alter) {
     if (s.outcome) return false;
+    // 账本设置不占用主行动。余额不足时不改变玩家原有的手动偏好。
+    if(k==='thrift'){
+      if(poor(s))return false;
+      s.thrift=!s.thrift;
+      s.notes.push(s.thrift?'开启省吃俭用，基础生活费减半，每周健康 −1～3、心情 −1～10。':'关闭省吃俭用，基础生活费恢复原价。');
+      return true;
+    }
     // 取消续租是当月的财务决定，休养期间也能停扣，不占用本周行动。
     if (k==='moveout') {
       if (!s.renting) return false;
@@ -2134,7 +2378,18 @@ globalThis.CAMPUS_SCENES = {
       return true;
     }
     if (s.hospital) return false;
-    if (k==='hospital') return s.health<20 && admit(s,'办理了住院手续');
+    if (k==='hospital') return s.health<20 && admit(s,'办理了住院手续',true);
+    if (k==='aid') {
+      if (aidStatus(s))return false;
+      s.aidDue=s.week+2;
+      s.notes.push('已提交助学金申请。第 '+s.aidDue+' 周公布结果，等待期间可正常行动。');
+      return true;
+    }
+    if (k==='care') {
+      if(s.cash<500||s.health>=100)return false;
+      s.notes.push('保养康复，'+alter(s,{cash:-500,health:roll(s,20,30)})+'。');
+      return true;
+    }
     const partner=s.relationship==='partner';
     if (k==='bike' || k==='bicycle') {
       const electric=k==='bike';
@@ -2173,24 +2428,38 @@ globalThis.CAMPUS_SCENES = {
     return (argue?'选餐厅时拌了几句嘴，最后还是分着吃了一碗面。':'一起逛到夜市收摊，回去时绕远路看了看星星。')+change+'。';
   }
 
-  function weekly(s,roll,random,alter,slept=true) {
-    const expense=roll(s,...weeklyCost);
+  function weekly(s,roll,random,alter,slept=true,save=frugal(s)) {
+    const original=roll(s,...weeklyCost);
+    const expense=save?Math.round(original/2):original;
     s.cash-=expense;
     s.totalExpense+=expense;
+    if(save) {
+      s.savedExpenses+=original-expense;
+      const loss=alter(s,{health:-roll(s,1,3),mood:-roll(s,1,10)});
+      s.notes.push('省吃俭用，本周节省 ¥'+(original-expense)+(loss?'，'+loss:'')+'。');
+    }
     if (s.relationship==='partner') {
       alter(s,{love:-roll(s,1,2)});
       if (s.upset) {
-        if (!s.hospital && s.bond>0) s.notes.push('对象还在为上次的事烦恼，'+changeBond(s,-2)+'。');
+        if(!s.hospital){
+          const delta=together(s,{},-roll(s,2,6),alter,-roll(s,2,5));
+          s.notes.push('对象还在为上次的事烦恼。'+(delta?delta+'。':''));
+        }
       } else if (random(s)<(s.renting ? .04 : .08)) {
         s.upset=worries[roll(s,0,worries.length-1)];
         const change=together(s,{},-roll(s,15,25),alter);
         s.notes.push(s.upset+'。'+(change?change+'。':'')+'记得抽空哄一哄。');
+      } else if(!s.hospital){
+        const mood=roll(s,-10,8), bond=roll(s,-5,4);
+        const delta=together(s,{},mood,alter,bond);
+        if(delta)s.notes.push('相处日常，'+delta+'。');
       }
     }
-    // 运动受伤的当周已经用掉了主行动，从下一次睡觉开始计算两周疗程。
+    // 运动受伤当周已用掉主行动，从下一次爽睡开始计算两周疗程。
     if (s.hospital>0 && slept) {
       s.hospital--;
       if (!s.hospital) {
+        s.insured=false;
         s.health=Math.max(80,s.health);
         s.notes.push('两周休养结束，今天出院。当前健康 '+s.health+'。');
       }
@@ -2203,7 +2472,8 @@ globalThis.CAMPUS_SCENES = {
     if (s.renting) payRent(s,alter);
   }
 
-  globalThis.Life={init,valid,option,admit,illness,date,weekly,monthly,bondLabel,costRange,rentPrice,renewal};
+  globalThis.Life={init,valid,option,admit,illness,date,weekly,monthly,bondLabel,costRange,rentPrice,renewal,
+    poor,frugal,expenses,costLabel,budgetDefaults,aidThreshold,aidAmount,aidChance,aidStatus,settleAid};
 })();
 
 </script>
@@ -2289,12 +2559,18 @@ globalThis.CAMPUS_SCENES = {
   }
   const journalFor = key => Object.hasOwn(Career.journals, key) ? Career.journals[key] : Career.journals.jpc;
   const percent = n => Math.round(n * 100);
+  const styles={
+    relaxed:{name:'摆',weeks:2,errand:.03,bonus:-5,promotion:.5},
+    balanced:{name:'中',weeks:0,errand:.06,bonus:0,promotion:1},
+    intense:{name:'卷',weeks:-1,errand:.10,bonus:5,promotion:1.5}
+  };
+  const styleFor=s=>styles[s.bossStyle]||styles.balanced;
   const bossBonus = s => 5 * (s.bossLevel || 0);
-  // rate 只保存基础送审率和读文献加成，结算时动态加上老板当前的头衔。
-  // 这样待审旧稿也能受益，改投和读档不会重复叠加。
-  const deskRate = (s, rate = .5) => (percent(rate) + bossBonus(s)) / 100;
+  const journalBonus = s => bossBonus(s)+styleFor(s).bonus;
+  // 稿件仅保存基础送审率和文献加成，初筛或外审时再叠加老板风格与头衔。
+  const deskRate = (s, rate = .5) => (percent(rate) + journalBonus(s)) / 100;
   const deskLimit = s => deskRate(s, .65);
-  const reviewBonus = s => 5 * (s.citations || 0) + bossBonus(s);
+  const reviewBonus = s => 5 * (s.citations || 0) + journalBonus(s);
 
   // 接收、小修、大修、拒稿。顶刊首轮把加成转给大修，避免任何加成绕过复审。
   function odds(s, key, round = 1) {
@@ -2303,8 +2579,10 @@ globalThis.CAMPUS_SCENES = {
     const top = journal.tier === 'top';
     if (top && round > 1) return [(10 + bonus) / 100, .10, .10, (70 - bonus) / 100];
     const points = journal.verdict.map(percent);
-    points[top ? 2 : 0] += bonus;
-    points[3] -= bonus;
+    const target=top?2:0;
+    const transfer=Math.min(points[3],Math.max(-points[target],bonus));
+    points[target] += transfer;
+    points[3] -= transfer;
     return points.map(n => n / 100);
   }
 
@@ -2439,7 +2717,7 @@ globalThis.CAMPUS_SCENES = {
     }
   }
 
-  globalThis.Research = {kinds,kindOf,writingCost,discuss,work,mail,read,odds,paperOdds,bossBonus,deskRate,deskLimit,reviewBonus,
+  globalThis.Research = {styles,styleFor,journalBonus,kinds,kindOf,writingCost,discuss,work,mail,read,odds,paperOdds,bossBonus,deskRate,deskLimit,reviewBonus,
     publication,restoreReviews,decisionKeys};
 })();
 
@@ -2460,11 +2738,12 @@ globalThis.CAMPUS_SCENES = {
     ['毕业答辩', 202806, '通过创新性审核，至少完成 3 篇初稿，其中至少 1 篇已接收。专利不计入初稿'],
     ['正式毕业', 202807, '答辩通过后的下一个月办理毕业手续']
   ];
-  Object.assign(actions,{duty:'校园事务',mentor:'培养小弟',job:'找工作',sleep:'睡觉',patent:'写专利',appeal:'写申诉信',discuss:'与老板讨论'});
+  Object.assign(actions,{duty:'校园事务',mentor:'培养小弟',job:'找工作',sleep:'爽睡',sidejob:'赚外快',patent:'写专利',appeal:'写申诉信',discuss:'与老板讨论'});
   const recovery=s=>s.hospital?'hospital':s.health<0?'health':s.mood<0?'mood':'';
   const pressure=s=>calendar(s).grade<5?0:Career.best(s)?5:10;
-  const option=(s,k)=>!s.pendingTurn&&(!recovery(s)||k==='hospital'||k==='moveout')&&Life.option(s,k,roll,alter)&&record(s,k);
+  const option=(s,k)=>!s.pendingTurn&&(!recovery(s)||['hospital','moveout','thrift','aid'].includes(k))&&Life.option(s,k,roll,alter)&&record(s,k);
   const extras={eat:actions.eat,flirt:actions.flirt,commit:'确认关系',comfort:'哄对象',service:'预约检修',
+    thrift:'切换省吃俭用',aid:'申请助学金',care:'保养康复',club:'加入社团',
     hospital:'主动住院',bike:'买电动车',bicycle:'买自行车',rent:'租房',moveout:'搬回宿舍',
     party:'申请入党',secretary:'当党支书',ta:'选择助教',advisor:'选择班主任'};
   const cloneActions={align:'cloneAlign',experiment:'cloneExperiment',skip:'cloneSkip'};
@@ -2552,7 +2831,8 @@ globalThis.CAMPUS_SCENES = {
   }
   function limit(s,grade=calendar(s).grade) {
     const {top,high,normal}=Career.tally(s);
-    return grade===1 ? Infinity : Math.max(1,6+normal+high*2+top*3-grade);
+    const normalWeeks=Math.max(1,6+normal+high*2+top*3-grade);
+    return grade===1?Infinity:Math.max(1,normalWeeks+Research.styleFor(s).weeks);
   }
   const laserMin = 50;
   const laserBlock = laser => laser < laserMin ? '激光须达到 '+laserMin : '';
@@ -2563,8 +2843,14 @@ globalThis.CAMPUS_SCENES = {
     return e.id !== 'arrival' && (!e.months || e.months.includes(m)) &&
       (!e.minYear || grade >= e.minYear) && (!e.maxYear || grade <= e.maxYear) && (!e.partner || s.relationship === 'partner');
   };
-  function newGame(seed = Math.floor(Math.random() * 4294967296)) {
-    const s = {seed, week:1, health:100, mood:100, cash:10000, laser:100, love:0, meals:0,
+  const families={
+    poor:{name:'穷苦大学生',cash:5000,monthly:0},
+    comfortable:{name:'小康家庭',cash:20000,monthly:0},
+    rich:{name:'富哥',cash:50000,monthly:2000}
+  };
+  const allowance=s=>families[s.family]?.monthly||0;
+  function newGame(seed = Math.floor(Math.random() * 4294967296),family='comfortable',bossStyle='balanced') {
+    const s = {seed,family,bossStyle, week:1, health:100, mood:100, cash:families[family].cash, laser:100, love:0, meals:0,
       relationship:'single', homework:0, reading:0, citations:0, experiments:0, good:0, bad:0, goodIdeas:0, badIdeas:0, streak:0, warnings:0,
       papers:[], milestones:milestones.map(([,ym]) => ({due:ym,passed:0,delays:0})),
       history:[], recent:[], event:null, notes:[], outcome:null, serviced:false,stats:emptyStats()};
@@ -2600,10 +2886,10 @@ globalThis.CAMPUS_SCENES = {
   }
   function drawEvent(s,discharged=false) {
     if (s.outcome) return;
-    if(s.hospital===2)return showEvent(s,{id:'sports_injury',title:'运动重伤 · 紧急住院',text:'运动时脚踝受了重伤。校医院收取了 2,000 元住院费，接下来两周只能睡觉。'});
+    if(s.hospital===2)return showEvent(s,{id:'sports_injury',title:'运动重伤 · 紧急住院',text:'运动时脚踝受了重伤。感谢医保，只需自付 200 元。接下来两周只能爽睡。'});
     if(s.hospital) return showEvent(s,{id:'ward',title:'住院休养',text:'护士提醒你按时休息。这周不用去实验室，安心睡一觉吧。'});
     if(!discharged&&Life.illness(s,random)){
-      return showEvent(s,{id:'illness',title:'突发疾病',text:'你因病入院，需要休养两周。医院已收取 2,000 元住院费。'});
+      return showEvent(s,{id:'illness',title:'突发疾病',text:'你因病入院，需要休养两周。感谢医保，只需自付 200 元。'});
     }
     const {grade,m} = calendar(s);
     if (grade>=2 && s.relationship === 'single' && s.week >= s.meetWeek && Campus.month(calendar(s))>=s.meetAfter) {
@@ -2629,10 +2915,10 @@ globalThis.CAMPUS_SCENES = {
   function block(s,action,id,journal='jpc') {
     if (s.outcome) return '本局已结束';
     if(s.pendingTurn) return '请先完成分身行动';
-    if(s.hospital) return action==='sleep'?'':'住院期间只能睡觉';
+    if(s.hospital) return action==='sleep'?'':'住院期间只能爽睡';
     const {grade,holiday} = calendar(s);
     const rest=recovery(s);
-    if(rest==='health'&&action!=='sleep') return '健康不足，只能睡觉';
+    if(rest==='health'&&action!=='sleep') return '健康不足，只能爽睡';
     if(action==='eat') {
       if(s.meals>=3) return '本周已吃 3 次';
       return s.cash<300?'至少预留 ¥300':'';
@@ -2675,12 +2961,14 @@ globalThis.CAMPUS_SCENES = {
     }
     return Object.hasOwn(actions,action) ? '' : '未知行动';
   }
+  const servicePrice=s=>3000+300*s.stats.counts.service;
   function service(s) {
-    if (s.outcome || s.pendingTurn || recovery(s) || s.serviced || s.cash < 4000 || s.laser === 100) return false;
+    const fee=servicePrice(s);
+    if (s.outcome || s.pendingTurn || recovery(s) || s.serviced || s.cash < fee || s.laser === 100) return false;
     s.serviced = true;
-    s.cash -= 4000;
+    s.cash -= fee;
     s.laser = 100;
-    s.notes.push('预约检修，花费 ¥4,000，激光恢复至 100。');
+    s.notes.push('预约检修，花费 ¥'+fee.toLocaleString('en-US')+'，激光恢复至 100。');
     return record(s,'service');
   }
   function commit(s) {
@@ -2843,7 +3131,7 @@ globalThis.CAMPUS_SCENES = {
     const current = calendar(s);
     const prev = {week:s.week, date:current.date, event:s.event, action:actions[action], extra:s.notes};
     s.notes = [];
-    const resting=!!recovery(s);
+    const resting=!!recovery(s),frugal=Life.frugal(s);
     if(resting) Campus.defer(s);
     const before=resources.map(k=>s[k]);
     const detail=action==='duty'?Campus.duty(s):action==='submit'?journal:action==='job'?id:null;
@@ -2881,6 +3169,9 @@ globalThis.CAMPUS_SCENES = {
         result = '运动了一周，'+(change || '健康和心情已经满格。');
         break;
       }
+      case 'sidejob':
+        result='接了一单外快，'+alter(s,{health:-roll(s,5,10),mood:-roll(s,5,20),cash:roll(s,300,2000)})+'。';
+        break;
       case 'sleep':
         result = '睡了个饱，'+(alter(s,{health:roll(s,10,20),mood:roll(s,1,5)})||'健康和心情已经满格。');
         break;
@@ -2891,7 +3182,7 @@ globalThis.CAMPUS_SCENES = {
       case 'appeal':result=appealPatent(s,id);break;
       case 'duty': {
         if(s.errand && Campus.scheduled(s)) s.backlog.push(Campus.scheduled(s));
-        result=s.errand?Surprises.work(s,random,roll,alter):Campus.work(s,roll,alter);
+        result=s.errand?Surprises.work(s,random,roll,alter):Campus.work(s,roll,alter,id);
         break;
       }
       case 'mentor':result=Campus.train(s,roll,alter,random);break;
@@ -2907,13 +3198,13 @@ globalThis.CAMPUS_SCENES = {
     resources.forEach((k,i)=>{s.stats.spent[k]+=Math.max(0,before[i]-s[k]);});
     // 只有分身行动（或主动跳过）结束后，才结算当周消耗、审稿和日历。
     if(gained) s.laser=clamp(s.laser+gained);
-    s.pendingTurn={prev,result,good,resting};
+    s.pendingTurn={prev,result,good,resting,frugal:frugal||Life.poor(s)};
     if(!resting&&!s.hospital&&!current.holiday&&s.mentorCount>=4&&s.cloneWeek!==s.week) return true;
     return finishWeek(s);
   }
   function finishWeek(s){
     const current=calendar(s);
-    const {prev,result,good,resting}=s.pendingTurn;
+    const {prev,result,good,resting,frugal}=s.pendingTurn;
     s.pendingTurn=null;
     const loss=pressure(s);
     if(loss){
@@ -2932,7 +3223,7 @@ globalThis.CAMPUS_SCENES = {
     const wear = roll(s,0,current.wearMax);
     s.laser = clamp(s.laser-wear);
     const discharged=s.hospital===1;
-    prev.expense=Life.weekly(s,roll,random,alter,prev.action===actions.sleep);
+    prev.expense=Life.weekly(s,roll,random,alter,prev.action===actions.sleep,frugal);
     s.week++;
     s.meals=0;
     const next = calendar(s);
@@ -2952,11 +3243,17 @@ globalThis.CAMPUS_SCENES = {
       const salary=Campus.salary(next.grade);
       s.cash+=salary;
       s.notes.push(next.m+' 月津贴到账 +¥'+salary.toLocaleString('en-US')+'。');
+      const support=allowance(s);
+      if(support){
+        s.cash+=support;
+        s.notes.push('家里发来本月补贴 +¥'+support.toLocaleString('en-US')+'。');
+      }
       Life.monthly(s,alter);
       Campus.schedule(s,roll);
       Campus.awards(s,random);
       if(next.y!==current.y) Campus.scholarship(s,current.y,random,roll);
     }
+    Life.settleAid(s,random);
     checkRelationship(s);
     patentMail(s);
     Research.mail(s,random,roll,alter);
@@ -3012,8 +3309,9 @@ globalThis.CAMPUS_SCENES = {
     const pending=s?.pendingTurn;
     const okTurn=pending===null||(pending&&pending.prev&&pending.prev.week===s.week&&isEvent(pending.prev.event)&&
       strings(pending.prev.extra)&&strings([pending.prev.action,pending.prev.date,pending.result])&&
-      typeof pending.good==='boolean'&&pending.resting===false&&s.mentorCount===4&&!s.hospital&&!calendar(s).holiday);
-    return !!s && !!okTurn && s.version===2 && validName(s.playerName) && validStats(s.stats) && int(s.seed,4294967295) && int(s.week,50000) && s.week >= 1 && validImpression(s.firstImpression,s.week) &&
+      typeof pending.good==='boolean'&&(pending.frugal===undefined||typeof pending.frugal==='boolean')&&pending.resting===false&&s.mentorCount===4&&!s.hospital&&!calendar(s).holiday);
+    return !!s && !!okTurn && s.version===2 && validName(s.playerName) &&
+      (s.family===null||Object.hasOwn(families,s.family)) && Object.hasOwn(Research.styles,s.bossStyle) && validStats(s.stats) && int(s.seed,4294967295) && int(s.week,50000) && s.week >= 1 && validImpression(s.firstImpression,s.week) &&
       Life.valid(s,int) && Number.isSafeInteger(s.cash) && Array.isArray(s.patentWeeks) && s.patentWeeks.every(w=>int(w,s.week)) &&
       Array.isArray(s.patentApps)&&s.patentApps.every((app,i)=>validPatent(app,i,s)) &&
       Array.isArray(s.news)&&s.news.every(n=>n&&int(n.week,s.week)&&strings([n.key,n.title,n.text])&&typeof n.read==='boolean') &&
@@ -3040,11 +3338,13 @@ globalThis.CAMPUS_SCENES = {
     const stats=s.stats=emptyStats();
     const {counts,spent}=stats;
     const actionFor=new Map(Object.entries(actions).map(([k,label])=>[label,k]));
+    actionFor.set('睡觉','sleep');
     const patterns={
       eat:/^本周第\s*\d+\s*次爽吃/,flirt:/^(聊到了深夜|对方已读不回)/,
       service:/^预约检修/,commit:/^你们决定正式交往/,hospital:/^办理了住院手续/,
       bike:/^买了辆新电动车/,bicycle:/^买了辆新自行车/,rent:/^(本月(?:合租)?房租|重新入住)/,
-      moveout:/^搬回了宿舍/,comfort:/^放下手里的事/,party:/^你成为党员/,secretary:/^当选党支书/,
+      moveout:/^搬回了宿舍/,comfort:/^放下手里的事/,party:/^(你成为党员|已成为入党积极分子)/,secretary:/^当选党支书/,
+      care:/^保养康复/,club:/^已加入社团/,aid:/^已提交助学金申请/,thrift:/^(开启|关闭)省吃俭用/,
       ta:/^选择担任助教/,advisor:/^选择担任班主任/
     };
     function extra(notes){
@@ -3108,7 +3408,12 @@ globalThis.CAMPUS_SCENES = {
       if(s.relationship!=='single'){s.guest=1;s.crushMonth=Campus.month(calendar(s))+1;}
       for(const p of s.papers) if(p.submitted||p.stage==='accepted')p.journal='jpc';
     }
+    // V1.0 存档保留既有资金，不追溯发放初始金或家庭补贴。
+    if(s.family===undefined)s.family=null;
+    if(s.bossStyle===undefined)s.bossStyle='balanced';
     if(s.hospital===undefined)Life.init(s);
+    for(const [key,value] of Object.entries(Life.budgetDefaults))if(s[key]===undefined)s[key]=value;
+    if(s.clubMonth===undefined)s.clubMonth=0;
     if(s.breakupWeek===undefined)s.breakupWeek=s.relationship==='partner'&&s.partnerMood<0?s.week:0;
     if(s.bicycle===undefined)s.bicycle=false;
     if(s.bond===undefined)s.bond=s.relationship==='partner'?80:0;
@@ -3140,13 +3445,16 @@ globalThis.CAMPUS_SCENES = {
     }
     if(Array.isArray(s.history)&&Array.isArray(s.papers)){
       if(s.stats===undefined)restoreStats(s);
+      if(s.stats?.counts&&typeof s.stats.counts==='object'){
+        for(const k of ['sidejob','care','aid','thrift','club'])s.stats.counts[k]??=0;
+      }
       Research.restoreReviews(s);
     }
     if(s.outcome===null&&int(s.week,50000)&&calendar(s).ym>=studyDeadline)dropout(s);
     return s;
   }
   const choose=(s,k)=>!s.pendingTurn&&!recovery(s)&&Campus.choose(s,k,roll)&&record(s,k);
-  globalThis.Lab = {newGame, calendar, milestones, studyDeadline, filePatent, patentChances, act, block, laserMin, laserBlock, probability, reviewRate, accepted, drafts, limit, actions, service, commit, validate, migrate,choose,flirt,clone,recovery,impression,pressure,option,missedFlirtMonths,breakupDue,statistics,actionGroups};
+  globalThis.Lab = {newGame, families, allowance, calendar, milestones, studyDeadline, filePatent, patentChances, act, block, laserMin, laserBlock, probability, reviewRate, accepted, drafts, limit, actions, servicePrice, service, commit, validate, migrate,choose,flirt,clone,recovery,impression,pressure,option,missedFlirtMonths,breakupDue,statistics,actionGroups};
 })();
 
 </script>
@@ -3158,7 +3466,7 @@ globalThis.CAMPUS_SCENES = {
   const rentTitle='续租提醒';
   function rentText(s,rent){
     const money=n=>(n<0?'−¥':'¥')+Math.abs(n).toLocaleString('en-US');
-    return (rent.low?'当前余额不足一个月的房租。':'')+'余额 '+money(s.cash)+'，'+rent.month+' 月工资 '+money(rent.salary)+'，房租 '+money(Life.rentPrice)+'。计入本周生活费后，预计续租后余额 '+money(rent.min)+' 至 '+money(rent.max)+'，未计其他收支。';
+    return (rent.low?'当前余额不足一个月的房租。':'')+'余额 '+money(s.cash)+'，'+rent.month+' 月工资 '+money(rent.salary)+(rent.support?'，家庭补贴 '+money(rent.support):'')+'，房租 '+money(Life.rentPrice)+'。计入本周生活费后，预计续租后余额 '+money(rent.min)+' 至 '+money(rent.max)+'，未计其他收支。';
   }
   function collect(s,old) {
     const c=Lab.calendar(s),next=s.week!==old.week;
@@ -3201,18 +3509,31 @@ globalThis.CAMPUS_SCENES = {
       if(Campus.canSecretary(s))add('campus','党支书竞选开放','本月可以担任党支书，每约一个半月组织一次活动。');
     }
     if(next&&c.grade===1&&c.m===8&&c.day<=7&&s.homework<16)add('goals','作业截止提醒','距离课程达标还差 '+(16-s.homework)+' 次作业，9 月开学前结算。');
-    if(next&&s.week===2)add('life','生活账本已更新','每周扣除 '+Life.costRange+' 元生活费，可在「生活」查看收支、买电动车或办理住院。');
+    if(next&&s.week===2)add('life','生活账本已更新','每周基础生活费 '+Life.costRange+' 元。「生活」里可省吃俭用、爽吃、运动或赚外快。');
+    if(!Life.poor(old)&&Life.poor(s))add('life','余额低于 ¥2,000 · 强制省吃俭用','基础生活费减半。每周健康 −1～3、心情 −1～10。可在「生活」免费申请 ¥3,000 助学金，2 周后出结果。');
+    if(!old.aidDue&&s.aidDue)add('life','已提交助学金申请','第 '+s.aidDue+' 周公布结果，成功率 80%。等待期间不占主行动。');
+    if(old.aidDue&&!s.aidDue&&next){
+      const paid=s.aidCount>old.aidCount;
+      add('life',paid?'助学金到账':'助学金未通过',paid?'收到 ¥3,000 助学金，已计入余额。':'未获资助。余额低于 ¥2,000 时可再次申请。');
+    }
+    if(!old.clubMonth&&s.clubMonth)add('life','已加入社团',s.notes.at(-1));
     if((!old.bike&&s.bike)||(!old.bicycle&&s.bicycle))add('life','提车啦！',s.notes.at(-1));
     if(!old.renting&&s.renting)add('life',s.relationship==='partner'?'开始一起租房':'住进新房',s.notes.at(-1)+' 租房期间心情损失降低约四分之一。');
     const rent=Life.renewal(s);
     if(rent&&(next||!old.renting))add('life',rentTitle,rentText(s,rent));
     if(old.renting&&!s.renting)s.news.forEach(n=>{if(n.title===rentTitle)n.read=true;});
-    if(!old.party&&s.party)add('campus','成为党员',s.notes.at(-1));
+    const stage=Campus.partyProgress(s);
+    if(stage&&stage.index!==Campus.partyProgress(old)?.index){
+      add('campus',s.party?'已转为正式党员':'入党进度 · '+stage.label,s.party?'每年 9 月可申请担任党支书。校奖概率提高 10 个百分点。':
+        '还需 '+stage.left+' 个月进入'+Campus.partyStages[stage.index+1].label+'阶段。可在校园事务查看进度。');
+    }
     if(!old.secretary&&s.secretary)add('campus','当选党支书',s.notes.at(-1));
     if(!old.role&&s.role)add('campus','新岗位 · '+Campus.roles[s.role],s.notes.at(-1)+(Campus.duty(s)?' 本周需要'+Campus.names[Campus.duty(s)]+'。':''));
-    if(!old.hospital&&s.hospital&&s.event.id==='sports_injury')
-      add('life',s.event.title,s.history.at(-1).result+' 住院费 2,000 元，接下来两周只能睡觉，原定任务顺延。');
-    else if(!old.hospital&&s.hospital)add('life',s.event.id==='illness'?'突发疾病 · 紧急入院':'已办理住院','住院费 2,000 元，接下来两周只能睡觉。原定任务会顺延。');
+    if(!old.hospital&&s.hospital){
+      const reason=s.event.id==='sports_injury'?s.event.title:s.insured?'突发疾病 · 紧急入院':'已办理住院';
+      const cost=s.insured?'感谢医保，住院仅自付 200 元。':'主动住院不报销，自费 2,000 元。';
+      add('life',reason,(s.event.id==='sports_injury'?s.history.at(-1).result+' ':'')+cost+'接下来两周只能爽睡，原定任务顺延。');
+    }
     else if(old.hospital&&!s.hospital)add('life','今天出院','健康已恢复至 '+s.health+'，可以重新安排每周行动。');
     else if(!s.hospital&&old.health>=20&&s.health<20)add('life','健康低于 20','可以花 2,000 元住院两周，出院时健康至少为 80。');
     if(next&&s.event.id==='meet')add('romance',s.event.title,s.event.text);
@@ -3275,7 +3596,10 @@ globalThis.CAMPUS_SCENES = {
       if(['ac_failure','chiller_failure','leak','promotion','chores','host','instrument'].includes(s.event.id))add('journal',s.event.title,s.event.text);
       if(s.healWeek>old.healWeek&&s.event.id!=='sports_injury')add('life','运动受伤',last.result);
       if(c.holidayWeek===1)add('journal',c.holiday+'开始','你的心情已恢复到 100。接下来两周暂停做实验和调光，其他行动照常。');
-      if(Campus.duty(s)&&!s.errand&&!Lab.recovery(s)&&!Campus.mandatory(s))add('campus','本周安排 · '+Campus.names[Campus.duty(s)],'需要用本周主行动完成。'+(s.mentorCount===4&&!c.holiday?'完成后仍可使用分身。':''));
+    }
+    if(next&&Campus.duty(s)&&!s.errand&&!Lab.recovery(s)&&!Campus.mandatory(s)){
+      const club=Campus.duty(s)==='club';
+      add(club?'life':'campus','本周安排 · '+Campus.names[Campus.duty(s)],'需要用本周主行动完成。'+(club?'可以花 ¥50～200 参加爬山或看展，也可免费帮忙签到。':'')+(s.mentorCount===4&&!c.holiday?'完成后仍可使用分身。':''));
     }
     list.sort((a,b)=>Number(b.key==='goals')-Number(a.key==='goals'));
     s.news.unshift(...list);
@@ -3457,7 +3781,8 @@ globalThis.CAMPUS_SCENES = {
     }
     rect(34,y+5,532,1,line);
     icon('flask',35,y+20,24);
-    text(stats.legacy?'旧存档按周记补录，早期记录可能不完整':'304 实验室  ·  物理化学',68,y+33,14,600,sub);
+    const profile=(Lab.families[s.family]?.name||'旧版入学')+'  ·  老板风格「'+Research.styleFor(s).name+'」';
+    text(stats.legacy?'旧存档按周记补录，早期记录可能不完整':'V1.1  ·  '+profile,68,y+33,14,600,sub,'left',335);
     right('2023.09 — '+c.y+'.'+String(c.m).padStart(2,'0'),564,y+33,14,700,sub);
     return canvas.toDataURL('image/png');
   }
@@ -3509,7 +3834,7 @@ globalThis.CAMPUS_SCENES = {
   }
   const defaultName='小博';
   let s = getSlot(auto);
-  const firstVisit=!s;
+  let firstVisit=!s;
   if(firstVisit)s={...G.newGame(),playerName:defaultName};
   function persist() {
     saved = storeSlot(auto);
@@ -3548,6 +3873,14 @@ globalThis.CAMPUS_SCENES = {
       <div class="data-count"><span>已连续 ${streak} 周</span>${bar(streak/limit*100,urgent?'#ff7571':'#ffbd47')}<strong>${hint}</strong></div>
     </div>`;
   }
+  function thriftSwitch(){
+    const active=s.pendingTurn?.frugal??Life.frugal(s),forced=Life.poor(s);
+    const label=forced?'强制开启':active?'已开启':'已关闭';
+    return `<button class="thrift-switch ${forced?'forced':''}" role="switch" aria-checked="${active}"
+      data-cmd="option-thrift" ${forced||s.outcome||s.pendingTurn?'disabled':''}
+      title="生活费减半，每周健康 −1～3、心情 −1～10。余额低于 ¥2,000 时强制开启。">
+      ${I('thrift',24)}<span>省吃俭用</span><small>${label}</small><i aria-hidden="true"></i></button>`;
+  }
   function drawStatus(c) {
     const single = s.relationship === 'single', partner = s.relationship==='partner';
     const lowLaser=!!G.laserBlock(s.laser);
@@ -3559,13 +3892,14 @@ globalThis.CAMPUS_SCENES = {
         ${stat('laser','激光状态','#42cabb',lowLaser)}
         <div class="stat-info"><span class="dim">做实验需激光 ≥ ${G.laserMin}</span>${repair}</div>
         <hr>
-        <button class="row stat-link" data-open="life" title="每周生活费 ¥${Life.costRange}，查看生活账本">
-          ${caption('cash','金钱')}<b class="stat-value ${s.cash<0?'risk':''}">¥${num(s.cash)}</b></button>
+        <button class="row stat-link" data-open="life" title="每周生活费 ¥${Life.costLabel(s)}，查看生活账本">
+          ${caption('cash','金钱')}<b class="stat-value ${Life.poor(s)?'risk':''}">¥${num(s.cash)}</b></button>
         <button class="row stat-link" data-open="paper" title="查看已接收文章与科研工作台">
           ${caption('paper','已接收文章')}<span class="stat-value"><b>${G.accepted(s)}</b> 篇</span></button>
         <button class="row stat-link" data-open="romance" title="${partner?'查看恋爱日记':'查看心动嘉宾和好感度'}">
           ${caption('love',single?'心动嘉宾':partner?'对象好感':'嘉宾好感')}
           ${single?`<span class="stat-value dim">${I('lock',16)}未解锁</span>`:`<span class="stat-value"><b>${s.love}</b> / 100</span>`}</button>
+        ${s.outcome?'':thriftSwitch()}
       </div>${dataWatch(c)}`;
   }
   function drawSemester() {
@@ -3598,10 +3932,8 @@ globalThis.CAMPUS_SCENES = {
     const reason=G.block(s,k);
     const tip={
       experiment:'好数据概率 '+G.probability(s.laser)+'%'+(G.calendar(s).grade===1?'，博一本月剩余 '+(2-s.experiments)+' 次机时':''),
-      eat:'额外行动，不耗周。每次花费 ¥100～300，心情 +10～20，本周还可吃 '+(3-s.meals)+' 次',
       align:'激光 +0～50，健康和心情分别消耗 1～20 点。本周自然损耗 0～'+G.calendar(s).wearMax,
-      exercise:'健康 +8～18，心情 +10～20。受伤概率 5%，其中每次运动有 0.25% 概率重伤住院',
-      sleep:'睡觉一周，健康 +10～20，心情 +1～5',
+      sleep:'爽睡一周，健康 +10～20，心情 +1～5',
       discuss:'与老板讨论占用 1 周，数据保留，可能获得好 Idea 或烂 Idea',
       date:'花费 ¥100～300，好感 +8～15，心情 −10～+40',
       read:'健康 −1～5，心情 −5～10。有烂 Idea 时，30% 概率转好 1 个，否则尝试转好 0～2 组坏数据。初筛中稿件送审率 +5 个百分点',
@@ -3610,7 +3942,7 @@ globalThis.CAMPUS_SCENES = {
       '至少需要 1 组好数据':'需 1 组好数据',
       '博一本月机时已用完':'本月机时用完'
     }[reason];
-    const change={homework:['−5','−10'],sleep:['+10~20','+1~5'],exercise:['+8~18','+10~20'],read:['−1~5','−5~10']}[k];
+    const change={homework:['−5','−10'],sleep:['+10~20','+1~5'],read:['−1~5','−5~10']}[k];
     return `<button class="choice" style="--bg:${color}" ${reason?'disabled':''} data-act="${k}" title="${reason||tip[k]||hint}">
       ${I(k==='flirt'?'love':k,40)}<span><strong>${G.actions[k]}</strong>${change&&!reason?
         `<small class="boost" aria-label="${hint}">${I('health',14)}${change[0]} ${I('mood',14)}${change[1]}</small>`:`<small>${brief || reason || hint}</small>`}</span>
@@ -3687,41 +4019,42 @@ globalThis.CAMPUS_SCENES = {
       return;
     }
     const task=Campus.duty(s), mandatory=Campus.mandatory(s);
-    const food=choice('eat','不耗周 · 余 '+(3-s.meals)+' 次','#ffe1d4');
+    const lifeHint=s.aidDue?'助学金剩 '+(s.aidDue-s.week)+' 周':Life.poor(s)?'可申请助学金':s.health<20?'康复 / 住院':Life.renewal(s)?'续租 / 退租':'爽吃 · 运动';
+    const lifeCard=menuCard('life',Life.poor(s)?'thrift':s.health<20?'hospital':'eat','生活',lifeHint,Life.poor(s)?'#ffdf90':'#dcf3ea');
     const rest=G.recovery(s);
-    const medical=s.health<20&&!s.hospital?menuCard('life','hospital','住院休养','费用 ¥2,000','#ffe9c1'):'';
     if(rest){
       const ward=rest==='hospital';
       $('action').innerHTML=head+`<div class="task-card"><div class="task-caption">${I(ward?'hospital':'sleep',40)}<div>
         <h3>${ward?'住院中 · 还需 '+s.hospital+' 周':rest==='health'?'健康不足，先休息':'心情低落，先休息一下'}</h3>
-        <p>${ward?'每次睡觉占 1 周，还需点击「睡觉」'+s.hospital+' 次。出院时健康至少为 80。':'恢复到 0 即可继续工作。'}休养期间老板暂停催进度。${task?'本周事务顺延。':''}${c.grade>=5?'毕业压力每周 −'+G.pressure(s)+'。':''}</p></div></div></div>
-        <div class="choices recovery">${choice('sleep','健康 +10～20 · 心情 +1～5','#eae2fa')}${rest==='mood'?choice('exercise','健康 +8～18 · 心情 +10～20','#dbf2f5')+food:''}${medical}</div>`+jobPanel+writing;
+        <p>${ward?'每次爽睡占 1 周，还需点击「爽睡」'+s.hospital+' 次。出院时健康至少为 80。':'恢复到 0 即可继续工作。'}休养期间老板暂停催进度。${task?'本周事务顺延。':''}${c.grade>=5?'毕业压力每周 −'+G.pressure(s)+'。':''}</p></div></div></div>
+        <div class="choices recovery">${choice('sleep','健康 +10～20 · 心情 +1～5','#eae2fa')}${ward?'':lifeCard}</div>`+jobPanel+writing;
       return;
     }
-    const join=c.grade===1&&!s.party;
+    const join=c.grade===1&&!s.joined&&!s.party;
     const lead=Campus.canSecretary(s);
     const campusLabel=mandatory?'选择岗位':join?'申请入党':lead?'竞选党支书':'校园事务';
-    const campusHint=mandatory?'助教或班主任':join||lead?'校园事务':s.secretary?'党支书':Campus.hasPost(s)?Campus.roles[s.role]:s.party?'党员 · 本月安排':'本月安排';
+    const stage=Campus.partyProgress(s);
+    const campusHint=mandatory?'助教或班主任':join||lead?'校园事务':s.secretary?'党支书':stage?stage.label:Campus.hasPost(s)?Campus.roles[s.role]:'本月安排';
     const campusCard=menuCard('campus',join||lead?'flag':'campus',campusLabel,campusHint,join||lead?'#ffe3d8':'#ffedce');
-    const lifeCard=menuCard('life',s.health<20?'hospital':s.renting?'home':'bike','生活',s.health<20?'可住院':s.renting?(Life.renewal(s)?'续租 / 退租':'租房中 · 可退租'):'租房 / 购车','#dcf3ea');
     const scheduled=mandatory||task;
     const taskPanel=scheduled?`<div class="task-card"><div class="task-caption">${I('calendar',34)}<div>
       <h3>${mandatory?'博二开学 · 选择岗位':Campus.names[task]||''}</h3>
-      <p>${mandatory?'本学年必须在助教和班主任中选一个岗位。':'本周主行动已排满。可以先安排额外互动，再处理事务。'}</p>
+      <p>${mandatory?'本学年必须在助教和班主任中选一个岗位。':task==='club'?'本周必须参加社团活动。爬山或看展花费 ¥50～200，也可免费帮忙签到。':'本周主行动已排满。可以先安排额外互动，再处理事务。'}</p>
       ${!mandatory&&task==='ta'?`<p>助教值班已完成 ${s.serviceWeeks}/8 周。每次排班需点击一次「处理事务」。</p>`:''}
       </div></div></div>`:'';
+    const clubChoices=['health','mood','free'].map((type,i)=>`<button class="choice" style="--bg:${['#dbf2f5','#fff0ca','#edf1fb'][i]}" data-act="duty" data-track="${type}">
+      ${I(['exercise','mood','club'][i],38)}<span><strong>${['结伴爬山','一起看展','帮忙签到'][i]}</strong><small>${['健康 +5～10','心情 +5～20','免费参加'][i]}</small></span></button>`);
     const actions=scheduled?[
-      mandatory?campusCard:`<button class="choice" style="--bg:#ffdf90" data-act="duty">${I('calendar',40)}<span><strong>处理事务</strong><small>占用 1 周</small></span></button>`,
-      food,lifeCard
+      ...(mandatory?[campusCard]:task==='club'?clubChoices:[`<button class="choice" style="--bg:#ffdf90" data-act="duty">${I('calendar',40)}<span><strong>处理事务</strong><small>占用 1 周</small></span></button>`]),
+      lifeCard
     ]:[
       first,
       choice('align','激光 +0～50','#dceafa'),
       choice('read','健康 −1～5 · 心情 −5～10','#eae2fa'),
       choice('experiment','好数据 '+G.probability(s.laser)+'%','#d7f3e1'),
-      choice('exercise','健康 +8～18 · 心情 +10～20','#dbf2f5'),
-      food,
+      lifeCard,
       choice('sleep','健康 +10～20 · 心情 +1～5','#e2e5fe'),
-      campusCard,lifeCard
+      campusCard
     ];
     if(task&&!mandatory){
       actions.push(campusCard);
@@ -3757,7 +4090,7 @@ globalThis.CAMPUS_SCENES = {
   }
   function render() {
     const c=G.calendar(s);
-    drawStatus(c);drawSemester();drawScene(c);drawActions(c);drawJournal();markDots();persist();
+    drawStatus(c);drawSemester();drawScene(c);drawActions(c);drawJournal();markDots();if(!firstVisit)persist();
   }
   const button = (cmd,text,style='',disabled=false) => `<button class="btn ${style}" data-cmd="${cmd}" ${disabled?'disabled':''}>${text}</button>`;
   const cancel = button('close','取消');
@@ -3812,6 +4145,7 @@ globalThis.CAMPUS_SCENES = {
       fail:'博一只交了 '+s.homework+' 次作业，没达到 16 次的课程要求。'
     }[s.outcome];
     return `<div class="end">${I(s.outcome==='graduate'?'paper':'coffee',46)}<h3>${s.playerName?esc(s.playerName)+' · ':''}${title}</h3><p>${txt}</p><strong>${G.calendar(s).date} · 第 ${s.week} 周</strong>
+      <span class="quiet">${profileText(s)}</span>
       <span>初稿 ${G.drafts(s)} 篇　接收 ${G.accepted(s)} 篇　专利 ${s.patents} 项</span>
       ${s.outcome!=='fail'?`<span class="duration-tag">${durationLabel()} · 年限倍率 ×${score.durationMultiplier}</span><h3>${scoreTitle()} ${num(score.total)}</h3>`:''}
       ${showStats?`<span class="quiet">被老板喷了 ${s.warnings} 次　累计获得 ${totalGood()} 组好数据</span>`:''}</div>`;
@@ -3829,7 +4163,9 @@ globalThis.CAMPUS_SCENES = {
   const asPercent=v=>Math.round(v*100)+'%';
   const boss=()=>['课题组老板','杰青','院士'][s.bossLevel];
   const submissionRate=p=>asPercent(Research.deskRate(s,G.reviewRate(s.good+p.data)));
-  const bossInfo=()=>s.bossLevel?`<p class="draft-hint"><strong>${boss()}加成</strong>　送审率和外审接收率各提高 ${Research.bossBonus(s)} 个百分点。顶刊首轮加成用于大修。</p>`:'';
+  const profileText=a=>(G.families[a.family]?.name||'旧版入学')+' · 老板风格「'+Research.styleFor(a).name+'」';
+  const signedBonus=bonus=>(bonus>0?'+':'')+bonus;
+  const bossInfo=()=>`<p class="draft-hint"><strong>${boss()} · ${Research.styleFor(s).name}</strong>　风格和头衔合计影响送审、外审接收率 ${signedBonus(Research.journalBonus(s))} 个百分点。顶刊首轮调整大修率。</p>`;
   function journalPicker(id) {
     const paper=s.papers.find(p=>p.id===id);
     const kind=Research.kinds[Research.kindOf(paper)];
@@ -3922,9 +4258,11 @@ globalThis.CAMPUS_SCENES = {
         <button class="btn" data-act="patent" title="${patent||'需要 3 组好数据'}" ${patent?'disabled':''}>${I('patent',22)}写专利 · 3 组 · 1 周</button>
       </div>
       <p class="quiet">有 1 组好数据即可讨论，数据保留。好 Idea 和烂 Idea 各有 50% 的机会。读文献有机会把烂 Idea 变好。</p>
-      ${bossInfo()}${patentDesk()}
+      ${bossInfo()}
+      ${s.bossLevel<2?`<p class="quiet">已接收 ${G.accepted(s)} 篇，老板下次获评${s.bossLevel?'院士':'杰青'}的周概率为 ${Number((Surprises.promotionRate(s)*100).toFixed(2))}%（设备故障周除外）。</p>`:''}
+      ${patentDesk()}
       <hr>
-      <p>已读文献 ${s.reading} 篇，笔记 ${s.citations}/3。下次外审合计加成 <strong>${Research.reviewBonus(s)} 个百分点</strong>。</p>
+      <p>已读文献 ${s.reading} 篇，笔记 ${s.citations}/3。下次外审合计调整 <strong>${Research.reviewBonus(s)} 个百分点</strong>。</p>
       <p class="quiet">读文献消耗健康 1～5 点和心情 5～10 点。有烂 Idea 时，30% 概率把 1 个转为好 Idea。未转化 Idea 时可转好 0～2 组坏数据。每次阅读让初筛中的稿件送审率提高 5 个百分点，当前上限 ${asPercent(Research.deskLimit(s))}。</p>`,'write');
   }
   function campus() {
@@ -3941,11 +4279,16 @@ globalThis.CAMPUS_SCENES = {
        <p>${s.role?'已完成 '+s.serviceWeeks+' / '+(s.role==='ta'?8:48)+' 周。'+(s.role==='ta'?(s.serviceWeeks===8?'酬金已结清。':'满 8 周结清 '+taPay+'。'):'每月 1 次学生工作，津贴 '+advisorPay+'。'):'博二开学后必须选择助教或班主任。'}</p></div>
        <h3>本月剩余安排</h3>${s.errand?'<p>本周 · '+Campus.names[s.errand]+'</p>':''}${calendar||(!s.errand?'<p class="quiet">本月无其他固定安排。</p>':'')}${s.backlog.length?'<p>待补做 · '+s.backlog.map(k=>Campus.names[k]).join('、')+'</p>':''}`;
     }
-    const party=`<div class="box"><h3>${I('flag',21)}${s.secretary?'党支书':s.party?'党员':'入党与党建'}</h3>
-      <p>${s.secretary?'每隔 6、7 周交替安排一次党团活动。':s.party?'每三个月一周党团活动。博三或博四 9 月可担任党支书，届时约一个半月一次。':'博一可选择入党，每三个月安排一次党团活动，校奖概率提高 10 个百分点。'}</p>
-      ${!s.party&&c.grade===1&&!s.outcome?`<div class="buttons">${button('choose-party','确认入党','primary',s.pendingTurn||G.recovery(s))}</div>`:''}
-      ${Campus.canSecretary(s)?`<p>当选后校奖概率再提高 35 个百分点，体制内岗位也更容易录用。</p><div class="buttons">${button('choose-secretary','担任党支书','accent',s.pendingTurn||G.recovery(s))}</div>`:''}</div>`;
-    const highlightParty=!must&&((!s.party&&c.grade===1)||Campus.canSecretary(s));
+    const progress=Campus.partyProgress(s);
+    const stages=Campus.partyStages.map(({label,months},i)=>`<li class="${!progress||i>progress.index?'':i===progress.index?'current':'done'}">
+      <span>${label}</span><small>${months?months+' 个月':'转正'}</small></li>`).join('');
+    const party=`<div class="box party-box"><h3>${I('flag',21)}${s.secretary?'党支书':progress?.label||'入党与党建'}</h3>
+      <ol class="party-path">${stages}</ol>
+      ${progress&&!s.party?`<p><strong>距下一阶段还剩 ${progress.left} 个月</strong>，预计 ${Campus.date(progress.due)}成为${Campus.partyStages[progress.index+1].label}。</p>`:''}
+      <p>${s.secretary?'每隔 6、7 周交替组织一次党团活动。':!progress&&c.grade!==1?'申请入党的时间为博一。':'博一可提交申请。培养期和转正后每 3 个月参加一周党团活动。转正后校奖概率提高 10 个百分点，每年 9 月可申请党支书。'}</p>
+      ${!progress&&c.grade===1&&!s.outcome?`<div class="buttons">${button('choose-party','提交入党申请','primary',s.pendingTurn||G.recovery(s))}</div>`:''}
+      ${Campus.canSecretary(s)?`<p>当选后校奖概率再提高 35 个百分点，体制内岗位也更容易录用。</p><div class="buttons">${button('choose-secretary','申请党支书','accent',s.pendingTurn||G.recovery(s))}</div>`:''}</div>`;
+    const highlightParty=!must&&((!s.party&&(c.grade===1||progress))||Campus.canSecretary(s));
     show(must?'博二岗位选择':'校园事务',(highlightParty?party+position:position+(must?'':party))+`<p>每年 9 月评选一次校级奖励，当前获奖概率 <strong>${Campus.awardRate(s)}%</strong>。累计 ${s.awards} 次。</p>`,'campus');
   }
   function mentor() {
@@ -4062,34 +4405,39 @@ globalThis.CAMPUS_SCENES = {
   }
   function guide() {
     const text = [
-      ['每周怎么玩',`<p>从 2023 年 9 月 4 日起，每周遇到一件事。事件效果已计入当前状态，每项主行动推进一周。爽吃、暧昧、哄对象和检修不占周数。解锁分身后，先完成主行动，再选择分身行动。入学时有 ¥10,000，每周扣生活费 ¥${Life.costRange}。从次月起，每月第一个周一按年级发放工资，${paySchedule}。点击金钱或「生活」可查看账本。</p>
-        <p>电脑上可按数字键 1～6 选择对应位置的行动，按 S 睡觉，按 P 打开科研工作台，按 Esc 关闭弹窗。红点表示有新动态，点击铃铛可回看最近 100 条。点击「知道了」会将本次消息标为已读。</p>
+      ['每周怎么玩',`<p>从 2023 年 9 月 4 日起，每周遇到一件事。事件效果已计入当前状态，每项主行动推进一周。爽吃、保养康复、申请助学金、暧昧、哄对象和检修不占周数。解锁分身后，先完成主行动，再选择分身行动。每周基础生活费 ¥${Life.costRange}。从次月起，每月第一个周一按年级发放工资，${paySchedule}。点金钱或「生活」即可爽吃、运动、保养康复或赚外快。</p>
+        <p>本局为${profileText(s)}。穷苦大学生、小康家庭、富哥的初始资金分别为 ¥5,000、¥20,000、¥50,000。富哥每月随工资多领 ¥2,000 家庭补贴。</p>
+        <p>老板风格「中」按基础规则。「摆」催进度多等 2 周，杂活率 3%，送审和外审接收率各减 5 个百分点，晋升概率减半。「卷」提前 1 周催进度，杂活率 10%，送审和外审接收率各加 5 个百分点，晋升概率 ×1.5。顶刊首轮调整大修率。</p>
+        <p>电脑上可按数字键 1～6 选择对应位置的行动，按 S 爽睡，按 P 打开科研工作台，按 Esc 关闭弹窗。红点表示有新动态，点击铃铛可回看最近 100 条。点击「知道了」会将本次消息标为已读。</p>
         <p>博一以课程为主，每月最多做 2 次实验。每次作业消耗 5 点健康和 10 点心情，2024 年 9 月前至少完成 16 次。挂科就无法参加开题。</p>
-        <p>睡觉一周恢复健康 10～20 点和心情 1～5 点。运动未受伤时恢复健康 8～18 点和心情 10～20 点。爽吃是额外行动，每周最多 3 次，每次花费 ¥100～300，心情增加 10～20 点。健康为负只能睡觉，心情为负只能运动、爽吃或睡觉。恢复至 0 即可继续工作，积压的事务要补做。</p>
+        <p>爽睡一周恢复健康 10～20 点和心情 1～5 点。运动未受伤时恢复健康 8～18 点和心情 10～20 点。爽吃是额外行动，每周最多 3 次，每次花费 ¥100～300，心情增加 10～20 点。健康为负只能爽睡，心情为负只能运动、爽吃或爽睡。恢复至 0 即可继续工作，积压的事务要补做。</p>
         <p>抽取普通周事件时，只有正面效果的事件权重是其他事件的两倍。抽到的幸运事件带有星星标记。</p>`],
-      ['住院与生活开销',`<p>健康低于 20 可住院，也可能因突发疾病紧急入院。住院扣 ¥2,000，只能睡觉，两周后健康至少恢复到 80。即使健康为负，也可以办理住院。必要开销可以使余额暂时为负。</p>
+      ['生活与省吃俭用',`<p>每周可免费切换省吃俭用。当周基础生活费减半至 ¥400～600，同时每周健康 −1～3、心情 −1～10。余额低于 ¥2,000 时强制开启，恢复后沿用原开关。房租和主动消费不打折。</p>
+        <p>余额低于 ¥2,000 时可以免费申请助学金，不占主行动，等待 2 周后有 80% 概率获得 ¥3,000。未通过且仍符合条件时可重申。助学金只计入余额。</p>
+        <p>保养康复每次 ¥500，健康 +20～30，不占周数。赚外快需要 1 周，健康 −5～10、心情 −5～20，获得 ¥300～2,000。加入社团后每 2 个月须参加 1 次活动，花 ¥50～200 爬山增加 5～10 点健康，或看展增加 5～20 点心情，也可以免费帮忙签到。</p>
+        <p>健康低于 20 可主动住院，自费 ¥2,000，不能报销。突发疾病或运动重伤导致的被动住院由医保报销大部分费用，自付 ¥200。住院两周只能爽睡，出院时健康至少恢复到 80。必要开销可以使余额暂时为负。</p>
         <p>单身也可在「生活」租房。每月 ¥3,000，心情 +25。每月最后一周会提醒续租。可以直接退租，下月停扣，关闭提醒默认续租。电动车 ¥2,000，心情 +30，恋爱中好感度 +25、对象心情 +20。自行车 ¥1,500，健康 +20，心情 +15，恋爱中好感度 +13、对象心情 +10。两种车各限购一次。</p>`],
       ['寒暑假',`<p>每年 2 月的第一个周一开始放寒假，8 月的第一个周一开始放暑假，每次两周。假期内本人和分身都不能调光或做实验，其他行动照常。放假第一周开始时，你的心情恢复至 100。假期内的心情变化会保留到开学。</p>`],
-      ['激光、数据和老板',`<p>4 月至 10 月每周激光损耗 0～10 点，11 月至次年 3 月每周损耗 0～5 点。本周损耗上限为 ${G.calendar(s).wearMax} 点。调光提升 0～50 点，健康和心情分别消耗 1～20 点。每个自然季度可选一次设备检修，花 ¥4,000 恢复到 100，不消耗周数。</p>
+      ['激光、数据和老板',`<p>4 月至 10 月每周激光损耗 0～10 点，11 月至次年 3 月每周损耗 0～5 点。本周损耗上限为 ${G.calendar(s).wearMax} 点。调光提升 0～50 点，健康和心情分别消耗 1～20 点。每个自然季度可选一次设备检修，首次 ¥3,000，此后每次涨价 ¥300，将激光恢复到 100，不消耗周数。</p>
         <p>激光状态低于 ${G.laserMin} 时无法实验。达到 ${G.laserMin} 时可以实验，好数据概率为 0%。此后每提高 1 点，好数据概率增加 2 个百分点。激光 80 时为 ${G.probability(80)}%，满格时必出好数据。分身实验遵循同一规则。</p>
-        <p>博一不因实验进度被老板批评。博二起每连续 （6 + 普刊篇数 + 2 × 高级刊篇数 + 3 × 顶刊篇数 − 当前年级）周未出好数据，老板就会批评你，心情减少 1～30 点。最短间隔 1 周，出好数据或被批评后重新计数。强制休养周暂停计数，毕业压力照常结算。</p>`],
+        <p>博一不因实验进度被老板批评。博二起每连续 （6 + 普刊篇数 + 2 × 高级刊篇数 + 3 × 顶刊篇数 − 当前年级）周未出好数据，老板就会批评你，心情减少 1～30 点。按老板风格调整后最短间隔仍为 1 周，出好数据或被批评后重新计数。强制休养周暂停计数，毕业压力照常结算。</p>`],
       ['初稿、投稿和审稿',`<p>在「科研工作台」中，花费 3 组好数据和 1 周可提交一项专利申请，获批后可通过创新性审核。带 1 组好数据与老板讨论，花 1 周，有相同概率得到好 Idea 或烂 Idea，数据保留。看文献消耗健康 1～5 点和心情 5～10 点。有烂 Idea 时，每周阅读有 30% 概率将 1 个变成好 Idea。这次若已转换 Idea，就不会转换坏数据。</p>
         <p>一般文章用 5 组好数据，大文章需要 5 组好数据和 1 个好 Idea，顶刊文章需 8 组好数据和 2 个好 Idea。分别可投普刊、高级刊和顶刊，也能降档投稿。写作历时 1～3 周，投稿前另改 0～2 轮。初稿和修改都需要分周点击。在主界面「稿件进度」中，每点一次推进 1 周，中途可做其他事。写作和每轮修改各按周结算，每周健康 −1～10，心情 −1～20。</p>
-        <p>投稿花 1 周，点击投稿后等 1～4 周收到初筛结果。基础送审率为 0.3 ×（5 + 好数据组数），最高 50%。初筛期间每看一周文献，所有待送审稿件的送审率提高 5 个百分点，最多提高 15 个百分点。未送审要再改一周才能重投。读文献还有机会把 0～2 组坏数据转为好数据。</p>
+        <p>投稿花 1 周，点击投稿后等 1～4 周收到初筛结果。基础送审率为 0.3 ×（5 + 好数据组数），最高 50%，再叠加风格、头衔与文献。初筛期间每看一周文献，所有待送审稿件的送审率提高 5 个百分点，最多提高 15 个百分点。未送审要再改一周才能重投。读文献还有机会把 0～2 组坏数据转为好数据。</p>
         <p>外审再等 2～6 周。Science 和 Nature 首审不能直接接收，须获返修机会、完成修改，再通过二次外审。高级刊和普刊的基础直接接收率为 10% 和 25%。每读一篇文献使下次外审的有利结果概率提高 5 个百分点，拒稿率相应降低，最多累计三篇。外审结果出来后笔记清零。</p>
-        <p>老板获评杰青后，送审率和外审接收率各提高 5 个百分点，当选院士后累计各提高 10 个百分点。已在初筛或外审的稿件也能享受加成。顶刊首轮改为提高大修概率。叠加读文献后，杰青和院士的送审率上限分别为 70% 和 75%。</p>
+        <p>老板获评杰青后，送审率和外审接收率各提高 5 个百分点，当选院士后累计各提高 10 个百分点。已在初筛或外审的稿件也能享受加成。顶刊首轮改为提高大修概率。老板风格为「中」时，叠加读文献后，杰青和院士的送审率上限分别为 70% 和 75%。</p>
         <p>接收后心情回满。小修心情 +10，修改 1 周。大修心情 −20，修改 3 周。每次交回修改稿都要复审 2～6 周。小修后各期刊的基础接收率为 80%，其余 20% 继续小修。文献和老板加成可将接收率提高到 100%。大修复审仍可能拒稿。拒稿心情 −40，原数据保留，需从初稿重写。</p>`],
-      ['校园事务与培养小弟',`<p>博一点击「申请入党」可查看要求。入党后在「校园事务」查看本月安排。博一可入党，每三个月一周党团活动。党员可在博三或博四 9 月选择当党支书，改为约一个半月一次，间隔 6、7 周交替。</p>
+      ['校园事务与培养小弟',`<p>博一可申请入党。依次担任积极分子 12 个月、发展对象 2 个月、预备党员 12 个月，满 26 个月自动转正。培养期和转正后每 3 个月安排一周党团活动。只有正式党员可在每年 9 月申请党支书，当选后每隔 6、7 周交替安排活动。</p>
         <p>博二必须选择助教或班主任。助教每月两周，满 4 个月共 8 周后领 ${taPay}。班主任任期 48 个月，每月随机一周学生工作，完成后领 ${advisorPay}。谈心心情 +1～10，学工办打杂心情 −10，学生突发事件健康 −1～10。</p>
         <p>博三开始每月可培养一次小弟，占用一周，心情 −1～10。每次有 50% 概率成功。成功 4 次后，主行动后可让分身调光或做实验，分身不消耗本人的健康和心情。也可选择跳过。</p>`],
       ['心动嘉宾与恋爱',`<p>首次心动嘉宾会在入学第 54～65 周出现。健康、心情、金钱、科研成果各贡献 0～20 分，初遇时再随机浮动 −4～+4 分，初始好感度为 0～80。点击个人状态中的爱心可查看预估或初遇记录。</p>
         <p>${impressionRules}</p><p>每周可额外暧昧一次，健康 −1～3，花费 ¥0～200，好感度 −5～+10，心情 −10～+20。一个完整自然月没有回复，暧昧值减 10。连续两个月没有回复或好感度降至 −20，暧昧结束。期间点一次「暧昧拉扯」即可重新计时。结束后间隔至少两个月，再随机等待 0～3 周遇见下一位。</p>
-        <p>好感到 100 可以确认关系。之后每周好感度下降 1～2 点。「和对象玩」花费一周和 ¥100～300，好感度 +8～15，心情 −10～+40。恋爱关系值初始 80，愉快约会 +6、争吵 −8。对象遇到烦心事时，可以额外消耗 3～8 点心情哄一哄，关系 +8，拖到下一周开始每周关系 −2。合租每月 ¥3,000，双方心情每月 +25，心情损失减少约四分之一。毕业时有对象可得 1.5 倍分。</p><p>对象心情低于 0 会闹分手。连续一个月低于 0 就会分手，期间恢复到 0 或以上即可解除预警。「恋爱日记」会显示截止日期。分手后至少间隔两个月才会遇见下一位嘉宾。</p>`],
+        <p>好感到 100 可以确认关系。之后每周好感度下降 1～2 点。「和对象玩」花费一周和 ¥100～300，好感度 +8～15，心情 −10～+40。平时每周对象心情 −10～+8、关系 −5～+4。关系值初始 80，愉快约会 +6、争吵 −8。对象遇到烦心事时，可以额外消耗 3～8 点心情哄一哄，关系 +8，拖到下一周开始每周对象心情 −2～6、关系 −2～5。合租每月 ¥3,000，双方心情每月 +25，心情损失减少约四分之一。毕业时有对象可得 1.5 倍分。</p><p>对象心情低于 0 会闹分手。连续一个月低于 0 就会分手，期间恢复到 0 或以上即可解除预警。「恋爱日记」会显示截止日期。分手后至少间隔两个月才会遇见下一位嘉宾。</p>`],
       ['校奖、奖学金与专利',`<p>从博二起，每年 9 月评一次校奖。基础概率 10%，党员加 10 个百分点，在任班主任和党支书各加 35 个百分点。每次校奖计 1 万分。</p>
         <p>年末或毕业时按当年累计成果评一次奖学金。普刊与专利各 1 分，高级刊 3 分，顶刊 5 分。1、2、3、4、5 分及以上的获奖概率依次为 35%、50%、65%、80%、90%，奖金随成果提高，范围 ¥4,000～30,000。</p>
         <p>专利提交后等满 4 周，初审通过率 70%。未通过可写 1 周申诉信，另等 4 周，复核通过率 85%。仍未通过可以再申诉。每项获批专利计 15,000 分，未获批的申请不计分。打开学业进度下的「成绩单」查看分项。</p>`],
-      ['临时任务与意外',`<p>博一、博二可能被师兄骂，心情 −1～10。博二起空闲周有 6% 概率被派去打杂、接待或做仪器，占用当周，健康和心情各 −1～10。打杂和接待有 30% 概率获得 ¥500～2,000，10% 概率提交专利申请。接待时还有 30% 概率聊出好 Idea、20% 概率得到烂 Idea。做仪器有 30% 概率获得专项奖和 ¥2,000～5,000 奖金并提交专利申请，另有 10% 概率只提交专利申请。</p>
-        <p>实验室漏水会让激光归零，空调故障或水冷机故障会额外降低 20～40 点激光状态。三种事件各有 0.5% 概率，同周只发生一种。老板也可能获评杰青、当选院士。运动时有 4% 概率轻伤，健康 −10，随后两周无法运动。另有 1% 概率重伤，健康 −30，三个月内不能运动。每次运动有 0.25% 概率重伤住院，已计入重伤概率。住院费 ¥2,000，当周跳过分身，接下来两周只能睡觉。</p>`],
+      ['临时任务与意外',`<p>博一、博二可能被师兄骂，心情 −1～10。博二起空闲周有 ${asPercent(Research.styleFor(s).errand)} 概率被派去打杂、接待或做仪器，占用当周，健康和心情各 −1～10。打杂和接待有 30% 概率获得 ¥500～2,000，10% 概率提交专利申请。接待时还有 30% 概率聊出好 Idea、20% 概率得到烂 Idea。做仪器有 30% 概率获得专项奖和 ¥2,000～5,000 奖金并提交专利申请，另有 10% 概率只提交专利申请。</p>
+        <p>实验室漏水会让激光归零，空调故障或水冷机故障会额外降低 20～40 点激光状态。三种事件各有 0.5% 概率，同周只发生一种。其余周老板获评杰青、当选院士的基础概率为 0.5%，每接收 1 篇论文增加 0.1 个百分点，再乘以老板风格系数。运动时有 4% 概率轻伤，健康 −10，随后两周无法运动。另有 1% 概率重伤，健康 −30，三个月内不能运动。每次运动有 0.25% 概率重伤住院，已计入重伤概率。医保后自付 ¥200，当周跳过分身，接下来两周只能睡觉。</p>`],
       ['毕业压力与找工作',`<p>博五起，点「本周行动」上方的「找工作」可投递简历、查看记录。主界面会显示最近一次答复还需几周和目前最好的录用。每周心情 −10，拿到录用后降为每周 −5。投递一份简历占 1 周，4～6 周后收到结果，可并行等待。</p>
         ${Object.entries(Career.tracks).map(([k,name])=>`<p><strong>${name} · ${jobProfiles[k].tag}</strong>　${jobProfiles[k].text}</p>`).join('')}
         <p>录用后默认 25% 为好工作，顶刊、高级刊、普刊每篇各加 10、5、2 个百分点，校奖每次加 3 个百分点，上限 85%。投递时锁定概率。未录用 ×1，一般工作 ×1.5，好工作 ×2。只取最好的一份录用，与对象和年限倍率相乘。</p>`],
@@ -4101,10 +4449,13 @@ globalThis.CAMPUS_SCENES = {
   function repair() {
     const m=G.calendar(s).m;
     const due=m>9?'明年 1 月':('下次 '+(Math.ceil(m/3)*3+1)+' 月');
-    const reason=s.serviced?'本季度已检修，'+due+'可再次预约。':s.cash<4000?'余额不足。':s.laser===100?'设备状态已满。':'本季度尚未使用检修机会。';
+    const fee=G.servicePrice(s);
+    const reason=s.serviced?'本季度已检修，'+due+'可再次预约。':s.cash<fee?'余额不足。':s.laser===100?'设备状态已满。':'本季度尚未使用检修机会。';
     show('设备检修',`<div class="pair"><strong>激光状态 ${s.laser}/100</strong><span>余额 ¥${num(s.cash)}</span></div>
-      <p>每个自然季度可预约一次工程师上门检修，花费 ¥4,000 将激光状态恢复至 100，不消耗本周行动。</p>
-      <p>${G.recovery(s)?'恢复期间暂时无法预约。':reason}</p><div class="buttons">${cancel}${button('service','预约检修 · ¥4,000','accent',s.outcome||s.pendingTurn||G.recovery(s)||s.serviced||s.cash<4000||s.laser===100)}</div>`,'align');
+      <p>每个自然季度可预约一次，激光恢复至 100，不占主行动。首次 ¥3,000，每次检修后涨价 ¥300。</p>
+      <div class="box"><div class="pair"><strong>累计检修 ${s.stats.counts.service} 次</strong><strong>本次 ¥${num(fee)}</strong></div>
+      <p class="quiet">下次检修 ¥${num(fee+300)}。${G.recovery(s)?'恢复期间暂时无法预约。':reason}</p></div>
+      <div class="buttons">${cancel}${button('service','预约检修 · ¥'+num(fee),'accent',s.outcome||s.pendingTurn||G.recovery(s)||s.serviced||s.cash<fee||s.laser===100)}</div>`,'align');
   }
   const impressionRules='健康、心情分别除以 5，余额每 5,000 元计 1 分，均四舍五入。顶刊、高级刊、普刊每篇分别计 20、15、10 分，未接收的完整初稿每篇 4 分，专利每项 5 分，校奖每次 3 分，未使用的好数据每组 1 分（最多 4 分）。四项各自封顶 20 分。';
   function impressionBox() {
@@ -4132,7 +4483,16 @@ globalThis.CAMPUS_SCENES = {
       ${s.renting?'<p class="quiet">每月最后一周提醒续租。随时可退租，下月停扣，当月租金不退。</p>':''}
       <div class="buttons">${s.renting?button('option-moveout','退租并搬回宿舍','accent',s.outcome||s.pendingTurn):button('option-rent',s.rentPaid?'重新入住 · 本月已付':label+' · ¥3,000','primary',blocked||!s.rentPaid&&s.cash<Life.rentPrice)}</div></div>`;
   }
-  function life(){
+  function lifeAction(k,ico,name,fee,effects){
+    const care=k==='care',extra=care||k==='eat';
+    const reason=care?(s.outcome?'本局已结束':s.pendingTurn?'请先完成分身行动':G.recovery(s)?'正在休养':s.health>=100?'健康已满':s.cash<500?'余额不足':''):G.block(s,k);
+    const effectLabel=k==='sidejob'?`<span class="life-delta" aria-label="${effects}">${I('health',14)}−5~10 ${I('mood',14)}−5~20</span>`:
+      k==='exercise'?'心情 +10～20':effects;
+    return `<button class="life-action ${k}" ${care?'data-cmd="option-care"':'data-act="'+k+'"'} title="${reason||name+' · '+fee+' · '+effects}" ${reason?'disabled':''}>
+      <span>${I(ico,26)}<strong>${name}</strong><small>${extra?'不耗周':'1 周'}</small></span>
+      <span>${fee}</span><span class="${reason?'risk':''}">${reason||effectLabel}</span></button>`;
+  }
+  function life(feedback=''){
     const last=s.history.at(-1);
     const year=G.calendar(s).grade;
     const roleIncome=s.role==='ta'&&s.serviceWeeks<8
@@ -4140,15 +4500,44 @@ globalThis.CAMPUS_SCENES = {
       : s.role==='advisor'&&Campus.hasPost(s)
         ? `<div class="pair"><span>班主任津贴 · 每月履职后</span><b>+${advisorPay}</b></div>` : '';
     const blocked=s.outcome||s.pendingTurn||s.hospital;
-    show('生活账本',`<div class="box done"><div class="pair"><h3>${I('cash',22)}当前余额</h3><b>¥${num(s.cash)}</b></div>
+    const medical=`<div class="box"><h3>${I('hospital',24)}${s.hospital?'住院中 · 还需 '+s.hospital+' 周':'校医院 · 健康 '+s.health}</h3>
+      <p>${s.insured?'<strong>感谢医保！本次只需自付 ¥200。</strong>':'健康低于 20 可主动住院，自费 ¥2,000，不享受报销。被动住院医保后仅需 ¥200。'}住院两周只能爽睡，出院时健康至少为 80。</p>
+      ${s.hospital?'':`<div class="buttons">${button('option-hospital','办理住院 · ¥2,000','accent',blocked||s.health>=20)}</div>`}</div>`;
+    const urgent=s.hospital||s.health<20;
+    const forced=Life.poor(s);
+    const aid=s.aidDue?'待审核 · '+Life.aidStatus(s):forced?'提交申请':'低于 ¥2,000 可申请';
+    const clubDate=Campus.nextClubMonth(s);
+    const club=s.backlog.includes('club')?'有 1 次活动待补办':Campus.duty(s)==='club'?'本周参加':clubDate?'下次活动在 '+Campus.date(clubDate):'未加入';
+    show('生活账本',`<div class="life-summary">
+      <span>${I('cash',21)}<b>¥${num(s.cash)}</b></span><span>${I('health',20)}健康 <b>${s.health}</b></span><span>${I('mood',20)}心情 <b>${s.mood}</b></span></div>
+      ${feedback?`<p role="status" class="life-feedback">${esc(feedback)}</p>`:''}
+      ${urgent?medical:''}
+      <div class="life-grid">
+        ${lifeAction('eat','eat','爽吃','¥100~300 · 余'+(3-s.meals)+'次','心情 +10～20')}
+        ${lifeAction('care','care','保养康复','¥500 / 次','健康 +20～30')}
+        ${lifeAction('exercise','exercise','运动','健康 +8～18','心情 +10～20 · 可能受伤')}
+        ${lifeAction('sidejob','job','赚外快','收入 ¥300~2,000','健康 −5～10 · 心情 −5～20')}
+      </div>
+      <p class="quiet life-note">运动有 5% 的概率受伤，重伤可能住院。</p>
+      <section class="budget-box ${forced?'low':''}">
+        ${thriftSwitch()}
+        <p>本周生活费 <strong>¥${Life.costLabel(s)}</strong>。${forced?'余额不足 ¥2,000，暂时无法关闭。':''}省吃俭用时生活费减半，每周健康 −1～3、心情 −1～10。</p>
+        <div class="aid-row"><strong>助学金 · ¥3,000</strong>${button('option-aid',aid,'primary',blocked||!!Life.aidStatus(s))}</div>
+        <p class="quiet">提交不耗周，等待 2 周，成功率 80%。${s.aidDue?'第 '+s.aidDue+' 周出结果。':'失败后符合条件即可重新申请。'}</p>
+      </section>
+      <div class="box club-box"><div class="pair"><h3>${I('club',24)}社团</h3><strong>${club}</strong></div>
+        <p>每 2 个月必须参加一次，占 1 周。花 ¥50～200 爬山可加 5～10 点健康，看展可加 5～20 点心情，也可免费帮忙签到。</p>
+        ${s.clubMonth?'':`<div class="buttons">${button('choose-club','加入社团 · 不耗周','primary',blocked||G.recovery(s))}</div>`}</div>
+      <div class="box done"><div class="pair"><h3>${I('cash',22)}收支明细</h3><b>¥${num(s.cash)}</b></div>
+      <div class="pair"><span>累计节省</span><b>¥${num(s.savedExpenses)}</b></div>
+      <div class="pair"><span>累计助学金</span><b>¥${num(s.aidCount*Life.aidAmount)}</b></div>
       <div class="pair"><span>上周生活费</span><b>${last?.expense?'−¥'+num(last.expense):'—'}</b></div>
       <div class="pair"><span>累计生活费</span><b>−¥${num(s.totalExpense)}</b></div>
       ${s.outcome==='dropout'?'':`<div class="pair"><span>每月工资 · ${grade(year)}</span><b>+¥${num(Campus.salary(year))}</b></div>`}
+      ${G.allowance(s)?`<div class="pair"><span>家庭补贴 · 每月</span><b>+¥${num(G.allowance(s))}</b></div>`:''}
       ${roleIncome}${s.renting?'<div class="pair"><span>每月房租</span><b>−¥3,000</b></div>':''}
-      <p class="quiet">每周扣除生活费 ¥${Life.costRange}。余额不足时，必要开销会先记账，等工资到账后抵扣。</p></div>
-      <div class="box"><h3>${I('hospital',24)}${s.hospital?'住院中 · 还需 '+s.hospital+' 周':'校医院 · 健康 '+s.health}</h3>
-      <p>健康低于 20 可主动住院。住院费 ¥2,000，两周内只能睡觉，出院时健康至少为 80。</p>
-      ${s.hospital?'':`<div class="buttons">${button('option-hospital','办理住院 · ¥2,000','accent',blocked||s.health>=20)}</div>`}</div>
+      <p class="quiet">省吃俭用只减免基础生活费。余额不足时，必要开销会先记账，等工资到账后抵扣。</p></div>
+      ${urgent?'':medical}
       ${housing()}
       <div class="box"><h3>${I('bicycle',25)}自行车${s.bicycle?' · 已购入':''}</h3>
       <p>健康 +20，心情 +15。恋爱中另加好感度 13 点、对象心情 10 点。</p>
@@ -4171,7 +4560,7 @@ globalThis.CAMPUS_SCENES = {
         <div class="pair"><h3>${I('mood',22)}对象心情</h3><b class="${s.partnerMood<0?'risk':''}">${s.partnerMood}/100</b></div>${bar(s.partnerMood,'#ffca55')}
         <div class="pair"><h3>${I('bond',22)}关系 · ${Life.bondLabel(s)}</h3><b>${s.bond}/100</b></div>${bar(s.bond,'#a58dea')}
         <p>每周好感度 −1～2。约会花费 ¥100～300，好感度 +8～15。约会愉快时双方心情 +15～40、关系 +6，吵架时心情 −1～10、关系 −8。</p>
-        <p class="quiet">${due?'':'对象心情连续一个月低于 0 会分手。'}对象有烦心事时，哄一哄能让关系 +8。拖到下一周起每周关系 −2，住院期间暂停扣减。</p>
+        <p class="quiet">平时每周对象心情随机 −10～+8，关系 −5～+4。对象有烦心事时，哄一哄能让关系 +8，拖到下一周则每周心情 −2～6、关系 −2～5，住院期间暂停。${due?'':'对象心情连续一个月低于 0 会分手。'}</p>
         <div class="buttons"><button class="btn accent" data-act="date" ${G.block(s,'date')?'disabled':''}>${G.block(s,'date')||'和对象玩 · 1 周'}</button></div></div>
         ${s.upset?`<div class="box"><h3 class="new-title">${esc(s.upset)}</h3>
         <p>哄一哄会消耗 3～8 点心情，对象心情 +30，好感度 +6～12。事情没解决前更容易吵架。</p>
@@ -4187,6 +4576,19 @@ globalThis.CAMPUS_SCENES = {
     show('心动嘉宾',`${warning}<p>${msg}</p>${s.relationship!=='single'?`<p>当前暧昧值 ${s.love}/100</p>${bar(s.love,'#ff98ae')}`:''}
         ${can?`<div class="buttons">${button('close','再等等')}${button('commit','确认关系','accent',s.pendingTurn)}</div>`:s.relationship==='crush'&&!s.outcome?`<div class="buttons">${button('flirt',s.flirtWeek===s.week?'本周已互动':'暧昧拉扯 · 不耗周','primary',s.flirtWeek===s.week||s.cash<200||Campus.mandatory(s)||s.pendingTurn)}</div>`:''}${impressionBox()}`,'love');
   }
+  function starterOptions(){
+    const radio=(group,value,on,iconKey,name,desc)=>
+      `<label class="start-card"><input type="radio" name="${group}" value="${value}" ${on?'checked':''}>
+        <span>${I(iconKey,27)}<strong>${name}</strong><small>${desc}</small></span></label>`;
+    const family=Object.entries(G.families).map(([key,item],i)=>radio('family',key,key===(s.family||'comfortable'),
+      ['thrift','home','cash'][i],item.name,'¥'+num(item.cash))).join('');
+    const styles=Object.entries(Research.styles).map(([key,item],i)=>radio('bossStyle',key,key===s.bossStyle,
+      ['coffee','read','laser'][i],item.name,['晚催 2 周','正常催进度','早催 1 周'][i])).join('');
+    return `<fieldset class="starter"><legend>家庭条件 · 难度</legend>
+      <div>${family}</div><p>富哥每月另有 ¥2,000 家庭补贴。</p></fieldset>
+      <fieldset class="starter boss-select"><legend>老板风格</legend>
+      <div>${styles}</div><p id="styleInfo" aria-live="polite"></p></fieldset>`;
+  }
   function nameScreen(mode){
     const restart=mode==='new',rename=mode==='rename';
     const title=restart?'重新开始':rename?'修改名字':'新生报到';
@@ -4196,17 +4598,26 @@ globalThis.CAMPUS_SCENES = {
     show(title,`${intro}<div class="name-entry">
       <label for="playerName">姓名或昵称 <span class="quiet">最多 12 个字</span></label>
       <input type="text" id="playerName" autocomplete="off" placeholder="不填则使用「${defaultName}」" value="${mode==='enroll'?'':esc(s.playerName||'')}">
+      ${rename?'':starterOptions()}
       <div class="buttons">${mode==='enroll'?button('save','读取存档'):cancel}
       ${button(mode,restart?'确认重新开始':rename?'保存名字':'开始读博',restart?'danger':'primary')}</div>
     </div>`,'write');
     const input=$('playerName');
+    if(!rename){
+      const update=()=>{
+        const style=Research.styles[modal.querySelector('[name=bossStyle]:checked').value];
+        $('styleInfo').textContent=`杂活率 ${asPercent(style.errand)}，送审与外审接收率${style.bonus?signedBonus(style.bonus)+' 个百分点':'不变'}，老板晋升概率 ×${style.promotion}。`;
+      };
+      modal.querySelectorAll('[name=bossStyle]').forEach(el=>el.addEventListener('change',update));
+      update();
+    }
     const clean=()=>{input.value=Array.from(input.value.replace(/[\p{Cc}\p{Cs}\p{Zl}\p{Zp}]/gu,'')).slice(0,12).join('')};
     input.addEventListener('input',e=>{if(!e.isComposing)clean()});
     input.addEventListener('compositionend',clean);
     input.addEventListener('keydown',e=>{
       if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229){e.preventDefault();clean();command(mode)}
     });
-    if(matchMedia('(pointer:fine)').matches)input.select();
+    if(matchMedia('(pointer:fine)').matches){input.focus({preventScroll:true});input.select()}
   }
   const slotIds = ['1','2','3','4','5'];
   const saveKey = n => auto+'-manual-'+n;
@@ -4221,14 +4632,16 @@ globalThis.CAMPUS_SCENES = {
           ${a?.playerName?`<div class="slot-name">${esc(a.playerName)}</div>`:''}
           <div class="quiet">${a?G.calendar(a).date+'<span class="slot-papers"> · 已接收 '+G.accepted(a)+' 篇</span>':'空存档'}</div>
         </div>
-        ${button('write-'+n,a?'覆盖':'保存',a?'':'primary')}${button('load-'+n,'读取',a?'primary':'',!a)}
+        ${firstVisit?'':button('write-'+n,a?'覆盖':'保存',a?'':'primary')}${button('load-'+n,'读取',a?'primary':'',!a)}
       </div>`;
     }).join('');
-    show('存档管理',`<div class="pair"><strong>当前第 ${s.week} 周</strong><span class="tag">已用 ${used} / ${slotIds.length}</span></div>
+    const intro=firstVisit?'<p>请选择一份进度，或导入 JSON 存档。</p>':`<div class="pair"><strong>当前第 ${s.week} 周</strong><span class="tag">已用 ${used} / ${slotIds.length}</span></div>
       <div class="save-player"><strong>${esc(s.playerName||'未填写名字')}</strong>${button('name',s.playerName?'修改名字':'填写名字')}</div>
-      <p class="${saved?'quiet':'risk'}">${saved?'自动保存不占用手动存档位。':'本机存储不可用，请导出当前进度。'}</p>
+      <p class="quiet">${profileText(s)}</p>
+      <p class="${saved?'quiet':'risk'}">${saved?'自动保存不占用手动存档位。':'本机存储不可用，请导出当前进度。'}</p>`;
+    show('存档管理',`${intro}
       <div class="save-slots">${items}</div>
-      <div class="buttons">${button('export','导出当前进度','accent')}${button('import','导入存档')}</div>`,'save');
+      <div class="buttons">${firstVisit?button('close','返回报到'):button('export','导出当前进度','accent')}${button('import','导入存档')}</div>`,'save');
   }
   function exportSave() {
     const url=URL.createObjectURL(new Blob([JSON.stringify(s)],{type:'application/json'}));
@@ -4299,6 +4712,7 @@ globalThis.CAMPUS_SCENES = {
     })[name]();
   }
   function resetTo(a,message) {
+    firstVisit=false;
     s=a;previous=null;pending=null;
     modal.close();render();toast(message);
     if (s.outcome) ending();
@@ -4324,13 +4738,15 @@ globalThis.CAMPUS_SCENES = {
       case 'enroll':
       case 'rename': {
         const name=$('playerName').value.trim()||defaultName;
-        if(op==='new')return resetTo({...G.newGame(),playerName:name},'新学期开始了！');
+        if(op!=='rename'){
+          const family=modal.querySelector('[name=family]:checked').value;
+          const style=modal.querySelector('[name=bossStyle]:checked').value;
+          return resetTo({...G.newGame(undefined,family,style),playerName:name},'新学期开始了！');
+        }
         s.playerName=name;
-        if(op==='rename'&&previous)previous=JSON.stringify({...JSON.parse(previous),playerName:name});
+        if(previous)previous=JSON.stringify({...JSON.parse(previous),playerName:name});
         render();
-        if(op==='rename')return saveScreen();
-        modal.close();
-        break;
+        return saveScreen();
       }
       case 'export':exportSave();break;
       case 'poster':savePoster();break;
@@ -4358,9 +4774,11 @@ globalThis.CAMPUS_SCENES = {
         const start=s.notes.length,old=snapshot();
         if(G[op](s,n)){
           const fresh=News.collect(s,old);
-          modal.close();render();
+          const stay=modal.open&&op==='option'&&['thrift','care'].includes(n);
+          render();
           if(fresh.length) notices(fresh);
-          else toast(s.notes.slice(start).join(' '));
+          else if(stay) life(s.notes.slice(start).join(' '));
+          else {modal.close();toast(s.notes.slice(start).join(' '))}
         }
         break;
       }
@@ -4388,9 +4806,14 @@ globalThis.CAMPUS_SCENES = {
   }
   function go(k,id,periodical) {
     if(k==='eat'){
+      const old=snapshot();
       if(G.act(s,k)){
+        const fresh=News.collect(s,old);
         render();
-        toast(s.notes.at(-1)+' 本周还可吃 '+(3-s.meals)+' 次。');
+        const message=s.notes.at(-1)+' 本周还可吃 '+(3-s.meals)+' 次。';
+        if(fresh.length)notices(fresh);
+        else if(modal.open)life(message);
+        else toast(message);
       }
       return;
     }
@@ -4408,6 +4831,9 @@ globalThis.CAMPUS_SCENES = {
     else if(d.cmd) command(d.cmd);
     else if(d.pick) journalPicker(Number(d.pick));
     else if(d.act) go(d.act,d.track||(d.id?Number(d.id):undefined),d.journal);
+  });
+  modal.addEventListener('close',()=>{
+    if(firstVisit&&!modal.open)nameScreen('enroll');
   });
   modal.addEventListener('click',e=>{
     if(e.target!==modal) return;

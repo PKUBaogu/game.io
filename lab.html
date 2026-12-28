@@ -3,19 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>304 博士模拟器 V1.0 · DJ YuQirui 的游戏厅</title>
-  <meta name="description" content="在线玩《304 博士模拟器》V1.0。在 304 实验室安排每周行动，从博一的第一份作业，一路走到论文答辩。也可下载单文件 HTML 离线游玩。">
+  <title>304 博士模拟器 V1.1 · DJ YuQirui 的游戏厅</title>
+  <meta name="description" content="在线玩《304 博士模拟器》V1.1。选择家庭条件和老板风格，安排每周的作业、实验和投稿。提供 V1.1 和 V1.0 两个版本的 HTML 离线下载。">
   <meta name="theme-color" content="#cbf4df">
-  <meta property="og:title" content="304 博士模拟器 · YuQirui 的游戏厅">
+  <meta property="og:title" content="304 博士模拟器 V1.1 · YuQirui 的游戏厅">
   <meta property="og:description" content="调光、写作业，还是先睡一觉？来 304 实验室体验每周一次的读博抉择。">
   <meta property="og:image" content="https://pkubaogu.github.io/game.io/assets/304.png">
   <link rel="icon" href="assets/pad.svg" type="image/svg+xml">
   <style>@view-transition { navigation:auto }</style>
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="arcade.css">
+  <link rel="stylesheet" href="arcade.css?v=1.1">
   <link rel="preload" as="image" href="assets/304.png">
   <link rel="prefetch" href="index.html">
-  <script src="arcade.js" defer></script>
+  <script src="arcade.js?v=1.1" defer></script>
 </head>
 <body id="home">
   <svg width="0" height="0" aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
@@ -46,7 +46,7 @@
       <nav aria-label="主导航">
         <a class="nav-link active" href="#home">游戏介绍</a>
         <a class="nav-link" href="#freshman">入学指南</a>
-        <a class="nav-link" href="304.html">在线玩</a>
+        <a class="nav-link" href="304.html?v=1.1">在线玩</a>
         <a class="github" href="https://github.com/PKUBaogu/game.io" target="_blank" rel="noopener" aria-label="在 GitHub 打开游戏仓库">
           <svg class="icon"><use href="#i-git"/></svg><span>GitHub</span><svg class="icon"><use href="#i-out"/></svg>
         </a>
@@ -59,17 +59,19 @@
         <div class="lab-copy">
           <div class="eyebrow" lang="en">PHD SIMULATOR</div>
           <h1 id="lab-title"><span>304</span>博士模拟器</h1>
-          <span class="edition">V1.0</span>
+          <span class="edition">V1.1</span>
           <svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>
           <p>这周调光、写作业，还是先睡一觉？</p>
           <div class="hero-actions">
-            <a class="btn primary" href="304.html"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>在线玩</a>
-            <a class="btn secondary" href="304.html" download="304博士模拟器V1.0.html"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>离线下载</a>
+            <a class="btn primary" href="304.html?v=1.1"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>在线玩</a>
+            <a class="btn secondary" href="304.html?v=1.1" download="304博士模拟器V1.1.html"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>下载 V1.1</a>
           </div>
+          <div class="offline-options">双击 HTML 即可离线玩<span aria-hidden="true">·</span><a href="downloads/304-v1.0.html" download="304博士模拟器V1.0.html">下载旧版 V1.0</a></div>
         </div>
-        <div class="lab-art">
-          <img src="assets/304.png" width="1672" height="941" alt="304 实验室里，戴眼镜的博士生举着论文欢呼，橘猫趴在书堆上，夕阳洒过激光实验台。">
-        </div>
+        <a class="lab-art" href="304.html?v=1.1" aria-label="在线玩 304 博士模拟器 V1.1" draggable="false">
+          <img src="assets/304.png" width="1672" height="941" draggable="false" alt="304 实验室里，戴眼镜的博士生举着论文欢呼，橘猫趴在书堆上，夕阳洒过激光实验台。">
+          <span class="lab-play" aria-hidden="true"><svg class="icon"><use href="#i-play"/></svg></span>
+        </a>
       </div>
     </section>
     <section class="wrap freshman" id="freshman" aria-labelledby="first-week">
@@ -80,18 +82,18 @@
       <ol>
         <li>
           <svg aria-hidden="true" viewBox="0 0 44 44"><path fill="#fff" d="M8 6h28v33H8z"/><path fill="#ff806e" d="M8 6h28v10H8z"/><path d="M15 3v6m14-6v6M16 26l4 4 8-8"/></svg>
-          <div><h3>每周，做一个决定</h3>
-          <p>从 2023 年 9 月 4 日开始，每次主行动都会推进一周。博一记得完成至少 16 次作业，别让挂科耽误开题。</p></div>
+          <div><h3>选好开局，再去报到</h3>
+          <p>V1.1 可以选择家庭条件和老板风格。前者决定初始资金，后者影响老板什么时候来催进度。</p></div>
         </li>
         <li>
           <svg aria-hidden="true" viewBox="0 0 44 44"><path fill="#7be0d1" d="M16 5h12v11l10 18q2 4-3 4H9q-5 0-3-4l10-18Z"/><path fill="#fff" d="M16 5h12v11l5 9q-5-3-11 0t-11 0l5-9Z"/><path d="M13 5h18m-9 7h4m-4 5h4M14 32h1m9-2h1"/></svg>
           <div><h3>把握每次实验机会</h3>
-          <p>博一每月只有两次实验机时。激光状态会影响好数据的概率，开工前先看一眼仪器，必要时花一周调光。</p></div>
+          <p>每次主行动会推进一周。博一每月只有两次实验机时，开工前记得检查激光状态。也别忘了交满 16 次作业。</p></div>
         </li>
         <li>
           <svg aria-hidden="true" viewBox="0 0 44 44"><path fill="#ffce5a" d="M6 5h26l6 6v28H6Z"/><path fill="#fff" d="M14 5h15v11H14Z"/><path d="M24 9v3"/><path fill="#fff" d="M13 39V24h18v15Z"/><path d="M18 29h8m-8 5h8"/></svg>
           <div><h3>下次接着读</h3>
-          <p>进度自动保存在当前浏览器，也能在「存档管理」手动保存。下载的 HTML 双击就能离线玩，进度与在线版分开。</p></div>
+          <p>用原来的浏览器在线玩，V1.1 可以接着读取 V1.0 的存档。也可以在「存档管理」手动保存。离线版的进度单独保留。</p></div>
         </li>
       </ol>
     </section>

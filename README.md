@@ -2,11 +2,11 @@
 
 打开[游戏主页](https://pkubaogu.github.io/game.io/)，左右滑动、按方向键或点击顶部游戏名切换游戏。
 
-## 304 博士模拟器 V1.0
+## 304 博士模拟器 V1.1
 
-在 304 实验室开始读博。每周选择一项行动，安排作业、调光、实验和投稿，一路走到答辩。可在浏览器中直接玩，也可从介绍页下载 HTML 离线游玩。进度保存在当前浏览器。
+选择家庭条件和老板风格，从第一周的作业开始安排实验、写稿和投稿，一路走到答辩。点击宣传图或「在线玩」即可进入 V1.1。在原浏览器中可以继续读取 V1.0 在线存档。
 
-[游戏介绍与离线下载](https://pkubaogu.github.io/game.io/lab.html)　·　[在线玩](https://pkubaogu.github.io/game.io/304.html)
+[在线玩 V1.1](https://pkubaogu.github.io/game.io/304.html?v=1.1)　·　[下载 V1.1 或旧版 V1.0](https://pkubaogu.github.io/game.io/lab.html)
 
 ## 大头足球系列
 

@@ -123,8 +123,34 @@ header,main { touch-action:pan-y pinch-zoom }
 .lab-copy .spark { left:11%; top:23%; width:7%; height:9% }
 .lab-copy p { font-size:min(1.52vw,22px); font-weight:800 }
 .lab-copy .btn { min-width:38% }
+.offline-options {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:.65em;
+  margin-top:12px;
+  font-size:clamp(13px,1.05vw,16px);
+  font-weight:600;
+}
+.offline-options a { padding-block:10px; text-decoration:underline; text-underline-offset:4px; font-weight:800 }
+.offline-options a:hover { color:#035953 }
 .lab-art { position:relative; transform:rotate(1.2deg); padding:1%; border:3px solid var(--ink); background:#fffdf5; box-shadow:5px 6px var(--ink) }
 .lab-art img { height:auto; width:100% }
+.lab-play {
+  position:absolute;
+  bottom:7%;
+  left:4%;
+  display:grid;
+  place-items:center;
+  width:clamp(40px,4vw,62px);
+  aspect-ratio:1;
+  border:3px solid var(--ink);
+  border-radius:50%;
+  background:var(--gold);
+  box-shadow:2px 3px var(--ink);
+}
+.lab-play .icon { width:56%; height:56%; margin-left:6% }
+.lab-art:is(:hover,:focus-visible) .lab-play { background:white }
 .lab-art::before,.lab-art::after {
   content:"";
   position:absolute;

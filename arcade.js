@@ -26,7 +26,7 @@
     start = null;
     if (!event.isPrimary || event.button !== 0 || busy(event.target)) return;
     if (event.pointerType === 'mouse' &&
-        (!event.target.closest('.hero,.lab-hero') || event.target.closest('button,a'))) return;
+        (!event.target.closest('.hero,.lab-hero') || event.target.closest('button,a:not(.lab-art)'))) return;
     start = event;
   });
   document.addEventListener('pointercancel', () => { start = null });
