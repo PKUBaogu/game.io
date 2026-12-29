@@ -1,0 +1,50 @@
+name: Collect and validate all eight completed Mac archives
+on:
+  push:
+    branches: [codex/players-collect]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 52514278922
+          github-token: ${{ github.token }}
+          pattern: mac-*
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 52518098210
+          github-token: ${{ github.token }}
+          pattern: mac-*
+          merge-multiple: true
+      - name: Attach all eight checked apps to the draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          test "$(gh api repos/PKUBaogu/game.io/releases/502297866 --jq '.draft and .tag_name=="v7.3-r2"')" = true
+          echo 'a7d13f200bb2a321d516170797502ddb0e451e2aab92309b43ea572cb4bb0a64  BigHeadV7.2-macOS-intel.zip' | sha256sum -c
+          echo '0a97f3dd5223482e8eca920e48f8684afb52a89a0b5962dacd480421ae53ad92  BigHeadV7.3-macOS-arm64.zip' | sha256sum -c
+          echo '98e97a17e37f5f058721ea4abd2fbf384e196fdc2e3be116ebcc394310555944  BigHeadV7.1-macOS-intel.zip' | sha256sum -c
+          echo 'c0baae383e23248802fc9dd1e6a7f43ce82e646e980bb1c9fcbc35e57fcab6e2  BigHeadV7.0-macOS-intel.zip' | sha256sum -c
+          echo 'd8e23d0814e2ee1d9515a0d86f09095e4c0e9883ea91517fbbfed29411ee4202  BigHeadV7.2-macOS-arm64.zip' | sha256sum -c
+          echo '7e0099b13b4e7c004989482bc748a0edd0161dd159ac795274ea71e0f0f6bd67  BigHeadV7.3-macOS-intel.zip' | sha256sum -c
+          echo 'f34921b405a33170b23b35828b97e54b2b00113603386a3f72a38d8b78b976fc  BigHeadV7.0-macOS-arm64.zip' | sha256sum -c
+          echo '73082fa275a8b1dd76eefcd783fe8ca2dc3b899e7543d96d65782850b0ba600f  BigHeadV7.1-macOS-arm64.zip' | sha256sum -c
+          for name in BigHeadV7.{0,1,2,3}-macOS-{arm64,intel}.zip; do
+            test -s "$name"
+            if gh api repos/PKUBaogu/game.io/releases/502297866 --jq '.assets[].name' | grep -Fxq "$name"; then continue; fi
+            gh api --method POST -H 'Content-Type: application/zip' "https://uploads.github.com/repos/PKUBaogu/game.io/releases/502297866/assets?name=$name" --input "$name" --jq '[.name,.state,.size,.digest]'
+          done
+
+
+
+
+
