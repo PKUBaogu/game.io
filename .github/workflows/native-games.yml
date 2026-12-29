@@ -1,0 +1,334 @@
+name: Native ARM builds with real hardware checks for the team and classic editions
+on:
+  push:
+    branches: [codex/native-games]
+permissions:
+  contents: read
+jobs:
+  sources:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Select and check the V8.0 source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          f=BigHeadV8.0-source.zip
+          gh api repos/PKUBaogu/game.io/releases/502706799 > draft.json
+          jq -e '.draft and .tag_name=="v8.0"' draft.json
+          id=$(jq -er --arg f "$f" '.assets[]|select(.name==$f)|.id' draft.json)
+          gh api -H 'Accept: application/octet-stream' "repos/PKUBaogu/game.io/releases/assets/$id" > "$f"
+          echo '420574147383e7034828b259896f9cefd089b9f32a16db394721fda0026595d6  BigHeadV8.0-source.zip' | sha256sum -c
+      - uses: actions/upload-artifact@v4
+        with:
+          name: source80
+          path: BigHeadV8.0-source.zip
+          compression-level: 0
+          retention-days: 2
+  build:
+    runs-on: macos-26
+    needs: sources
+    timeout-minutes: 39
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: source80
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install the native runtime and prove audio support
+        run: |
+          set -eu
+          test "$(uname -m)" = arm64
+          python -m pip install --only-binary=:all: pygame==2.5.2 pymunk==6.8.1 Pillow==13.0.0 pyinstaller==6.22.3 certifi
+          python -c "import pygame.mixer,tkinter,pymunk,platform;assert platform.machine()=='arm64'"
+      - name: Expand clean version with UTF-8 file names
+        working-directory: .
+        run: |
+          python -X utf8 -m zipfile -e "BigHeadV8.0-source.zip" .
+          mv "BigHeadV8.0-source" build-8.0
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          root=Path('build-8.0/Resources/Character')
+          roster=json.loads((root/'Custom/order.json').read_text('utf-8-sig'))
+          assert len(set(roster)) == len(roster) == 19
+          assert not any((root/k).exists() for k in ('ChenXiang','FuPengyu','ZhongShuling','HuangXiaoji'))
+          assert not (root.parent/'Saves').exists()
+          print('Roster verified, 19 unique players, no saves')
+          PY
+      - name: Build V8.0 directly on Apple Silicon
+        working-directory: build-8.0
+        run: |
+          set -e
+          python -m PyInstaller --log-level WARN --noconfirm --name BigHeadV8.0 --windowed --onedir \
+            --osx-bundle-identifier io.github.pkubaogu.bighead.v8.0 \
+            --hidden-import=pygame.mixer --hidden-import=_cffi_backend --hidden-import=_tkinter --hidden-import=PIL._imagingtk \
+            --hidden-import=PIL._webp --hidden-import=PIL.WebPImagePlugin --hidden-import=PIL.PngImagePlugin \
+            --hidden-import=PIL.JpegImagePlugin --add-data "Resources:Resources" --icon Resources/ball.png Main.py
+          APP="$PWD/dist/BigHeadV8.0.app"
+          PLIST="$APP/Contents/Info.plist"
+          /usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString 8.0" "$PLIST"
+          /usr/libexec/PlistBuddy -c "Set :CFBundleVersion 8.0" "$PLIST" || /usr/libexec/PlistBuddy -c "Add :CFBundleVersion string 8.0" "$PLIST"
+          codesign --force --deep --sign - "$APP"
+          codesign --verify --deep --strict --verbose=2 "$APP" 2> "$RUNNER_TEMP/signature.txt" || { tail -30 "$RUNNER_TEMP/signature.txt"; exit 1; }
+          lipo "$APP/Contents/MacOS/BigHeadV8.0" -verify_arch arm64
+      - name: Test V8.0 with an empty profile
+        working-directory: build-8.0
+        run: |
+          set -e
+          DEST="$RUNNER_TEMP/package-8.0"
+          mkdir -p "$DEST"
+          mv dist/BigHeadV8.0.app "$DEST/"
+          cp README-macOS.md "$DEST/README.md"
+          cp 升级说明.md "$DEST/升级说明.md"
+          ZIP="$PWD/BigHeadV8.0-macOS-arm64.zip"
+          ditto -c -k --sequesterRsrc "$DEST" "$ZIP"
+          shasum -a 256 "$ZIP"
+          export HOME="$RUNNER_TEMP/bighead-test-8.0"
+          export SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy
+          mkdir -p "$HOME/游戏 Test"
+          cd "$HOME/游戏 Test"
+          ditto -x -k "$ZIP" .
+          APP="$PWD/BigHeadV8.0.app"
+          codesign --verify --deep --strict "$APP"
+          mkdir -p "$HOME/Library/Application Support/BigHeadV8.0/Resources/Character/Custom"
+          "$APP/Contents/MacOS/BigHeadV8.0" --mac-smoke-test --lang=zh
+          "$APP/Contents/MacOS/BigHeadV8.0" --self-test --lang=en
+          "$APP/Contents/MacOS/BigHeadV8.0" --physics-test --lang=zh
+          test -d "$HOME/Library/Application Support/BigHeadV8.0/Resources/Saves"
+          codesign --verify --deep --strict "$APP"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mac-8.0-arm64
+          path: build-8.0/BigHeadV8.0-macOS-arm64.zip
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 3
+      - name: Verify the public V7.0 inputs
+        run: |
+          curl -fLsS --retry 5 "https://github.com/PKUBaogu/game.io/releases/download/v7.3-r2/BigHeadV7.0-source.zip" -o BigHeadV7.0-source.zip
+          echo '159e8cc69578beb7f6f40c4b2344127a443d4aa566c733b29981be5b88f7ca6f  BigHeadV7.0-source.zip' | shasum -a 256 -c
+      - name: Expand clean version with UTF-8 file names
+        working-directory: .
+        run: |
+          python -X utf8 -m zipfile -e "BigHeadV7.0-source.zip" .
+          mv "BigHeadV7.0-source" build-7.0
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          root=Path('build-7.0/Resources/Character')
+          roster=json.loads((root/'Custom/order.json').read_text('utf-8-sig'))
+          assert len(set(roster)) == len(roster) == 19
+          assert not any((root/k).exists() for k in ('ChenXiang','FuPengyu','ZhongShuling','HuangXiaoji'))
+          assert not (root.parent/'Saves').exists()
+          print('Roster verified, 19 unique players, no saves')
+          PY
+      - name: Build V7.0 directly on Apple Silicon
+        working-directory: build-7.0
+        run: |
+          set -e
+          python -m PyInstaller --log-level WARN --noconfirm --name BigHeadV7.0 --windowed --onedir \
+            --osx-bundle-identifier io.github.pkubaogu.bighead.v7.0 \
+            --hidden-import=pygame.mixer --hidden-import=_cffi_backend --hidden-import=_tkinter --hidden-import=PIL._imagingtk \
+            --hidden-import=PIL._webp --hidden-import=PIL.WebPImagePlugin --hidden-import=PIL.PngImagePlugin \
+            --hidden-import=PIL.JpegImagePlugin --add-data "Resources:Resources" --icon Resources/ball.png Main.py
+          APP="$PWD/dist/BigHeadV7.0.app"
+          PLIST="$APP/Contents/Info.plist"
+          /usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString 7.0" "$PLIST"
+          /usr/libexec/PlistBuddy -c "Set :CFBundleVersion 7.0" "$PLIST" || /usr/libexec/PlistBuddy -c "Add :CFBundleVersion string 7.0" "$PLIST"
+          codesign --force --deep --sign - "$APP"
+          codesign --verify --deep --strict --verbose=2 "$APP" 2> "$RUNNER_TEMP/signature.txt" || { tail -30 "$RUNNER_TEMP/signature.txt"; exit 1; }
+          lipo "$APP/Contents/MacOS/BigHeadV7.0" -verify_arch arm64
+      - name: Test V7.0 with an empty profile
+        working-directory: build-7.0
+        run: |
+          set -e
+          DEST="$RUNNER_TEMP/package-7.0"
+          mkdir -p "$DEST"
+          mv dist/BigHeadV7.0.app "$DEST/"
+          cp README-macOS.md "$DEST/README.md"
+          ZIP="$PWD/BigHeadV7.0-macOS-arm64.zip"
+          ditto -c -k --sequesterRsrc "$DEST" "$ZIP"
+          shasum -a 256 "$ZIP"
+          export HOME="$RUNNER_TEMP/bighead-test-7.0"
+          export SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy
+          mkdir -p "$HOME/游戏 Test"
+          cd "$HOME/游戏 Test"
+          ditto -x -k "$ZIP" .
+          APP="$PWD/BigHeadV7.0.app"
+          codesign --verify --deep --strict "$APP"
+          mkdir -p "$HOME/Library/Application Support/BigHeadV7.0/Resources/Character/Custom"
+          "$APP/Contents/MacOS/BigHeadV7.0" --mac-smoke-test --lang=zh
+          "$APP/Contents/MacOS/BigHeadV7.0" --self-test --lang=en
+          test -d "$HOME/Library/Application Support/BigHeadV7.0/Resources/Saves"
+          codesign --verify --deep --strict "$APP"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mac-7.0-arm64
+          path: build-7.0/BigHeadV7.0-macOS-arm64.zip
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 3
+      - name: Verify the public V7.1 inputs
+        run: |
+          curl -fLsS --retry 5 "https://github.com/PKUBaogu/game.io/releases/download/v7.3-r2/BigHeadV7.1-source.zip" -o BigHeadV7.1-source.zip
+          echo '341232527341cc7a196fe58d0ff724e47962fc1d3e656d25ebcc323d663048ab  BigHeadV7.1-source.zip' | shasum -a 256 -c
+      - name: Expand clean version with UTF-8 file names
+        working-directory: .
+        run: |
+          python -X utf8 -m zipfile -e "BigHeadV7.1-source.zip" .
+          mv "BigHeadV7.1-source" build-7.1
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          root=Path('build-7.1/Resources/Character')
+          roster=json.loads((root/'Custom/order.json').read_text('utf-8-sig'))
+          assert len(set(roster)) == len(roster) == 19
+          assert not any((root/k).exists() for k in ('ChenXiang','FuPengyu','ZhongShuling','HuangXiaoji'))
+          assert not (root.parent/'Saves').exists()
+          print('Roster verified, 19 unique players, no saves')
+          PY
+      - name: Build V7.1 directly on Apple Silicon
+        working-directory: build-7.1
+        run: |
+          set -e
+          python -m PyInstaller --log-level WARN --noconfirm --name BigHeadV7.1 --windowed --onedir \
+            --osx-bundle-identifier io.github.pkubaogu.bighead.v7.1 \
+            --hidden-import=pygame.mixer --hidden-import=_cffi_backend --hidden-import=_tkinter --hidden-import=PIL._imagingtk \
+            --hidden-import=PIL._webp --hidden-import=PIL.WebPImagePlugin --hidden-import=PIL.PngImagePlugin \
+            --hidden-import=PIL.JpegImagePlugin --add-data "Resources:Resources" --icon Resources/ball.png Main.py
+          APP="$PWD/dist/BigHeadV7.1.app"
+          PLIST="$APP/Contents/Info.plist"
+          /usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString 7.1" "$PLIST"
+          /usr/libexec/PlistBuddy -c "Set :CFBundleVersion 7.1" "$PLIST" || /usr/libexec/PlistBuddy -c "Add :CFBundleVersion string 7.1" "$PLIST"
+          codesign --force --deep --sign - "$APP"
+          codesign --verify --deep --strict --verbose=2 "$APP" 2> "$RUNNER_TEMP/signature.txt" || { tail -30 "$RUNNER_TEMP/signature.txt"; exit 1; }
+          lipo "$APP/Contents/MacOS/BigHeadV7.1" -verify_arch arm64
+      - name: Test V7.1 with an empty profile
+        working-directory: build-7.1
+        run: |
+          set -e
+          DEST="$RUNNER_TEMP/package-7.1"
+          mkdir -p "$DEST"
+          mv dist/BigHeadV7.1.app "$DEST/"
+          cp README-macOS.md "$DEST/README.md"
+          ZIP="$PWD/BigHeadV7.1-macOS-arm64.zip"
+          ditto -c -k --sequesterRsrc "$DEST" "$ZIP"
+          shasum -a 256 "$ZIP"
+          export HOME="$RUNNER_TEMP/bighead-test-7.1"
+          export SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy
+          mkdir -p "$HOME/游戏 Test"
+          cd "$HOME/游戏 Test"
+          ditto -x -k "$ZIP" .
+          APP="$PWD/BigHeadV7.1.app"
+          codesign --verify --deep --strict "$APP"
+          mkdir -p "$HOME/Library/Application Support/BigHeadV7.1/Resources/Character/Custom"
+          "$APP/Contents/MacOS/BigHeadV7.1" --mac-smoke-test --lang=zh
+          "$APP/Contents/MacOS/BigHeadV7.1" --self-test --lang=en
+          test -d "$HOME/Library/Application Support/BigHeadV7.1/Resources/Saves"
+          codesign --verify --deep --strict "$APP"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mac-7.1-arm64
+          path: build-7.1/BigHeadV7.1-macOS-arm64.zip
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 3
+      - name: Verify the public V7.2 inputs
+        run: |
+          curl -fLsS --retry 5 "https://github.com/PKUBaogu/game.io/releases/download/v7.2/BigHeadV7.2-source.zip" -o BigHeadV7.2-source.zip
+          echo '16add7e0164bfa0c54712e124f170481c42968c010ed6b0637060df2fa8ebb68  BigHeadV7.2-source.zip' | shasum -a 256 -c
+      - name: Expand clean version with UTF-8 file names
+        working-directory: .
+        run: |
+          python -X utf8 -m zipfile -e "BigHeadV7.2-source.zip" .
+          mv "BigHeadV7.2-source" build-7.2
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          root=Path('build-7.2/Resources/Character')
+          roster=json.loads((root/'Custom/order.json').read_text('utf-8-sig'))
+          assert len(set(roster)) == len(roster) == 19
+          assert not any((root/k).exists() for k in ('ChenXiang','FuPengyu','ZhongShuling','HuangXiaoji'))
+          assert not (root.parent/'Saves').exists()
+          print('Roster verified, 19 unique players, no saves')
+          PY
+      - name: Build V7.2 directly on Apple Silicon
+        working-directory: build-7.2
+        run: |
+          set -e
+          python -m PyInstaller --log-level WARN --noconfirm --name BigHeadV7.2 --windowed --onedir \
+            --osx-bundle-identifier io.github.pkubaogu.bighead.v7.2 \
+            --hidden-import=pygame.mixer --hidden-import=_cffi_backend --hidden-import=_tkinter --hidden-import=PIL._imagingtk \
+            --hidden-import=PIL._webp --hidden-import=PIL.WebPImagePlugin --hidden-import=PIL.PngImagePlugin \
+            --hidden-import=PIL.JpegImagePlugin --add-data "Resources:Resources" --icon Resources/ball.png Main.py
+          APP="$PWD/dist/BigHeadV7.2.app"
+          PLIST="$APP/Contents/Info.plist"
+          /usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString 7.2" "$PLIST"
+          /usr/libexec/PlistBuddy -c "Set :CFBundleVersion 7.2" "$PLIST" || /usr/libexec/PlistBuddy -c "Add :CFBundleVersion string 7.2" "$PLIST"
+          codesign --force --deep --sign - "$APP"
+          codesign --verify --deep --strict --verbose=2 "$APP" 2> "$RUNNER_TEMP/signature.txt" || { tail -30 "$RUNNER_TEMP/signature.txt"; exit 1; }
+          lipo "$APP/Contents/MacOS/BigHeadV7.2" -verify_arch arm64
+      - name: Test V7.2 with an empty profile
+        working-directory: build-7.2
+        run: |
+          set -e
+          DEST="$RUNNER_TEMP/package-7.2"
+          mkdir -p "$DEST"
+          mv dist/BigHeadV7.2.app "$DEST/"
+          cp README-macOS.md "$DEST/README.md"
+          ZIP="$PWD/BigHeadV7.2-macOS-arm64.zip"
+          ditto -c -k --sequesterRsrc "$DEST" "$ZIP"
+          shasum -a 256 "$ZIP"
+          export HOME="$RUNNER_TEMP/bighead-test-7.2"
+          export SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy
+          mkdir -p "$HOME/游戏 Test"
+          cd "$HOME/游戏 Test"
+          ditto -x -k "$ZIP" .
+          APP="$PWD/BigHeadV7.2.app"
+          codesign --verify --deep --strict "$APP"
+          mkdir -p "$HOME/Library/Application Support/BigHeadV7.2/Resources/Character/Custom"
+          "$APP/Contents/MacOS/BigHeadV7.2" --mac-smoke-test --lang=zh
+          "$APP/Contents/MacOS/BigHeadV7.2" --self-test --lang=en
+          test -d "$HOME/Library/Application Support/BigHeadV7.2/Resources/Saves"
+          codesign --verify --deep --strict "$APP"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mac-7.2-arm64
+          path: build-7.2/BigHeadV7.2-macOS-arm64.zip
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 3
+
+  checked:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: mac-*
+          merge-multiple: true
+      - name: Stage native packages after all runtime tests pass
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          for v in 8.0 7.0 7.1 7.2; do
+            name=BigHeadV$v-macOS-arm64.zip
+            test -s "$name"
+            unzip -tqq "$name"
+            gh api repos/PKUBaogu/game.io/releases/502706799 > draft.json
+            jq -e '.draft and .tag_name=="v8.0"' draft.json
+            if jq -e --arg n "native-$name" '.assets[]|select(.name==$n)' draft.json >/dev/null; then
+              hash=$(jq -r --arg n "native-$name" '.assets[]|select(.name==$n)|.digest' draft.json)
+            else
+              hash=$(gh api --method POST -H 'Content-Type: application/zip' "https://uploads.github.com/repos/PKUBaogu/game.io/releases/502706799/assets?name=native-$name" --input "$name" --jq '.digest')
+            fi
+            test "$hash" = "sha256:$(sha256sum "$name" | cut -d' ' -f1)"
+            echo "Verified $name $hash"
+          done
