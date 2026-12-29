@@ -1,0 +1,127 @@
+name: Cross-build the two remaining Apple Silicon archives with the tested ARM runtime
+on:
+  push:
+    branches: [codex/players-arm-build]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  build:
+    strategy:
+      matrix:
+        include:
+          - version: '7.0'
+            runner: macos-15-intel
+            cpu: arm64
+            edition: arm64
+          - version: '7.1'
+            runner: macos-15-intel
+            cpu: arm64
+            edition: arm64
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: build-mac
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: sources
+          run-id: 52514278922
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: mac-7.2-arm64
+          run-id: 52514278922
+          github-token: ${{ github.token }}
+          path: sdk
+      - name: Verify the native ARM runtime with identical dependencies
+        working-directory: .
+        run: |
+          set -eu
+          zip=sdk/BigHeadV7.2-macOS-arm64.zip
+          echo "d8e23d0814e2ee1d9515a0d86f09095e4c0e9883ea91517fbbfed29411ee4202  $zip" | shasum -a 256 -c
+          ditto -x -k "$zip" sdk
+          codesign --verify --deep --strict sdk/BigHeadV7.2.app
+          lipo sdk/BigHeadV7.2.app/Contents/MacOS/BigHeadV7.2 -verify_arch arm64
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Expand clean version with UTF-8 file names
+        working-directory: .
+        run: |
+          python -X utf8 -m zipfile -e "BigHeadV${{ matrix.version }}-source.zip" .
+          mv "BigHeadV${{ matrix.version }}-source" build-mac
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          root=Path('build-mac/Resources/Character')
+          roster=json.loads((root/'Custom/order.json').read_text('utf-8-sig'))
+          assert len(set(roster)) == len(roster) == 19
+          assert not any((root/k).exists() for k in ('ChenXiang','FuPengyu','ZhongShuling','HuangXiaoji'))
+          assert not (root.parent/'Saves').exists()
+          print('Roster verified, 19 unique players, no saves')
+          PY
+      - name: Install native wheels
+        run: |
+          python -m pip install --only-binary=:all: -r requirements.txt 'pyinstaller>=6.12,<7'
+          python -c 'import tkinter, pygame, pymunk, PIL.ImageTk, platform; print(tkinter.TkVersion); assert platform.machine()=="x86_64"'
+      - name: Create application bundle
+        run: |
+          set -e
+          pyi-makespec --target-arch arm64 --name BigHeadV${{ matrix.version }} --windowed --onedir \
+            --osx-bundle-identifier io.github.pkubaogu.bighead.v${{ matrix.version }} \
+            --hidden-import=_cffi_backend --hidden-import=_tkinter --hidden-import=PIL._imagingtk \
+            --hidden-import=PIL._webp --hidden-import=PIL.WebPImagePlugin --hidden-import=PIL.PngImagePlugin \
+            --hidden-import=PIL.JpegImagePlugin --add-data "Resources:Resources" --icon Resources/ball.png Main.py
+          python - <<'PY'
+          from pathlib import Path
+          p=next(Path().glob('*.spec'))
+          contents=p.read_text()
+          assert "pyz = PYZ(" in contents
+          p.write_text(contents.replace('pyz = PYZ(', "exec(open('arm_libs.py').read())"+chr(10)+"pyz = PYZ("))
+          PY
+          echo 'ZnJvbSBwYXRobGliIGltcG9ydCBQYXRoCmFybT1QYXRoKCcuLi9zZGsvQmlnSGVhZFY3LjIuYXBwL0NvbnRlbnRzL0ZyYW1ld29ya3MnKS5yZXNvbHZlKCkKYXNzZXJ0IGFybS5leGlzdHMoKQpkZWYgbmF0aXZlKGVudHJ5KToKICAgIGRlc3Qsb3JpZ2luYWwsa2luZD1lbnRyeQogICAgaWYga2luZCBub3QgaW4gKCdCSU5BUlknLCdFWFRFTlNJT04nKTpyZXR1cm4gZW50cnkKICAgIG90aGVyPWFybS9kZXN0CiAgICBpZiBub3Qgb3RoZXIuaXNfZmlsZSgpOgogICAgICAgIGNob2ljZXM9W3AgZm9yIHAgaW4gYXJtLnJnbG9iKFBhdGgoZGVzdCkubmFtZSkgaWYgcC5pc19maWxlKCldCiAgICAgICAgYXNzZXJ0IGxlbih7cC5yZXNvbHZlKCkgZm9yIHAgaW4gY2hvaWNlc30pPT0xLChkZXN0LGtpbmQsY2hvaWNlcykKICAgICAgICBvdGhlcj1jaG9pY2VzWzBdCiAgICBhc3NlcnQgb3RoZXIucmVzb2x2ZSgpLmlzX3JlbGF0aXZlX3RvKGFybSksZGVzdAogICAgcmV0dXJuIChkZXN0LHN0cihvdGhlciksa2luZCkKYS5iaW5hcmllcz1bbmF0aXZlKGl0ZW0pIGZvciBpdGVtIGluIGEuYmluYXJpZXNdCg==' | base64 -D > arm_libs.py
+          python -m PyInstaller --log-level WARN --noconfirm BigHead*.spec
+          APP="$PWD/dist/BigHeadV${{ matrix.version }}.app"
+          PLIST="$APP/Contents/Info.plist"
+          /usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString ${{ matrix.version }}" "$PLIST"
+          /usr/libexec/PlistBuddy -c "Set :CFBundleVersion ${{ matrix.version }}" "$PLIST" || /usr/libexec/PlistBuddy -c "Add :CFBundleVersion string ${{ matrix.version }}" "$PLIST"
+          codesign --force --deep --sign - "$APP"
+          codesign --verify --deep --strict --verbose=2 "$APP" 2> "$RUNNER_TEMP/signature.txt" || { tail -30 "$RUNNER_TEMP/signature.txt"; exit 1; }
+          lipo "$APP/Contents/MacOS/BigHeadV${{ matrix.version }}" -verify_arch ${{ matrix.cpu }}
+      - name: Verify all Mach-O architectures, the public roster and the distributed app signature
+        run: |
+          set -eu
+          DEST="$RUNNER_TEMP/package"
+          mkdir -p "$DEST"
+          mv dist/BigHeadV${{ matrix.version }}.app "$DEST/"
+          cp README-macOS.md "$DEST/README.md"
+          ZIP="$PWD/BigHeadV${{ matrix.version }}-macOS-arm64.zip"
+          ditto -c -k --sequesterRsrc "$DEST" "$ZIP"
+          shasum -a 256 "$ZIP"
+          mkdir -p "$RUNNER_TEMP/checked"
+          ditto -x -k "$ZIP" "$RUNNER_TEMP/checked"
+          APP="$RUNNER_TEMP/checked/BigHeadV${{ matrix.version }}.app"
+          codesign --verify --deep --strict --verbose=2 "$APP"
+          lipo "$APP/Contents/MacOS/BigHeadV${{ matrix.version }}" -verify_arch arm64
+          python - "$APP" <<'PY'
+          import sys,subprocess,hashlib
+          from pathlib import Path
+          contents=Path(sys.argv[1])/'Contents'
+          modules=list((contents/'Frameworks').rglob('*'))
+          native=[p for p in modules if p.is_file() and (p.suffix in {'.so','.dylib'} or p.name=='Python')]
+          assert len(native)>40
+          for p in native:subprocess.run(['lipo',p,'-verify_arch','arm64'],check=True)
+          root=contents/'Resources/Resources'
+          def data(folder):return {p.relative_to(folder):hashlib.sha256(p.read_bytes()).digest() for p in folder.rglob('*') if p.is_file() and p.name!='.DS_Store'}
+          assert data(root)==data(Path('Resources'))
+          print('Verified ARM architecture for',len(native),'libraries. Resources identical to the checked source.')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mac-${{ matrix.version }}-arm64
+          path: build-mac/BigHeadV${{ matrix.version }}-macOS-arm64.zip
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 3
