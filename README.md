@@ -16,6 +16,8 @@
 
 ## 大头足球系列
 
+[在主页按版本下载](https://pkubaogu.github.io/game.io/#versions)。V7.0 至 V7.3 各有 19 名自定义球员，V6 系列各有 13 名。建议将新版完整解压到新目录，避免旧文件夹中的球员素材混入。
+
 ### BigHead V7.3 世界杯与在线对战 · 2026.12.28
 
 从 49 支国家队中选队挑战世界杯，或与朋友约定四位房间号，在线踢一场双人赛。保留原有欧冠、自定义锦标赛和本地对战。公开版含 19 名自定义球员和 81 名世界球星，未附带个人存档、偏好设置或录像。
@@ -45,19 +47,19 @@ Windows 请完整解压，保留 EXE 旁的 `Resources` 文件夹。Mac 版按�
 <br>
 ### BigHead V5.0 发布于2023.6.21
 1.增加了按分数计算结果、加时赛与点球大战的模式; 2.修改了少量射门模型。<br>
-BigHead V5.0 Windows exe版 见GitHub上的Release链接<br>
+[BigHead V5.0 Windows 版下载（ZIP）](https://github.com/PKUBaogu/game.io/releases/download/v7.3-r2/BigHeadV5.0-windows.zip) <br>
 [BigHead V5.0 代码版下载链接](https://pkubaogu.github.io/game.io/BigHeadV5.0.rar) <br>
 ### BigHead V4.2 发布于2023.6.17
 
 
 1.增加了更多的道具; 2.完善了道具说明界面; 3.优化了代码结构，使得代码更精炼，游戏更流畅。<br>
-BigHead V4.2 Windows exe版 见GitHub上的Release链接<br>
+[BigHead V4.2 Windows 版下载（ZIP）](https://github.com/PKUBaogu/game.io/releases/download/v7.3-r2/BigHeadV4.2-windows.zip) <br>
 [BigHead V4.2 代码版下载链接](https://pkubaogu.github.io/game.io/BigHeadV4.2.rar) <br>
 ### BigHead V4.1 发布于2023.6.3
 
 
 1.增加了更多的道具；2.增加了帮助界面，增加了白天/黑夜模式的字体差异；3.修复了道具碰撞位置与部分道具作用时间与对象的bug。<br>
-BigHead V4.1 Windows exe版 见GitHub上的Release链接（文件大小超过了25M）<br>
+[BigHead V4.1 Windows 版下载（ZIP）](https://github.com/PKUBaogu/game.io/releases/download/v7.3-r2/BigHeadV4.1-windows.zip) <br>
 [BigHead V4.1 代码版下载链接](https://pkubaogu.github.io/game.io/BigHeadV4.1.rar) <br>
 ### BigHead V4.0 发布于2023.4.10
 
