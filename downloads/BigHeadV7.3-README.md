@@ -7,7 +7,7 @@ YuQirui · Windows · macOS · Python 源码 · 单人、本地双人、在线�
 ## 安装与首次开赛
 
 - **Windows**　把 ZIP 完整解压到有写入权限的新文件夹，双击 `BigHeadV7.3.exe`。移动游戏时请连同旁边的 `Resources` 一起复制。
-- **Mac**　在「关于本机」查看芯片。Apple 芯片选 arm64，Intel 处理器选 Intel。解压后将 `BigHeadV7.3.app` 拖到「应用程序」并启动。应用未经 Apple 公证。若系统提示无法验证开发者，请先核对[项目发布页](https://github.com/PKUBaogu/game.io/releases/tag/v7.3)。仅在确认来源可信后，前往「系统设置 → 隐私与安全性」选择「仍要打开」。
+- **Mac**　在「关于本机」查看芯片。Apple 芯片选 arm64，Intel 处理器选 Intel。解压后将 `BigHeadV7.3.app` 拖到「应用程序」并启动。应用未经 Apple 公证。若系统提示无法验证开发者，请先核对[项目发布页](https://github.com/PKUBaogu/game.io/releases/tag/v7.3-r2)。仅在确认来源可信后，前往「系统设置 → 隐私与安全性」选择「仍要打开」。
 - **代码版**　完整解压后，使用带 Tk 的 Python 3.11。在 `Main.py` 所在文件夹打开终端，先运行 `python -m pip install -r requirements.txt`，再运行 `python Main.py`。macOS 上可将两条命令中的 `python` 换成 `python3.11`。
 
 **Mac 应用的数据目录**　先启动一次后退出，在访达按 **⌘⇧G**，输入 `~/Library/Application Support/BigHeadV7.3/Resources`。迁移文件时以此目录为准。

@@ -6,7 +6,7 @@ V7.1 的五种自定义赛制仍然可玩。V7.2 新增 **欧洲冠军联赛**�
 
 ## 开始第一场欧冠比赛
 
-- **Mac 版**　在苹果菜单的「关于本机」查看芯片。Apple 芯片选 arm64 版，Intel 处理器选 Intel 版。双击 ZIP 解压，将 `BigHeadV7.2.app` 拖到「应用程序」。应用未经 Apple 公证，若系统提示无法验证开发者，请仅在核实来自[本项目发布页](https://github.com/PKUBaogu/game.io/releases/tag/v7.2-r3)且信任来源后，在「系统设置 → 隐私与安全性」中选择「仍要打开」。
+- **Mac 版**　在苹果菜单的「关于本机」查看芯片。Apple 芯片选 arm64 版，Intel 处理器选 Intel 版。双击 ZIP 解压，将 `BigHeadV7.2.app` 拖到「应用程序」。应用未经 Apple 公证，若系统提示无法验证开发者，请仅在核实来自[本项目发布页](https://github.com/PKUBaogu/game.io/releases/tag/v7.3-r2)且信任来源后，在「系统设置 → 隐私与安全性」中选择「仍要打开」。
 - **代码版**　完整解压，使用带 Tk 的 Python 3.11。在 `Main.py` 所在目录运行 `python -m pip install -r requirements.txt`，然后运行 `python Main.py`。在 macOS 上，可把命令中的 `python` 换成 `python3.11`。
 
 
