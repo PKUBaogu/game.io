@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>大头足球 V8.0 升级指南 · YuQirui 的游戏厅</title>
+  <meta name="description" content="大头足球 V8.0 下载和升级指南。把 V7.3 存档迁入新版，与朋友组队踢世界杯，查看四人键位、门将操作和在线对战步骤。">
+  <link rel="icon" href="assets/pad.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="assets/upgrade.css">
+  <style>
+    section a { color:#0d519e; text-decoration:underline; text-underline-offset:3px }
+    section code { font:0.9em/1.6 Consolas,monospace; color:#1b4b82; background:#eef5fd; padding:1px 4px; border-radius:4px }
+    @media screen {
+      .actions.releases80 { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); max-width:480px; gap:12px }
+      .releases80 a { height:44px; font-size:clamp(13px,2vw,15px); padding:0 2px }
+      .releases80 .mac { background-color:#f6fbff }
+      .releases80 .mac:hover { background-color:#c8e6ff }
+      .cover h1 { font-size:clamp(24px,4vw,46px); text-wrap:balance }
+      .cover h1 span { display:inline-block }
+      .cover { background:linear-gradient(115deg,#dff4ff 10%,#f6fcff 54%,#ffedda 100%) }
+      @media(max-width:380px) { .releases80 a { font-size:12px } .cover { padding:15px } }
+      @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto } }
+    }
+    .match { margin:0; min-width:0 }
+    .match video { display:block }
+    .match figcaption { display:flex; justify-content:center; gap:14px; align-items:center; margin-top:10px; font-size:15px; font-weight:800 }
+    .match b { display:flex; align-items:center; gap:7px }
+    .match b::before { content:""; width:18px; height:12px; border:1.5px solid var(--ink); background:linear-gradient(#84c6f8 33%,#fff 33% 66%,#84c6f8 66%); border-radius:2px }
+    .match b:last-child::before { background:linear-gradient(#d33 25%,#ffdf38 25% 75%,#d33 75%) }
+    .match span { font:800 15px/1 var(--latin); letter-spacing:.03em; color:#445268 }
+    .keys { text-align:center }
+    .keys th { padding:10px 8px }
+    .keys tbody th { text-align:left; font-weight:700; color:var(--ink); white-space:nowrap }
+    .keys tbody th span { font-family:Arial,sans-serif; font-weight:800; display:inline-block; width:1.8em; text-align:center }
+    .keys .side-1 th { background:#ebf6ff }
+    .keys .side-2 th { background:#fff2df }
+    .keys td { white-space:nowrap; padding:10px 4px }
+    .keys kbd { color:var(--ink); font:700 15px/1.4 Arial,sans-serif; border:1px solid #adc1d2; box-shadow:0 2px 0 #b8c8d7; display:inline-block; min-width:29px; padding:1px 6px; border-radius:5px; background:#f5f9fd }
+    .keys kbd small { font-size:12px; font-weight:500; color:#344b65 }
+    @media(min-width:751px) and (max-width:920px) {
+      aside nav { grid-template-columns:repeat(4,1fr) }
+    }
+    @media(max-height:615px) { aside { position:static } }
+    @media(max-width:620px) {
+      .keys,.keys kbd { font-size:13px }
+      .keys th,.keys td { padding:9px 2px }
+      .keys kbd { min-width:23px; padding:1px 3px }
+    }
+    @media(max-width:440px) {
+      #keys .keys tbody th { font-size:12px; text-align:center }
+      .keys tbody th span { display:block; margin:auto }
+      .keys td { white-space:normal }
+      .keys kbd { border:none; background:none; box-shadow:none; min-width:0; padding:0; font-size:14px }
+      .keys kbd small { display:block; font-size:11px }
+    }
+    @media(max-width:365px) {
+      .keys { table-layout:fixed }
+      .keys th:first-child { width:24% }
+      .keys td,.keys th { padding:6px 1px }
+      aside nav span { width:20px }
+      aside nav a { font-size:13px }
+    }
+    @media print { .match { display:none } }
+  </style>
+</head>
+<body class="upgrade" id="top">
+  <header>
+    <div class="wrap header-inner">
+      <a href="index.html" class="brand"><img src="assets/pad.svg" width="48" height="38" alt=""><span>YuQirui</span><b>的游戏厅</b></a>
+      <a class="back" href="index.html#v8.0">← 返回版本下载</a>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="cover">
+      <div class="cover-copy">
+        <div class="edition"><img src="assets/cup.svg" width="22" height="22" alt="">V7.3 → V8.0</div>
+        <h1>大头足球<span>升级指南</span></h1>
+        <p>从 V7.3 升到 V8.0，你可以和朋友一人进攻、一人守门，带同一支国家队征战世界杯。四个人能分成两队，也能在不同电脑上联机踢一场。只想玩原来的 1 对 1，打开游戏即可直接开始个人赛。</p>
+        <div class="actions releases80">
+          <a class="btn win" href="https://github.com/PKUBaogu/game.io/releases/download/v8.0/BigHeadV8.0-windows.zip" download>Windows · EXE</a>
+          <a class="btn code" href="https://github.com/PKUBaogu/game.io/releases/download/v8.0/BigHeadV8.0-source.zip" download>Python 源码</a>
+          <a class="btn mac" href="https://github.com/PKUBaogu/game.io/releases/download/v8.0/BigHeadV8.0-macOS-arm64.zip" download>Mac · Apple 芯片</a>
+          <a class="btn mac" href="https://github.com/PKUBaogu/game.io/releases/download/v8.0/BigHeadV8.0-macOS-intel.zip" download>Mac · Intel</a>
+        </div>
+      </div>
+      <figure class="match">
+        <video src="media/v8.0.mp4" poster="media/v8.0.webp" preload="metadata" loop muted playsinline controls aria-label="大头足球 V8.0 世界杯四人对战，阿根廷对阵西班牙"></video>
+        <figcaption><b>阿根廷</b><span>2v2</span><b>西班牙</b></figcaption>
+      </figure>
+    </div>
+    <div class="layout">
+      <aside>
+        <nav aria-label="升级指南目录"><a href="#start"><span>01</span>安装开赛</a><a href="#upgrade"><span>02</span>迁移存档</a><a href="#worldcup"><span>03</span>世界杯组队</a><a href="#custom"><span>04</span>自定义赛事</a><a href="#simulation"><span>05</span>电脑比赛</a><a href="#keys"><span>06</span>四人键位</a><a href="#online"><span>07</span>在线组队</a><a href="#replay"><span>08</span>进球回放</a></nav>
+        <a class="release-link" id="save-md" href="downloads/BigHeadV8.0-README.md" download="BigHeadV8.0-README.md">↓ 保存 README.md</a>
+      </aside>
+      <article><section id="start"><h2><span>01</span>安装与首次开赛</h2>
+<ul>
+<li><strong>Windows</strong>　将 ZIP 完整解压到新文件夹，双击 <code>BigHeadV8.0.exe</code>。移动游戏时，请同时复制旁边的 <code>Resources</code> 文件夹。</li>
+<li><strong>Mac</strong>　在「关于本机」查看芯片。Apple 芯片选 arm64，Intel 处理器选 Intel。解压后把 <code>BigHeadV8.0.app</code> 拖到「应用程序」。应用未经 Apple 公证，下载前可在<a href="https://github.com/PKUBaogu/game.io/releases/tag/v8.0">项目发布页</a>核对版本和文件名。</li>
+<li><strong>代码版</strong>　使用带 Tk 的 Python 3.11。在 <code>Main.py</code> 所在目录打开终端，先运行 <code>python -m pip install -r requirements.txt</code>，再运行 <code>python Main.py</code>。在 macOS 上，可将两条命令中的 <code>python</code> 换成 <code>python3.11</code>。</li>
+</ul>
+<p>V8.0 公开版保留 <strong>19 名自定义球员</strong>，另有 <strong>147 名世界球星</strong>。下载包不含个人设置、存档或录像。无需迁移进度就能开赛。</p>
+<p><strong>先踢一场 2 对 2</strong>　点击主菜单左上角「白天 / 夜晚」下方的 <strong>个人赛</strong>，切到 <strong>团队赛 → 单场比赛</strong>。P1 和 P2 是蓝队，P3 和 P4 是橙队。点击玩家卡片可切换真人和电脑。两位朋友想同队时，保留 P1、P2，把 P3、P4 交给电脑，再按 Enter 开球。</p>
+</section>
+<section id="upgrade"><h2><span>02</span>从 V7.3 迁移存档</h2>
+<p>先备份 V7.3，两个版本分目录安装。<strong>只想保留一届赛事，优先用 TXT 迁移</strong>，这样可以在新版选择空档，避免覆盖其他比赛。</p>
+<ol>
+<li>在 V7.3 的锦标赛存档列表中选中赛事，点击 <strong>导出 TXT</strong>。</li>
+<li>如赛事使用了自己的头像或球衣，先退出两个版本，备份并复制所需的 <code>Character/Custom</code> 和 <code>Shirt/Custom</code> 素材。保留原文件名与子目录，遇到同名文件先核对。TXT 只记录赛事配置和赛果，不含照片。</li>
+<li>在 V8.0 的 <strong>个人赛 → 锦标赛</strong> 或 <strong>团队赛 → 锦标赛</strong> 中选择空档，点 <strong>导入 TXT</strong>。打开赛事，核对球队、球衣和已赛比分。</li>
+<li>旧档保留原阵容和已赛比分，不会补加排位赛。剩余电脑比赛按 V8.0 的规则模拟。想把 1 对 1 改成组队世界杯，请另选空档新建赛事。</li>
+</ol>
+<p><strong>在哪里找文件</strong>　Windows 和代码版使用游戏目录下的 <code>Resources</code>。Mac 应用先运行一次再退出，在访达按 <strong>⌘⇧G</strong>，输入 <code>~/Library/Application Support/BigHeadV8.0/Resources</code>。查找旧版数据时将路径中的版本号改为 <code>V7.3</code>。</p>
+<p><strong>批量迁移</strong>　完全退出游戏后，可把旧版 <code>Saves</code> 中对应的文件复制到新版的同名目录。第 1 档为 <code>tournament.json</code>，第 2 至 30 档为 <code>tournament-2.json</code> 至 <code>tournament-30.json</code>。若新目录已有同名文件，请改用 TXT 导入其他空档。</p>
+<p>V8.0 的两种模式共用 <strong>60 个存档位</strong>。从任一入口均可继续比赛，列表用 <strong>1v1、P&amp;CPU、2v2</strong> 区分阵容。返回主菜单后，恢复读档前选择的模式。</p>
+</section>
+<section id="worldcup"><h2><span>03</span>组队征战世界杯</h2>
+<p>V8.0 新增 <strong>66 名世界球星</strong>，50 家俱乐部和 49 支国家队都有默认搭档。预告片里，阿根廷的梅西和阿尔瓦雷斯对阵西班牙的亚马尔和罗德里。Windows 版和代码版还可打开 <code>双人阵容.html</code>，按球队或姓名查找搭档。</p>
+<h3>两位或四位真人一起参加</h3>
+<ol>
+<li>进入 <strong>团队赛 → 锦标赛</strong>，选空档或「开始新的锦标赛」。点击自定义锦标赛标题旁的左箭头进入世界杯，右箭头进入欧冠。</li>
+<li>两人同队选 <strong>1 队</strong>，四人分组对抗选 <strong>2 队</strong>。两名队员共用球衣和主场。团队锦标赛按整队报名，三人一起玩可选择单场比赛，由电脑补上第四人。</li>
+<li>选定球队后，在「经典」或「黑马」中点击本队球员头像，可互换场员与门将。「狂野」还允许与其他球队交换场员。</li>
+<li>确认阵容并抽签。若选了两支国家队，能否交手取决于签表和赛果。夺冠时，队友会一起举起奖杯。</li>
+</ol>
+<h3>一个人也能组队</h3>
+<p>从 <strong>个人赛 → 锦标赛</strong> 新建赛事，在选人或选队页点 <strong>+ 加入电脑 2v2</strong>。一人带队时，你和电脑同队。两人各自带队时，每人配一名电脑队友。自定义锦标赛、欧冠和世界杯都支持这种组合。</p>
+<p>启用门将后，选 <strong>CPU 门将</strong> 就由你进攻，选 <strong>CPU 场员</strong> 就由你守门。单人带队时，电脑队友使用该队在本届难度下可用的最高强度，换位置后强度不变。确认阵容后不能增减电脑队友，仍可在赛事中心点 <strong>电脑位置</strong> 互换角色，保存后保留原签表和比分。</p>
+</section>
+<section id="custom"><h2><span>04</span>给赛事起名，安排排位赛</h2>
+<p>新建 <strong>自定义锦标赛</strong>，点设置页左上角的 <strong>赛事名称</strong>，输入最多 24 个字符，例如「燕园冬季联赛」。点 <strong>确认</strong> 或按 Enter 保存名称，按 Esc 放弃本次修改。想恢复默认名称，点 <strong>清空 → 确认</strong>，游戏会沿用赛制名称。</p>
+<h3>用 8 支球队决出全部名次</h3>
+<p>选择 <strong>联赛 + 淘汰赛</strong>，将参赛队数设为 8 队，出线名额设为 4 队。常规赛结束后，游戏会显示 <strong>常规赛冠军</strong> 的胜、平、负和积分。前四名晋级争冠淘汰赛，其余四队先决出第五至第八名。</p>
+<p>有至少两支球队未晋级时，默认开启 <strong>排位赛</strong>。在赛制设置页可以选用以下办法。</p>
+<ul>
+<li><strong>淘汰赛</strong>（默认）　首轮两支胜队再踢一场，争第五、第六名。两支负队也再踢一场，争第七、第八名。</li>
+<li><strong>小联赛</strong>　四支球队从零分开始，每两队交手一次，按这张新积分榜确定第五至第八名。</li>
+<li><strong>取消勾选「排位赛」</strong>　未晋级的四队沿用常规赛排名，直接进入争冠阶段。仅一队未晋级时也无需排位赛。</li>
+</ul>
+<p>排位赛在中立场进行，结果只影响未晋级队伍的名次。常规赛结束后，按提示点 <strong>进入排位赛</strong> 或 <strong>查看争冠对阵</strong>。最终的 <strong>赛事总览</strong> 会标出常规赛冠军，奖杯由争冠淘汰赛的最终胜者捧起。</p>
+</section>
+<section id="simulation"><h2><span>05</span>电脑打法与离线比赛模拟</h2>
+<p><strong>电脑打法</strong>　在本地比赛中，每个电脑位置都能单独选择打法与强度。选「随机」后，电脑会在开球时从拦截、争顶、反击、强压、劲射中抽取一种打法，整场沿用。启用门将后，电脑门将会判断出击和回防时机。关闭门将后，靠前的队员争球，另一人留在后方补位。</p>
+<p><strong>电脑如何踢完一场比赛</strong>　锦标赛里两支电脑队交手时，游戏在本机后台运行完整的比赛模拟，包括跑动、跳跃、射门、碰撞、进球，以及赛制要求的加时和点球大战。模拟沿用主客场、场地和球门设置，省去画面、声音、庆祝和随机道具，不用联网。</p>
+<ul>
+<li><strong>本轮有真人出场</strong>　踢完最后一场真人比赛后，游戏会模拟本轮剩余的电脑比赛。比赛时间长或场次多时，请留意「已完成」场数。新比分随赛程保存，读档时无需重踢。</li>
+<li><strong>本轮没有真人出场</strong>　点击 <strong>模拟本轮</strong>。模拟时可点 <strong>取消模拟</strong> 返回本轮。结束后可翻页查看「本轮比分」，再点 <strong>继续</strong>。</li>
+<li><strong>提示「本轮模拟未完成」</strong>　点 <strong>重试</strong> 可保留本轮已踢的比赛。选择 <strong>返回</strong> 将放弃本次尚未保存的结果。</li>
+</ul>
+</section>
+<section id="keys"><h2><span>06</span>四人键位与门将</h2>
+<p><strong>默认开启「启用门将」和「场员用双人键位」。</strong> 场员名字前是球鞋，门将名字前是手套。下表列出本地团队赛的默认操作。</p>
+<table class="keys" aria-label="本地团队赛默认按键"><thead><tr>
+<th scope="col">球员</th><th scope="col">跳跃</th><th scope="col">左移</th><th scope="col">右移</th><th scope="col">射门</th></tr></thead><tbody>
+<tr class="side-1"><th scope="row"><span>P1</span> 蓝队场员</th><td><kbd>W</kbd></td><td><kbd>A</kbd></td><td><kbd>D</kbd></td><td><kbd>空格</kbd></td></tr>
+<tr class="side-1"><th scope="row"><span>P2</span> 蓝队门将</th><td><kbd>T</kbd></td><td><kbd>F</kbd></td><td><kbd>H</kbd></td><td><kbd>G</kbd></td></tr>
+<tr class="side-2"><th scope="row"><span>P3</span> 橙队场员</th><td><kbd>↑</kbd></td><td><kbd>←</kbd></td><td><kbd>→</kbd></td><td><kbd>P</kbd></td></tr>
+<tr class="side-2"><th scope="row"><span>P4</span> 橙队门将</th><td><kbd><small>小键盘</small> 8</kbd></td><td><kbd><small>小键盘</small> 4</kbd></td><td><kbd><small>小键盘</small> 6</kbd></td><td><kbd><small>小键盘</small> 5</kbd></td></tr>
+</tbody></table>
+<p><strong>没有数字小键盘</strong>　到 <strong>设置 → 四人键位</strong> 关闭「场员用双人键位」，再为 P4 改键。开赛前可在「帮助」中试按，比赛画面下方会显示当前按键。换边后键位跟随玩家。</p>
+<p><strong>想让四人各用一组键</strong>　在单场比赛的 <strong>Mode</strong> 里切换到「四人键位」。按跳跃、左移、右移、射门的顺序，P1 用 W、A、D、S，P2 用 Y、G、J、H，P3 用 P、L、英文单引号、英文分号，P4 用小键盘 8、4、6、5。</p>
+<p><strong>想让两名队员都参与进攻</strong>　单场在 <strong>Mode</strong> 关闭「启用门将」，锦标赛在选人时设置。两名球员都按场员的速度移动。使用自动键位且只有两名真人时，按玩家编号从小到大分别使用双人 P1 和 P2 的按键。</p>
+<p><strong>门将可以出击</strong>　常规比赛中，门将的最高速度和水平加速度是场员的 80%，起跳初速度是场员的 120%。点球时门将留在门线上。比赛中的点球要等主罚人首次触球，防守场员才可移动。</p>
+<p>本地比赛按 <strong>Esc</strong> 暂停、<strong>Enter</strong> 继续。Windows 按 <strong>F11</strong> 切换全屏，Mac 应用按 <strong>⌘F</strong> 切换全屏、<strong>⌘Q</strong> 退出。</p>
+</section>
+<section id="online"><h2><span>07</span>四人联机与补位</h2>
+<ol>
+<li>所有人使用同一版游戏，进入 <strong>团队赛 → 在线对战</strong>。约定相同的连接方式和四位数字房间号。房主先点 <strong>创建房间</strong>，进入选位页后，其他人再点 <strong>加入房间</strong>。</li>
+<li>每台电脑控制一个位置，含房主最多四人。点 <strong>入座</strong> 或按数字 1 至 4 选位。可直接接替电脑，与真人换位时先点 <strong>让出位置</strong>。用自定义头像和球衣时，所有人都要有对应素材。</li>
+<li>人没到齐时，房主可点 <strong>补齐 CPU</strong>，在 <strong>Mode</strong> 设置赛制、场地和门将。每人可以单独选择本机键位，包括「双人 &amp; 门将」。在 <strong>本机显示</strong> 中切换「人物名字」和「球衣名字」只影响自己的画面。</li>
+<li>其他人点 <strong>准备</strong>，房主再点 <strong>开始比赛</strong>。改动阵容或规则后需重新准备。终场想再战、踢次回合、加时或点球时，所有人选择同一选项即可。</li>
+</ol>
+<p><strong>有人中途离开</strong>　比赛中客人离开由电脑接替。房主按 Esc 会带大家返回房间，房主离线则房间关闭。个人赛联机仍按双人规则，比赛中按 Esc 退出会判负。</p>
+<p><strong>为什么球员位置偶尔会调整</strong>　你会先在本机看到自己的球员移动。房主根据各位置的实测网络延迟，短暂缓冲自己和网络较快玩家的操作。球的位置、碰撞与进球由房主统一判定。网络波动或丢包时，各端画面仍可能有差异。</p>
+<p><strong>连不上房间时</strong>　先检查版本、连接方式和房间号，包括开头的零。选择局域网时，所有人需在同一局域网内。自建服务器可在代码版目录运行 <code>python RoomServer.py</code>，所有人填写相同的服务器地址。</p>
+</section>
+<section id="replay"><h2><span>08</span>预览与导出进球回放</h2>
+<p><strong>保存进球</strong>　离开本场前打开 <strong>比赛统计 → 概览</strong>，将鼠标移到足球图标或点球大战的绿色对勾上预览。点击放大，再点 <strong>导出视频</strong>。回放从射门前 1 秒开始，保留球飞行的全过程，直到整球过线后 1 秒。补射从最后一次起脚算起，点球从主罚人第一次触球算起。</p>
+<p>导出的视频为 1050 × 750、每秒 50 帧的原速静音录像。游戏优先调用本机 FFmpeg 保存为 MP4，编码器不可用时保存为 AVI。</p>
+</section></article>
+    </div>
+  </main>
+  <footer><div class="wrap"><a href="index.html#v8.0">← 返回版本下载</a><a href="#top">回到顶部 ↑</a></div></footer>
+  <script>
+    if (location.protocol === 'file:') {
+      const file = new Blob(["# 大头足球 BigHead V8.0\r\n\r\nYuQirui · Windows · macOS · Python 源码 · 中英双语\r\n\r\n从 V7.3 升到 V8.0，你可以和朋友一人进攻、一人守门，带同一支国家队征战世界杯。四个人能分成两队，也能在不同电脑上联机踢一场。只想玩原来的 1 对 1，打开游戏即可直接开始个人赛。\r\n\r\n## 安装与首次开赛\r\n\r\n- **Windows**　将 ZIP 完整解压到新文件夹，双击 `BigHeadV8.0.exe`。移动游戏时，请同时复制旁边的 `Resources` 文件夹。\r\n- **Mac**　在「关于本机」查看芯片。Apple 芯片选 arm64，Intel 处理器选 Intel。解压后把 `BigHeadV8.0.app` 拖到「应用程序」。应用未经 Apple 公证，下载前可在[项目发布页](https://github.com/PKUBaogu/game.io/releases/tag/v8.0)核对版本和文件名。\r\n- **代码版**　使用带 Tk 的 Python 3.11。在 `Main.py` 所在目录打开终端，先运行 `python -m pip install -r requirements.txt`，再运行 `python Main.py`。在 macOS 上，可将两条命令中的 `python` 换成 `python3.11`。\r\n\r\nV8.0 公开版保留 **19 名自定义球员**，另有 **147 名世界球星**。下载包不含个人设置、存档或录像。无需迁移进度就能开赛。\r\n\r\n**先踢一场 2 对 2**　点击主菜单左上角「白天 / 夜晚」下方的 **个人赛**，切到 **团队赛 → 单场比赛**。P1 和 P2 是蓝队，P3 和 P4 是橙队。点击玩家卡片可切换真人和电脑。两位朋友想同队时，保留 P1、P2，把 P3、P4 交给电脑，再按 Enter 开球。\r\n\r\n## 从 V7.3 迁移存档\r\n\r\n先备份 V7.3，两个版本分目录安装。**只想保留一届赛事，优先用 TXT 迁移**，这样可以在新版选择空档，避免覆盖其他比赛。\r\n\r\n1. 在 V7.3 的锦标赛存档列表中选中赛事，点击 **导出 TXT**。\r\n2. 如赛事使用了自己的头像或球衣，先退出两个版本，备份并复制所需的 `Character/Custom` 和 `Shirt/Custom` 素材。保留原文件名与子目录，遇到同名文件先核对。TXT 只记录赛事配置和赛果，不含照片。\r\n3. 在 V8.0 的 **个人赛 → 锦标赛** 或 **团队赛 → 锦标赛** 中选择空档，点 **导入 TXT**。打开赛事，核对球队、球衣和已赛比分。\r\n4. 旧档保留原阵容和已赛比分，不会补加排位赛。剩余电脑比赛按 V8.0 的规则模拟。想把 1 对 1 改成组队世界杯，请另选空档新建赛事。\r\n\r\n**在哪里找文件**　Windows 和代码版使用游戏目录下的 `Resources`。Mac 应用先运行一次再退出，在访达按 **⌘⇧G**，输入 `~/Library/Application Support/BigHeadV8.0/Resources`。查找旧版数据时将路径中的版本号改为 `V7.3`。\r\n\r\n**批量迁移**　完全退出游戏后，可把旧版 `Saves` 中对应的文件复制到新版的同名目录。第 1 档为 `tournament.json`，第 2 至 30 档为 `tournament-2.json` 至 `tournament-30.json`。若新目录已有同名文件，请改用 TXT 导入其他空档。\r\n\r\nV8.0 的两种模式共用 **60 个存档位**。从任一入口均可继续比赛，列表用 **1v1、P&CPU、2v2** 区分阵容。返回主菜单后，恢复读档前选择的模式。\r\n\r\n## 组队征战世界杯\r\n\r\nV8.0 新增 **66 名世界球星**，50 家俱乐部和 49 支国家队都有默认搭档。预告片里，阿根廷的梅西和阿尔瓦雷斯对阵西班牙的亚马尔和罗德里。Windows 版和代码版还可打开 `双人阵容.html`，按球队或姓名查找搭档。\r\n\r\n### 两位或四位真人一起参加\r\n\r\n1. 进入 **团队赛 → 锦标赛**，选空档或「开始新的锦标赛」。点击自定义锦标赛标题旁的左箭头进入世界杯，右箭头进入欧冠。\r\n2. 两人同队选 **1 队**，四人分组对抗选 **2 队**。两名队员共用球衣和主场。团队锦标赛按整队报名，三人一起玩可选择单场比赛，由电脑补上第四人。\r\n3. 选定球队后，在「经典」或「黑马」中点击本队球员头像，可互换场员与门将。「狂野」还允许与其他球队交换场员。\r\n4. 确认阵容并抽签。若选了两支国家队，能否交手取决于签表和赛果。夺冠时，队友会一起举起奖杯。\r\n\r\n### 一个人也能组队\r\n\r\n从 **个人赛 → 锦标赛** 新建赛事，在选人或选队页点 **+ 加入电脑 2v2**。一人带队时，你和电脑同队。两人各自带队时，每人配一名电脑队友。自定义锦标赛、欧冠和世界杯都支持这种组合。\r\n\r\n启用门将后，选 **CPU 门将** 就由你进攻，选 **CPU 场员** 就由你守门。单人带队时，电脑队友使用该队在本届难度下可用的最高强度，换位置后强度不变。确认阵容后不能增减电脑队友，仍可在赛事中心点 **电脑位置** 互换角色，保存后保留原签表和比分。\r\n\r\n## 给赛事起名，安排排位赛\r\n\r\n新建 **自定义锦标赛**，点设置页左上角的 **赛事名称**，输入最多 24 个字符，例如「燕园冬季联赛」。点 **确认** 或按 Enter 保存名称，按 Esc 放弃本次修改。想恢复默认名称，点 **清空 → 确认**，游戏会沿用赛制名称。\r\n\r\n### 用 8 支球队决出全部名次\r\n\r\n选择 **联赛 + 淘汰赛**，将参赛队数设为 8 队，出线名额设为 4 队。常规赛结束后，游戏会显示 **常规赛冠军** 的胜、平、负和积分。前四名晋级争冠淘汰赛，其余四队先决出第五至第八名。\r\n\r\n有至少两支球队未晋级时，默认开启 **排位赛**。在赛制设置页可以选用以下办法。\r\n\r\n- **淘汰赛**（默认）　首轮两支胜队再踢一场，争第五、第六名。两支负队也再踢一场，争第七、第八名。\r\n- **小联赛**　四支球队从零分开始，每两队交手一次，按这张新积分榜确定第五至第八名。\r\n- **取消勾选「排位赛」**　未晋级的四队沿用常规赛排名，直接进入争冠阶段。仅一队未晋级时也无需排位赛。\r\n\r\n排位赛在中立场进行，结果只影响未晋级队伍的名次。常规赛结束后，按提示点 **进入排位赛** 或 **查看争冠对阵**。最终的 **赛事总览** 会标出常规赛冠军，奖杯由争冠淘汰赛的最终胜者捧起。\r\n\r\n## 电脑打法与离线比赛模拟\r\n\r\n**电脑打法**　在本地比赛中，每个电脑位置都能单独选择打法与强度。选「随机」后，电脑会在开球时从拦截、争顶、反击、强压、劲射中抽取一种打法，整场沿用。启用门将后，电脑门将会判断出击和回防时机。关闭门将后，靠前的队员争球，另一人留在后方补位。\r\n\r\n**电脑如何踢完一场比赛**　锦标赛里两支电脑队交手时，游戏在本机后台运行完整的比赛模拟，包括跑动、跳跃、射门、碰撞、进球，以及赛制要求的加时和点球大战。模拟沿用主客场、场地和球门设置，省去画面、声音、庆祝和随机道具，不用联网。\r\n\r\n- **本轮有真人出场**　踢完最后一场真人比赛后，游戏会模拟本轮剩余的电脑比赛。比赛时间长或场次多时，请留意「已完成」场数。新比分随赛程保存，读档时无需重踢。\r\n- **本轮没有真人出场**　点击 **模拟本轮**。模拟时可点 **取消模拟** 返回本轮。结束后可翻页查看「本轮比分」，再点 **继续**。\r\n- **提示「本轮模拟未完成」**　点 **重试** 可保留本轮已踢的比赛。选择 **返回** 将放弃本次尚未保存的结果。\r\n\r\n## 四人键位与门将\r\n\r\n**默认开启「启用门将」和「场员用双人键位」。** 场员名字前是球鞋，门将名字前是手套。下表列出本地团队赛的默认操作。\r\n\r\n| 球员 | 跳跃 | 左移 | 右移 | 射门 |\r\n| --- | --- | --- | --- | --- |\r\n| P1 蓝队场员 | W | A | D | 空格 |\r\n| P2 蓝队门将 | T | F | H | G |\r\n| P3 橙队场员 | ↑ | ← | → | P |\r\n| P4 橙队门将 | 小键盘 8 | 小键盘 4 | 小键盘 6 | 小键盘 5 |\r\n\r\n**没有数字小键盘**　到 **设置 → 四人键位** 关闭「场员用双人键位」，再为 P4 改键。开赛前可在「帮助」中试按，比赛画面下方会显示当前按键。换边后键位跟随玩家。\r\n\r\n**想让四人各用一组键**　在单场比赛的 **Mode** 里切换到「四人键位」。按跳跃、左移、右移、射门的顺序，P1 用 W、A、D、S，P2 用 Y、G、J、H，P3 用 P、L、英文单引号、英文分号，P4 用小键盘 8、4、6、5。\r\n\r\n**想让两名队员都参与进攻**　单场在 **Mode** 关闭「启用门将」，锦标赛在选人时设置。两名球员都按场员的速度移动。使用自动键位且只有两名真人时，按玩家编号从小到大分别使用双人 P1 和 P2 的按键。\r\n\r\n**门将可以出击**　常规比赛中，门将的最高速度和水平加速度是场员的 80%，起跳初速度是场员的 120%。点球时门将留在门线上。比赛中的点球要等主罚人首次触球，防守场员才可移动。\r\n\r\n本地比赛按 **Esc** 暂停、**Enter** 继续。Windows 按 **F11** 切换全屏，Mac 应用按 **⌘F** 切换全屏、**⌘Q** 退出。\r\n\r\n## 四人联机与补位\r\n\r\n1. 所有人使用同一版游戏，进入 **团队赛 → 在线对战**。约定相同的连接方式和四位数字房间号。房主先点 **创建房间**，进入选位页后，其他人再点 **加入房间**。\r\n2. 每台电脑控制一个位置，含房主最多四人。点 **入座** 或按数字 1 至 4 选位。可直接接替电脑，与真人换位时先点 **让出位置**。用自定义头像和球衣时，所有人都要有对应素材。\r\n3. 人没到齐时，房主可点 **补齐 CPU**，在 **Mode** 设置赛制、场地和门将。每人可以单独选择本机键位，包括「双人 & 门将」。在 **本机显示** 中切换「人物名字」和「球衣名字」只影响自己的画面。\r\n4. 其他人点 **准备**，房主再点 **开始比赛**。改动阵容或规则后需重新准备。终场想再战、踢次回合、加时或点球时，所有人选择同一选项即可。\r\n\r\n**有人中途离开**　比赛中客人离开由电脑接替。房主按 Esc 会带大家返回房间，房主离线则房间关闭。个人赛联机仍按双人规则，比赛中按 Esc 退出会判负。\r\n\r\n**为什么球员位置偶尔会调整**　你会先在本机看到自己的球员移动。房主根据各位置的实测网络延迟，短暂缓冲自己和网络较快玩家的操作。球的位置、碰撞与进球由房主统一判定。网络波动或丢包时，各端画面仍可能有差异。\r\n\r\n**连不上房间时**　先检查版本、连接方式和房间号，包括开头的零。选择局域网时，所有人需在同一局域网内。自建服务器可在代码版目录运行 `python RoomServer.py`，所有人填写相同的服务器地址。\r\n\r\n## 预览与导出进球回放\r\n\r\n**保存进球**　离开本场前打开 **比赛统计 → 概览**，将鼠标移到足球图标或点球大战的绿色对勾上预览。点击放大，再点 **导出视频**。回放从射门前 1 秒开始，保留球飞行的全过程，直到整球过线后 1 秒。补射从最后一次起脚算起，点球从主罚人第一次触球算起。\r\n\r\n导出的视频为 1050 × 750、每秒 50 帧的原速静音录像。游戏优先调用本机 FFmpeg 保存为 MP4，编码器不可用时保存为 AVI。\r\n"], {type:'text/markdown;charset=utf-8'});
+      document.getElementById('save-md').href = URL.createObjectURL(file);
+    }
+  </script>
+</body>
+</html>

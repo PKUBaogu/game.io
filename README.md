@@ -16,13 +16,21 @@
 
 ## 大头足球系列
 
-[在主页按版本下载](https://pkubaogu.github.io/game.io/#versions)。V7.0 至 V7.3 各有 19 名自定义球员，V6 系列各有 13 名。建议将新版完整解压到新目录，避免旧文件夹中的球员素材混入。
+[在主页按版本下载](https://pkubaogu.github.io/game.io/#versions)。V7.0 至 V8.0 各有 19 名自定义球员，V6 系列各有 13 名。建议将新版完整解压到新目录，避免旧文件夹中的球员素材混入。
+
+### BigHead V8.0 四人团队赛 · 2026.12.30
+
+两人一队，选一位场员和一名门将，一起踢世界杯。可以在同一台电脑上对战，也可以用四位房间号在线开赛。V8.0 保留个人赛，新增 66 名世界球星，公开版不附带个人存档、设置或录像。
+
+[阿根廷对西班牙 · 四人世界杯实录](https://pkubaogu.github.io/game.io/#v8.0)　·　[从 V7.3 升级到 V8.0](https://pkubaogu.github.io/game.io/v8.0.html)　·　[发布页](https://github.com/PKUBaogu/game.io/releases/tag/v8.0)
+
+[Windows 64 位](https://github.com/PKUBaogu/game.io/releases/download/v8.0/BigHeadV8.0-windows.zip)　·　[Python 源码](https://github.com/PKUBaogu/game.io/releases/download/v8.0/BigHeadV8.0-source.zip)　·　[Mac · Apple 芯片](https://github.com/PKUBaogu/game.io/releases/download/v8.0/BigHeadV8.0-macOS-arm64.zip)　·　[Mac · Intel](https://github.com/PKUBaogu/game.io/releases/download/v8.0/BigHeadV8.0-macOS-intel.zip)
 
 ### BigHead V7.3 世界杯与在线对战 · 2026.12.28
 
 从 49 支国家队中选队挑战世界杯，或与朋友约定四位房间号，在线踢一场双人赛。保留原有欧冠、自定义锦标赛和本地对战。公开版含 19 名自定义球员和 81 名世界球星，未附带个人存档、偏好设置或录像。
 
-[全部 22 个版本与实机预览](https://pkubaogu.github.io/game.io/)　·　[从 V7.2 升级与存档迁移](https://pkubaogu.github.io/game.io/v7.3.html)　·　[发布页](https://github.com/PKUBaogu/game.io/releases/tag/v7.3-r2)
+[全部 23 个版本与实机预览](https://pkubaogu.github.io/game.io/)　·　[从 V7.2 升级与存档迁移](https://pkubaogu.github.io/game.io/v7.3.html)　·　[发布页](https://github.com/PKUBaogu/game.io/releases/tag/v7.3-r2)
 
 [Windows 64 位](https://github.com/PKUBaogu/game.io/releases/download/v7.3-r2/BigHeadV7.3-windows.zip)　·　[Mac · Apple 芯片](https://github.com/PKUBaogu/game.io/releases/download/v7.3-r2/BigHeadV7.3-macOS-arm64.zip)　·　[Mac · Intel](https://github.com/PKUBaogu/game.io/releases/download/v7.3-r2/BigHeadV7.3-macOS-intel.zip)　·　[Python 源码](https://github.com/PKUBaogu/game.io/releases/download/v7.3-r2/BigHeadV7.3-source.zip)
 
