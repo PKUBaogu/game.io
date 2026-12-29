@@ -1,0 +1,58 @@
+name: Test the assembled apps on Apple Silicon
+on:
+  push:
+    branches: [codex/check-arm80]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  native:
+    runs-on: macos-26
+    timeout-minutes: 29
+    steps:
+      - name: Obtain the exact ARM builds for native startup tests
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          for v in 7.0 7.1 7.2; do
+            tag=v7.3-r2
+            if [ "$v" = 7.2 ]; then tag=v7.2; fi
+            f=BigHeadV$v-macOS-arm64.zip
+            curl -fsSL --retry 4 "https://github.com/PKUBaogu/game.io/releases/download/$tag/$f" -o "$f"
+          done
+          echo 'f34921b405a33170b23b35828b97e54b2b00113603386a3f72a38d8b78b976fc  BigHeadV7.0-macOS-arm64.zip' | shasum -a 256 -c
+          echo '73082fa275a8b1dd76eefcd783fe8ca2dc3b899e7543d96d65782850b0ba600f  BigHeadV7.1-macOS-arm64.zip' | shasum -a 256 -c
+          echo 'bf882a64766044448342698693d7f129136da3dbea3af5cd397976aed173ce61  BigHeadV7.2-macOS-arm64.zip' | shasum -a 256 -c
+          for attempt in {1..77}; do
+            gh api repos/PKUBaogu/game.io/actions/runs/52575256232/artifacts > artifacts.json
+            if jq -e '.artifacts[]|select(.name=="mac-8.0-arm64")' artifacts.json >/dev/null; then break; fi
+            sleep 15
+          done
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 52575256232
+          name: mac-8.0-arm64
+          github-token: ${{ github.token }}
+      - name: Launch the tested files in empty Apple Silicon profiles
+        run: |
+          set -eu
+          test "$(uname -m)" = arm64
+          for v in 8.0 7.2 7.1 7.0; do
+            (
+              export HOME="$RUNNER_TEMP/checked-$v"
+              export SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy
+              mkdir -p "$HOME/游戏 Test" "$HOME/Library/Application Support/BigHeadV$v/Resources/Character/Custom"
+              shasum -a 256 "BigHeadV$v-macOS-arm64.zip"
+              ditto -x -k "BigHeadV$v-macOS-arm64.zip" "$HOME/游戏 Test"
+              cd "$HOME/游戏 Test"
+              APP="$PWD/BigHeadV$v.app"
+              codesign --verify --deep --strict "$APP"
+              "$APP/Contents/MacOS/BigHeadV$v" --mac-smoke-test --lang=zh
+              "$APP/Contents/MacOS/BigHeadV$v" --self-test --lang=en
+              if [ "$v" = 8.0 ]; then "$APP/Contents/MacOS/BigHeadV$v" --physics-test --lang=zh; fi
+              test -d "$HOME/Library/Application Support/BigHeadV$v/Resources/Saves"
+              codesign --verify --deep --strict "$APP"
+              echo "Tested V$v on Apple Silicon"
+            )
+          done
