@@ -1,0 +1,43 @@
+name: Inspect all Mac archives and verify updated release references
+on:
+  push:
+    branches: [codex/verify-player-archives]
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 23
+    steps:
+      - name: Inspect the real packaged rosters and readme links
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          mkdir fixed
+          for attempt in {1..70}; do
+            gh api repos/PKUBaogu/game.io/releases/502297866 > draft.json
+            jq -e '.draft and .tag_name=="v7.3-r2"' draft.json
+            if jq -e '[.assets[]|select(.state=="uploaded" and (.name|startswith("BigHeadV7.") and contains("macOS-")))]|length==8' draft.json; then break; fi
+            sleep 15
+          done
+          echo 'aW1wb3J0IHppcGZpbGUsaGFzaGxpYixvcyxjb3B5LHN5cyxyZSxqc29uCmZyb20gcGF0aGxpYiBpbXBvcnQgUGF0aApkZWYgc2hhKHApOgogICAgd2l0aCBwLm9wZW4oJ3JiJykgYXMgZjpyZXR1cm4gaGFzaGxpYi5maWxlX2RpZ2VzdChmLCdzaGEyNTYnKS5oZXhkaWdlc3QoKQpkZWYgdXBkYXRlKG9sZCxuZXcpOgogICAgdmVyc2lvbj1vbGQubmFtZVs4OjExXQogICAgZG9jPWYnQmlnSGVhZFZ7dmVyc2lvbn0tc291cmNlL1JFQURNRS1tYWNPUy5tZCcgaWYgJ3NvdXJjZScgaW4gb2xkLm5hbWUgZWxzZSAnUkVBRE1FLm1kJwogICAgb2xkdXJsPWInaHR0cHM6Ly9naXRodWIuY29tL1BLVUJhb2d1L2dhbWUuaW8vcmVsZWFzZXMvdGFnLycrKGIndjcuMi1yMycgaWYgdmVyc2lvbj09JzcuMicgZWxzZSBiJ3Y3LjMnKQogICAgdXJsPWInaHR0cHM6Ly9naXRodWIuY29tL1BLVUJhb2d1L2dhbWUuaW8vcmVsZWFzZXMvdGFnL3Y3LjMtcjInCiAgICBhc3NlcnQgdmVyc2lvbiBpbiAoJzcuMicsJzcuMycpCiAgICB3aXRoIHppcGZpbGUuWmlwRmlsZShvbGQpIGFzIGEsemlwZmlsZS5aaXBGaWxlKG5ldywndycpIGFzIGI6CiAgICAgICAgYmVmb3JlPWEucmVhZChkb2MpCiAgICAgICAgYXNzZXJ0IGJlZm9yZS5jb3VudChvbGR1cmwpPT0xCiAgICAgICAgYWZ0ZXI9YmVmb3JlLnJlcGxhY2Uob2xkdXJsLHVybCkKICAgICAgICBiLmNvbW1lbnQ9YS5jb21tZW50CiAgICAgICAgZW50cmllcz1zb3J0ZWQoYS5pbmZvbGlzdCgpLGtleT1sYW1iZGEgaTppLmhlYWRlcl9vZmZzZXQpCiAgICAgICAgZm9yIGksZW50cnkgaW4gZW51bWVyYXRlKGVudHJpZXMpOgogICAgICAgICAgICBpbmZvPWNvcHkuY29weShlbnRyeSkKICAgICAgICAgICAgaWYgaW5mby5maWxlbmFtZT09ZG9jOgogICAgICAgICAgICAgICAgYi53cml0ZXN0cihpbmZvLGFmdGVyKQogICAgICAgICAgICBlbHNlOgogICAgICAgICAgICAgICAgZW5kPWVudHJpZXNbaSsxXS5oZWFkZXJfb2Zmc2V0IGlmIGkrMTxsZW4oZW50cmllcykgZWxzZSBhLnN0YXJ0X2RpcgogICAgICAgICAgICAgICAgYS5mcC5zZWVrKGVudHJ5LmhlYWRlcl9vZmZzZXQpCiAgICAgICAgICAgICAgICBpbmZvLmhlYWRlcl9vZmZzZXQ9Yi5mcC50ZWxsKCkKICAgICAgICAgICAgICAgIGIuZnAud3JpdGUoYS5mcC5yZWFkKGVuZC1lbnRyeS5oZWFkZXJfb2Zmc2V0KSkKICAgICAgICAgICAgICAgIGIuZmlsZWxpc3QuYXBwZW5kKGluZm8pO2IuTmFtZVRvSW5mb1tpbmZvLmZpbGVuYW1lXT1pbmZvCiAgICAgICAgICAgICAgICBiLnN0YXJ0X2Rpcj1iLmZwLnRlbGwoKQogICAgd2l0aCB6aXBmaWxlLlppcEZpbGUob2xkKSBhcyBhLHppcGZpbGUuWmlwRmlsZShuZXcpIGFzIGI6CiAgICAgICAgYXNzZXJ0IHNldChhLm5hbWVsaXN0KCkpPT1zZXQoYi5uYW1lbGlzdCgpKSBhbmQgbGVuKGIubmFtZWxpc3QoKSk9PWxlbihzZXQoYi5uYW1lbGlzdCgpKSkKICAgICAgICBmb3IgbWVtYmVyIGluIGEuaW5mb2xpc3QoKToKICAgICAgICAgICAga2V5PW1lbWJlci5maWxlbmFtZTsgc2Vjb25kPWIuZ2V0aW5mbyhrZXkpCiAgICAgICAgICAgIGlmIGtleT09ZG9jOmFzc2VydCBiLnJlYWQoa2V5KT09YWZ0ZXIKICAgICAgICAgICAgZWxzZToKICAgICAgICAgICAgICAgIGFzc2VydCBhLnJlYWQoa2V5KT09Yi5yZWFkKGtleSkgYW5kIG1lbWJlci5leHRlcm5hbF9hdHRyPT1zZWNvbmQuZXh0ZXJuYWxfYXR0ciBhbmQgbWVtYmVyLmV4dHJhPT1zZWNvbmQuZXh0cmEsKGtleSxtZW1iZXIuZXh0ZXJuYWxfYXR0cixzZWNvbmQuZXh0ZXJuYWxfYXR0cikKICAgIHByaW50KCdPbmx5IHRoZSByZWxlYXNlIHJlZmVyZW5jZSBjaGFuZ2VkJyxvbGQubmFtZSxzaGEobmV3KSxmbHVzaD1UcnVlKQpkZWYgY2hlY2socCk6CiAgICB3aXRoIHppcGZpbGUuWmlwRmlsZShwKSBhcyB6OgogICAgICAgIG5hbWVzPXoubmFtZWxpc3QoKQogICAgICAgIGFzc2VydCBub3QgYW55KHJlLnNlYXJjaChyJyg/aSkoeHh6fHBlbmd6aXxzdVwuMHxzdWxpbmd8a2VsZXxjaGVueGlhbmd8aHVhbmd4aWFvaml8emhvbmdzaHVsaW5nfGZ1cGVuZ3l1fHhpeGl6aXwvUmVzb3VyY2VzLyhTYXZlc3xSZXBsYXlzKS8pJyxrZXkpIGZvciBrZXkgaW4gbmFtZXMpCiAgICAgICAgZGVmIGZpbmQoayk6CiAgICAgICAgICAgIGZpbGVzPVtuIGZvciBuIGluIG5hbWVzIGlmIG4uZW5kc3dpdGgoJy9SZXNvdXJjZXMvQ2hhcmFjdGVyLycraykgYW5kIG5vdCBuLnN0YXJ0c3dpdGgoJ19fTUFDT1NYJyldCiAgICAgICAgICAgIGFzc2VydCBsZW4oZmlsZXMpPT0xLChrLGZpbGVzKQogICAgICAgICAgICByZXR1cm4gei5yZWFkKGZpbGVzWzBdKS5kZWNvZGUoJ3V0Zi04LXNpZycpCiAgICAgICAgcm9zdGVyPWpzb24ubG9hZHMoZmluZCgnQ3VzdG9tL29yZGVyLmpzb24nKSkKICAgICAgICBhc3NlcnQgbGVuKHJvc3Rlcik9PWxlbihzZXQocm9zdGVyKSk9PTE5CiAgICAgICAgbmFtZXNldD1maW5kKCdDaGFyYWN0ZXJsaXN0LnR4dCcpCiAgICAgICAgYXNzZXJ0IGxlbihuYW1lc2V0LnNwbGl0bGluZXMoKSk9PTE0IGFuZCAnZXhwZXJ0JyBub3QgaW4gbmFtZXNldC5sb3dlcigpCiAgICAgICAgcHJpbnQoJzE5IHBsYXllcnMsIG5vIHJlbW92ZWQgY2hhcmFjdGVyIHJlc291cmNlcywgbm8gc2F2ZWQgZ2FtZXMnLHAubmFtZSxmbHVzaD1UcnVlKQppZiBfX25hbWVfXz09J19fbWFpbl9fJzoKICAgIGZvciBwIGluIG1hcChQYXRoLHN5cy5hcmd2WzE6XSk6CiAgICAgICAgY2hlY2socCkKICAgICAgICBpZiBwLm5hbWVbODoxMV0gaW4gKCc3LjInLCc3LjMnKTp1cGRhdGUocCxQYXRoKCdmaXhlZCcpL3AubmFtZSkK' | base64 -d > check.py
+          for f in BigHeadV7.{0,1,2,3}-macOS-{arm64,intel}.zip BigHeadV7.{2,3}-source.zip; do
+            id=$(jq -er --arg f "$f" '.assets[]|select(.name==$f and .state=="uploaded")|.id' draft.json)
+            hash=$(jq -er --arg f "$f" '.assets[]|select(.name==$f)|.digest' draft.json | cut -d: -f2)
+            gh api -H 'Accept: application/octet-stream' "repos/PKUBaogu/game.io/releases/assets/$id" > "$f"
+            echo "$hash  $f" | sha256sum -c
+            python3 check.py "$f"
+          done
+          for file in fixed/*.zip; do
+            f=$(basename "$file")
+            name="docs-$f"
+            test "$(gh api repos/PKUBaogu/game.io/releases/502297866 --jq '.draft and .tag_name=="v7.3-r2"')" = true
+            if jq -e --arg n "$name" '.assets[]|select(.name==$n and .state=="uploaded")' draft.json >/dev/null; then
+              hash=$(jq -r --arg n "$name" '.assets[]|select(.name==$n)|.digest' draft.json)
+            else
+              hash=$(gh api --method POST -H 'Content-Type: application/zip' "https://uploads.github.com/repos/PKUBaogu/game.io/releases/502297866/assets?name=$name" --input "$file" --jq '.digest')
+            fi
+            test "$hash" = "sha256:$(sha256sum "$file" | cut -d' ' -f1)"
+            echo "Verified $name $hash"
+          done
