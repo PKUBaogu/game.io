@@ -142,8 +142,9 @@ viewer.addEventListener('close', () => {
   player.removeAttribute('poster');
   player.load();
 });
-function updateCards() {
-  stopPreview();
+function updateCards(event) {
+  // A preview may already be playing when the last eager image finishes loading.
+  if (event?.type !== 'pageshow') stopPreview();
   const items = sort.value === 'asc' ? [...cards].reverse() : cards;
   const terms = normalize(search.value.trim()).split(/\s+/);
   let count = 0;
@@ -152,6 +153,7 @@ function updateCards() {
     card.hidden = !inSeries || !terms.every(term => searchable.get(card).includes(term));
     if (!card.hidden) count++;
   }
+  if (current && current.hidden) stopPreview();
   if (grid.firstElementChild !== items[0]) grid.replaceChildren(...items);
   get('.count').textContent = count;
   get('.empty').hidden = count !== 0;
