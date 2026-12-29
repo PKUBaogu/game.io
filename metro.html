@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-game="metro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>燕园地铁 V1.0 · DJ YuQirui 的游戏厅</title>
+  <meta name="description" content="在线玩《燕园地铁》V1.0。在北大校园建站、铺轨、调度列车。提供自由布线、随机设站、挑战模式和连续运营四种玩法，支持离线下载。">
+  <meta name="theme-color" content="#fff1be">
+  <meta property="og:title" content="燕园地铁 V1.0 · YuQirui 的游戏厅">
+  <meta property="og:description" content="从宿舍到二教，下一站你来定！在北大校园建站、铺轨，开出你的第一班地铁。">
+  <meta property="og:image" content="https://pkubaogu.github.io/game.io/assets/metro.png">
+  <link rel="icon" href="assets/pad.svg" type="image/svg+xml">
+  <style>@view-transition { navigation:auto }</style>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="arcade.css?v=3">
+  <link rel="prefetch" href="lab.html">
+  <link rel="stylesheet" href="metro.css">
+  <link rel="preload" as="image" href="assets/metro.png">
+  <link rel="prefetch" href="index.html">
+  <script src="arcade.js?v=3" defer></script>
+</head>
+<body id="home">
+  <svg width="0" height="0" aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-git" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .5a11.8 11.8 0 0 0-3.73 23c.6.1.81-.26.81-.58v-2.25c-3.32.71-4.02-1.42-4.02-1.42-.54-1.36-1.32-1.73-1.32-1.73-1.07-.73.09-.72.09-.72 1.19.08 1.81 1.22 1.81 1.22 1.06 1.8 2.77 1.28 3.46.98.11-.77.41-1.29.75-1.59-2.65-.3-5.43-1.31-5.43-5.84 0-1.29.46-2.35 1.23-3.18-.12-.29-.53-1.5.12-3.13 0 0 1.01-.32 3.28 1.21a11.47 11.47 0 0 1 5.96 0c2.27-1.53 3.27-1.21 3.27-1.21.65 1.63.24 2.84.12 3.13.77.83 1.23 1.89 1.23 3.18 0 4.54-2.79 5.54-5.45 5.84.43.37.81 1.09.81 2.2v3.31c0 .32.21.69.82.58A11.8 11.8 0 0 0 12 .5Z"/></symbol>
+    <symbol id="i-out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5m-14 5v5h18v-5"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4 20 12 6 20Z"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 21V3m-7 7 7-7 7 7"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 11 11"><path fill="#ffda2c" stroke="none" d="M5 0h1v3h2v2h3v1H8v2H6v3H5V8H3V6H0V5h3V3h2Z"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap header-inner">
+      <a href="index.html" class="brand" aria-label="DJ YuQirui 的游戏厅，返回首页">
+        <img src="assets/pad.svg" width="50" height="40" alt="">
+        <span>YuQirui</span> <b>的游戏厅</b>
+      </a>
+      <div class="game-switch" role="navigation" aria-label="切换游戏，可左右滑动或按方向键" title="左右滑动或按方向键切换游戏">
+        <a href="index.html" aria-keyshortcuts="ArrowRight">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="white"/><path d="m12 7 5 4-2 5H9l-2-5z" fill="currentColor"/><path d="M12 2v5m5 4 4-2m-6 7 3 4M9 16l-3 4m1-9L3 9"/></svg>
+          大头足球
+        </a>
+        <a href="lab.html" aria-keyshortcuts="ArrowLeft">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 3h8m-6 0v6L3 19q-1 2 2 2h14q3 0 2-2L14 9V3"/><path d="M7 14q3-2 5 0t5 0l4 5q1 2-2 2H5q-3 0-2-2z" fill="#45ddb7"/></svg>
+          304 博士模拟器
+        </a>
+        <a href="#home" aria-current="page">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="17" rx="4" fill="white"/><path d="M4 7h16v6H4z" fill="#64d8c0"/><path d="M12 7v6M8 16h.1M16 16h.1M8 19l-3 3m11-3 3 3"/></svg>
+          燕园地铁
+        </a>
+      </div>
+      <nav aria-label="主导航">
+        <a class="nav-link active" href="#home">游戏介绍</a>
+        <a class="nav-link" href="#modes">开局指南</a>
+        <a class="nav-link" href="yanyuan.html">在线玩</a>
+        <a class="github" href="https://github.com/PKUBaogu/game.io" target="_blank" rel="noopener" aria-label="在 GitHub 打开游戏仓库">
+          <svg class="icon"><use href="#i-git"/></svg><span>GitHub</span><svg class="icon"><use href="#i-out"/></svg>
+        </a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="metro-hero" aria-labelledby="metro-title">
+      <svg class="map-pattern" aria-hidden="true" viewBox="0 0 1500 560" preserveAspectRatio="xMidYMid slice" fill="none" stroke-width="10" stroke-linejoin="round">
+        <g stroke="#ff9250">
+          <path d="M-80 80H130L250-40M780 640V475L970 285H1540"/>
+          <circle cx="70" cy="80" r="12"/><circle cx="178" cy="32" r="12"/>
+        </g>
+        <g stroke="#3db5aa">
+          <path d="M-160 370H-22L134 526H440L572 658M1080-36V56L1450 426V625"/>
+          <circle cx="58" cy="450" r="12"/><circle cx="231" cy="526" r="12"/><circle cx="440" cy="526" r="12"/><circle cx="1450" cy="507" r="12"/>
+        </g>
+        <g stroke="#6db1ec">
+          <path d="M-40 534H115L161 488M375 -85L526 46H694L820 172M1320 617L1542 395"/>
+          <circle cx="42" cy="534" r="12"/><circle cx="575" cy="46" r="12"/><circle cx="694" cy="46" r="12"/>
+        </g>
+      </svg>
+      <div class="wrap">
+        <div class="metro-copy">
+          <div class="eyebrow" lang="en">YANYUAN METRO</div>
+          <div class="nameplate">
+            <h1 id="metro-title">燕园<span>地铁</span></h1>
+            <svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg>
+            <b>V1.0</b>
+          </div>
+          <p>从宿舍到二教，下一站你来定！</p>
+          <div class="hero-actions">
+            <a class="btn primary" href="yanyuan.html"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>在线玩</a>
+            <a class="btn secondary" href="yanyuan.html" download="燕园地铁V1.0.html"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>下载 V1.0</a>
+          </div>
+          <div class="metro-tip">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M18 11v2"/></svg>
+            手机建议横屏<span aria-hidden="true">·</span>下载后可离线玩
+          </div>
+        </div>
+        <a class="metro-art" href="yanyuan.html" aria-label="在线玩燕园地铁 V1.0" draggable="false">
+          <img src="assets/metro.png" width="1672" height="941" fetchpriority="high" draggable="false" alt="银杏叶飘过未名湖，载着学生的地铁列车沿湖转弯，远处是博雅塔和石拱桥。">
+          <span class="metro-play" aria-hidden="true"><svg class="icon"><use href="#i-play"/></svg></span>
+        </a>
+      </div>
+    </section>
+    <section class="wrap metro-guide" id="modes" aria-labelledby="guide-title">
+      <div class="guide-top">
+        <div class="section-title">
+          <svg aria-hidden="true" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+            <path d="m13 30-6 7m20-7 6 7M10 35h20"/>
+            <rect x="6" y="3" width="28" height="28" rx="7" fill="#66dec7"/>
+            <rect x="10" y="10" width="20" height="11" rx="2" fill="white"/>
+            <path d="M20 11v9m-3-13h6M12 26h2m12 0h2"/>
+          </svg>
+          <h2 id="guide-title">开局指南</h2>
+        </div>
+        <span>四种模式独立保存进度</span>
+      </div>
+      <ul class="metro-stops">
+        <li>
+          <div><b aria-hidden="true">1</b><h3>自由布线</h3><small>新手推荐</small></div>
+          <p>点地图空地建两座站，依次点选两站连线。试试从宿舍铺到教学楼。</p>
+        </li>
+        <li>
+          <div><b aria-hidden="true">2</b><h3>随机设站</h3></div>
+          <p>前五座车站都在燕园，之后新站可能出现在其他校区。让两条线路共用一座站，乘客就能换乘。</p>
+        </li>
+        <li>
+          <div><b aria-hidden="true">3</b><h3>挑战模式</h3></div>
+          <p>周一早上六点，从三座车站起步。看见红圈就调车或扩容，任何一站连续拥挤超过一小时，挑战就结束。</p>
+        </li>
+        <li>
+          <div><b aria-hidden="true">4</b><h3>连续运营</h3></div>
+          <p>选好经营期限和初始资金。上课前加开列车，空闲时收车省下维护费，看看一天能赚多少。</p>
+        </li>
+      </ul>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <span>© DJ YuQirui · <a href="https://github.com/PKUBaogu" target="_blank" rel="noopener">@PKUBaogu</a></span>
+      <a href="#home">回到顶部 <svg class="icon"><use href="#i-up"/></svg></a>
+    </div>
+  </footer>
+</body>
+</html>

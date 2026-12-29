@@ -1,4 +1,5 @@
-/* Game picker shared by both pages. */
+/* Shared game navigation. */
+.header-inner { gap:12px; white-space:nowrap }
 .game-switch {
   display:flex;
   align-items:center;
@@ -21,47 +22,52 @@
   font-size:15px;
   border-radius:9px;
 }
-.game-switch .switch-arrow { width:1em; stroke-width:3 }
 .game-switch [aria-current] { background:var(--gold) }
 [data-game="lab"] .game-switch [aria-current] { background:#88ebca }
+[data-game="metro"] .game-switch [aria-current] { background:#ffab74 }
 .game-switch a:not([aria-current]):hover { background:#e5f1fd }
 header,main { touch-action:pan-y pinch-zoom }
-.hero,.lab-hero,.game-switch { user-select:none; -webkit-user-select:none }
-.hero img,.lab-hero img { -webkit-user-drag:none }
+.hero,.lab-hero,.metro-hero,.game-switch { user-select:none; -webkit-user-select:none }
+.hero img,.lab-hero img,.metro-hero img { -webkit-user-drag:none }
 
-@media(max-width:1190px) {
-  .game-switch a { padding-inline:9px; font-size:14px; gap:4px }
-  .header-inner nav { gap:18px }
+@media(max-width:1310px) {
+  .game-switch a { padding-inline:8px; font-size:14px; gap:4px }
+  .header-inner nav { gap:17px }
 }
-@media(max-width:1024px) {
+@media(max-width:1140px) {
   .header-inner .brand b,.header-inner .github span,.header-inner .github .icon:last-child { display:none }
   .header-inner .github { padding:7px 9px }
 }
-@media(max-width:820px) {
+@media(max-width:940px) {
   html { scroll-padding-top:114px }
   .header-inner { flex-wrap:wrap; height:auto; padding:10px 0 12px; row-gap:9px }
-  .game-switch { order:1; margin-inline:auto; flex-basis:100%; max-width:360px }
+  .game-switch { order:1; margin-inline:auto; flex-basis:100%; max-width:480px }
   .game-switch a { height:32px; flex-grow:1; padding-inline:6px }
   .header-inner nav { gap:14px }
 }
-@media(min-width:621px) and (max-width:820px) {
+@media(min-width:621px) and (max-width:940px) {
   .header-inner .brand b { display:inline }
-  .header-inner .brand { margin-right:calc(100% - 530px) }
+  .header-inner .brand { margin-right:calc(100% - 520px) }
 }
 @media(max-width:620px) {
   .header-inner .github { padding:2px }
   .header-inner nav { gap:12px }
 }
-@media(max-width:355px) {
+@media(max-width:415px) {
+  .game-switch a { padding-inline:3px; gap:3px; font-size:13px }
+  .game-switch .icon { width:15px; height:15px }
+}
+@media(max-width:359px) {
   .header-inner nav { gap:8px }
-  .game-switch a { font-size:13px }
+  .game-switch .icon { display:none }
+  .header-inner { column-gap:4px }
 }
 
 /* The destination page sets the direction of cross-document transitions. */
 @media(prefers-reduced-motion:no-preference) {
   header { view-transition-name:arcade-header }
-  html { --incoming:-100%; --outgoing:100% }
-  html[data-game="lab"] { --incoming:100%; --outgoing:-100% }
+  html { --incoming:100%; --outgoing:-100% }
+  html[data-slide="back"] { --incoming:-100%; --outgoing:100% }
   ::view-transition-old(root) { animation:leave .36s cubic-bezier(.23,.78,.32,1) both }
   ::view-transition-new(root) { animation:enter .36s cubic-bezier(.23,.78,.32,1) both }
   @keyframes leave { to { transform:translateX(var(--outgoing)) } }

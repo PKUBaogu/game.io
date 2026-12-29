@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>大头足球 BigHead · DJ YuQirui 的游戏厅</title>
-  <meta name="description" content="观看《大头足球》V1.0 至 V7.3 共 22 个版本的对战实录，下载 Windows、Mac 版或 Python 源码。V7.3 新增世界杯和在线对战，保留 19 名自定义球员。左右滑动还可在线玩《304 博士模拟器》。">
+  <meta name="description" content="观看《大头足球》V1.0 至 V7.3 共 22 个版本的对战实录，下载 Windows、Mac 版或 Python 源码。左右滑动还可在线玩《燕园地铁》和《304 博士模拟器》。">
   <meta name="theme-color" content="#fffdf6">
   <meta property="og:title" content="大头足球 · YuQirui 的游戏厅">
   <meta property="og:description" content="从 V1.0 到 V7.3，挑一版开赛！从 49 支国家队中选队征战世界杯，或用 4 位房间号与好友在线对战。">
@@ -12,11 +12,12 @@
   <link rel="icon" href="assets/pad.svg" type="image/svg+xml">
   <style>@view-transition { navigation:auto }</style>
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="arcade.css">
+  <link rel="stylesheet" href="arcade.css?v=3">
+  <link rel="prefetch" href="metro.html">
   <link rel="prefetch" href="lab.html">
   <link rel="preload" as="image" href="assets/stadium.png">
   <script src="app.js" defer></script>
-  <script src="arcade.js" defer></script>
+  <script src="arcade.js?v=3" defer></script>
 </head>
 <body id="home">
   <svg width="0" height="0" aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
@@ -49,7 +50,10 @@
         <a href="lab.html" aria-keyshortcuts="ArrowRight">
           <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 3h8m-6 0v6L3 19q-1 2 2 2h14q3 0 2-2L14 9V3"/><path d="M7 14q3-2 5 0t5 0l4 5q1 2-2 2H5q-3 0-2-2z" fill="#45ddb7"/></svg>
           304 博士模拟器
-          <svg class="switch-arrow icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+        </a>
+        <a href="metro.html" aria-keyshortcuts="ArrowLeft">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="17" rx="4" fill="white"/><path d="M4 7h16v6H4z" fill="#64d8c0"/><path d="M12 7v6M8 16h.1M16 16h.1M8 19l-3 3m11-3 3 3"/></svg>
+          燕园地铁
         </a>
       </div>
       <nav aria-label="主导航">

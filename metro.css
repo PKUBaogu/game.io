@@ -1,0 +1,147 @@
+.metro-hero {
+  position:relative;
+  border-bottom:3px solid var(--ink);
+  background:linear-gradient(112deg,#ffeab2 3%,#fff6ca 30%,#bbecdc 66%,#8ed9ff);
+  overflow:hidden;
+}
+.map-pattern { position:absolute; inset:0; width:100%; height:100%; opacity:.38; pointer-events:none }
+.map-pattern circle { fill:white; stroke-width:6px }
+.metro-hero .wrap {
+  display:grid;
+  grid-template-columns:38% 58%;
+  gap:4%;
+  align-items:center;
+  position:relative;
+  padding-block:clamp(38px,4vw,66px);
+}
+.metro-copy { text-align:center }
+.metro-copy .eyebrow { font-size:clamp(14px,1.46vw,23px) }
+.nameplate { position:relative; margin:min(2.75vw,43px) 0 min(1.8vw,30px) }
+.nameplate h1 {
+  font-weight:1000;
+  font-size:min(7.25vw,108px);
+  line-height:1.18;
+  letter-spacing:-.02em;
+  color:white;
+  white-space:nowrap;
+  transform:skew(-8deg) rotate(-3deg);
+  margin:0;
+  -webkit-text-stroke:.107em var(--ink);
+  paint-order:stroke fill;
+  filter:drop-shadow(.035em .075em var(--ink));
+}
+.nameplate h1 span { color:var(--gold) }
+.nameplate .spark { left:.5%; top:-9%; width:6%; height:25% }
+.nameplate b {
+  position:absolute;
+  right:-1%;
+  top:-33%;
+  background:var(--ink);
+  color:white;
+  font:800 min(1.6vw,24px)/1 var(--latin);
+  padding:.2em .47em .24em;
+  border-radius:6px;
+  transform:rotate(8deg);
+}
+.metro-copy p { font-size:min(1.55vw,23px); font-weight:800; letter-spacing:.025em }
+.metro-copy .btn { min-width:38% }
+.metro-tip { margin-top:22px; display:flex; gap:8px; align-items:center; justify-content:center; font-size:clamp(13px,1vw,16px); font-weight:650 }
+.metro-art {
+  position:relative;
+  padding:1.15%;
+  border:3px solid var(--ink);
+  border-radius:18px;
+  background:var(--paper);
+  box-shadow:5px 6px var(--ink);
+  transform:rotate(1.2deg);
+}
+.metro-art img { width:100%; height:auto; border-radius:9px }
+.metro-play {
+  position:absolute;
+  bottom:7%;
+  left:4%;
+  display:grid;
+  place-items:center;
+  width:clamp(42px,4.2vw,64px);
+  aspect-ratio:1;
+  border:3px solid var(--ink);
+  border-radius:50%;
+  background:var(--gold);
+  box-shadow:2px 3px var(--ink);
+}
+.metro-play .icon { width:55%; height:55%; margin-left:6% }
+.metro-art:is(:hover,:focus-visible) .metro-play { background:white }
+.metro-guide { padding-block:clamp(30px,3vw,48px) clamp(44px,4.8vw,80px) }
+.guide-top { display:flex; align-items:center; justify-content:space-between }
+.guide-top svg { width:39px; height:39px }
+.guide-top>span { font-weight:650; font-size:15px; color:var(--sub) }
+.metro-stops {
+  --gap:clamp(24px,3vw,55px);
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:var(--gap);
+  padding:0;
+  margin:clamp(22px,2vw,36px) 0 0;
+  list-style:none;
+}
+.metro-stops li { --line-color:#44dbb1; position:relative }
+.metro-stops li:nth-child(2) { --line-color:#75cfff }
+.metro-stops li:nth-child(3) { --line-color:#ff9e73 }
+.metro-stops li:nth-child(4) { --line-color:#ffda39 }
+.metro-stops li>div { display:flex; align-items:center; gap:10px }
+.metro-stops b {
+  display:grid;
+  place-items:center;
+  width:36px;
+  height:36px;
+  border:var(--line);
+  border-radius:50%;
+  background:var(--line-color);
+  font:800 23px/1 var(--latin);
+  box-shadow:1px 2px var(--ink);
+}
+.metro-stops li>div::after {
+  content:"";
+  flex:1;
+  height:5px;
+  border-radius:8px;
+  background:var(--line-color);
+}
+.metro-stops li:not(:last-child)>div::after { margin-right:calc(10px - var(--gap)) }
+.metro-stops h3 { white-space:nowrap; font-size:clamp(18px,1.5vw,22px); font-weight:850 }
+.metro-stops small { font-size:12px; padding:3px 7px; background:#c8f8df; font-weight:800; color:#14543f; border-radius:5px; white-space:nowrap }
+.metro-stops p { font-size:15px; color:var(--sub); line-height:1.85; margin-top:16px; text-wrap:pretty }
+@media(max-width:1080px) {
+  .metro-stops { grid-template-columns:repeat(2,1fr); column-gap:40px }
+  .metro-stops li:nth-child(2)>div::after { margin-right:0 }
+  .metro-stops p { margin-top:10px }
+  .metro-copy .btn { font-size:clamp(14px,1.65vw,17px) }
+  .metro-copy p { font-size:1.75vw }
+}
+@media(max-width:760px) {
+  .map-pattern { opacity:.25 }
+  .metro-hero .wrap { grid-template-columns:100%; gap:24px; padding-block:32px 38px; max-width:525px }
+  .metro-copy .eyebrow { font-size:clamp(14px,3.4vw,18px) }
+  .nameplate { margin:clamp(22px,5.6vw,32px) 0 clamp(16px,4.2vw,24px) }
+  .nameplate h1 { font-size:min(17.7vw,99px) }
+  .nameplate b { font-size:clamp(15px,4.4vw,22px); right:1%; top:-30% }
+  .metro-copy p { font-size:clamp(15px,4.3vw,20px) }
+  .metro-copy .hero-actions .btn { height:clamp(44px,11vw,52px); font-size:clamp(16px,4.1vw,19px) }
+  .metro-tip { margin-top:18px; font-size:13px }
+  .metro-art { margin:auto; width:96%; border-radius:14px; box-shadow:3px 4px var(--ink) }
+  .guide-top svg { width:31px; height:31px }
+  .guide-top>span { font-size:13px }
+  .metro-stops p { font-size:14px }
+}
+@media(max-width:590px) {
+  .guide-top { flex-wrap:wrap; gap:6px }
+  .metro-stops { grid-template-columns:1fr; gap:20px }
+  .metro-stops b { width:32px; height:32px; font-size:20px }
+  .metro-stops p { padding-left:42px; margin-top:4px }
+  .metro-stops li:not(:last-child)::before { content:""; position:absolute; top:36px; bottom:-18px; width:4px; left:14px; background:var(--line-color) }
+  .metro-stops li>div::after { display:none }
+}
+@media(max-width:350px) {
+  .guide-top>span { font-size:12px }
+  .metro-art { transform:none }
+}
