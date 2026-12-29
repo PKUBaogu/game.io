@@ -1,0 +1,239 @@
+name: Build and audit the public V8.0 Mac packages
+on:
+  push:
+    branches: [codex/pack-v80]
+permissions:
+  contents: read
+jobs:
+  sources:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Select only the verified staged source archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          file="BigHeadV8.0-source.zip"
+          gh api repos/PKUBaogu/game.io/releases/502706799 > draft.json
+          jq -e '.draft and .tag_name=="v8.0"' draft.json
+          id=$(jq -er --arg n "$file" '.assets[]|select(.name==$n and .state=="uploaded")|.id' draft.json)
+          gh api -H 'Accept: application/octet-stream' "repos/PKUBaogu/game.io/releases/assets/$id" > "$file"
+          echo 'e77f858e5596578e73fcf893db6b2763dd1ed5bbe7f47ac458cb6d960b495751  BigHeadV8.0-source.zip' | sha256sum -c
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sources
+          path: BigHeadV8.0-source.zip
+          retention-days: 2
+          compression-level: 0
+  build-both:
+    needs: sources
+    strategy:
+      matrix:
+        include:
+          - version: "8.0"
+            runner: macos-15-intel
+            cpu: x86_64
+            edition: intel
+    runs-on: macos-15-intel
+    timeout-minutes: 35
+    defaults:
+      run:
+        working-directory: build-mac
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: sources
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Expand clean version with UTF-8 file names
+        working-directory: .
+        run: |
+          python -X utf8 -m zipfile -e "BigHeadV${{ matrix.version }}-source.zip" .
+          mv "BigHeadV${{ matrix.version }}-source" build-mac
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          root=Path('build-mac/Resources/Character')
+          roster=json.loads((root/'Custom/order.json').read_text('utf-8-sig'))
+          assert len(set(roster)) == len(roster) == 19
+          assert not any((root/k).exists() for k in ('ChenXiang','FuPengyu','ZhongShuling','HuangXiaoji'))
+          assert not (root.parent/'Saves').exists()
+          print('Roster verified, 19 unique players, no saves')
+          PY
+      - name: Install native wheels
+        run: |
+          python -m pip install --only-binary=:all: -r requirements.txt 'pyinstaller==6.22.3' 'Pillow==13.0.0'
+          python -c 'import tkinter, pygame, pymunk, PIL.ImageTk, platform; print(tkinter.TkVersion); assert platform.machine()=="${{ matrix.cpu }}"'
+      - name: Create application bundle
+        run: |
+          set -e
+          python -m PyInstaller --log-level WARN --noconfirm --name BigHeadV${{ matrix.version }} --windowed --onedir \
+            --osx-bundle-identifier io.github.pkubaogu.bighead.v${{ matrix.version }} \
+            --hidden-import=_cffi_backend --hidden-import=_tkinter --hidden-import=PIL._imagingtk \
+            --hidden-import=PIL._webp --hidden-import=PIL.WebPImagePlugin --hidden-import=PIL.PngImagePlugin \
+            --hidden-import=PIL.JpegImagePlugin --add-data "Resources:Resources" --icon Resources/ball.png Main.py
+          APP="$PWD/dist/BigHeadV${{ matrix.version }}.app"
+          PLIST="$APP/Contents/Info.plist"
+          /usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString ${{ matrix.version }}" "$PLIST"
+          /usr/libexec/PlistBuddy -c "Set :CFBundleVersion ${{ matrix.version }}" "$PLIST" || /usr/libexec/PlistBuddy -c "Add :CFBundleVersion string ${{ matrix.version }}" "$PLIST"
+          codesign --force --deep --sign - "$APP"
+          codesign --verify --deep --strict --verbose=2 "$APP" 2> "$RUNNER_TEMP/signature.txt" || { tail -30 "$RUNNER_TEMP/signature.txt"; exit 1; }
+          lipo "$APP/Contents/MacOS/BigHeadV${{ matrix.version }}" -verify_arch ${{ matrix.cpu }}
+      - name: Check the distributed app with a fresh home folder
+        run: |
+          set -e
+          DEST="$RUNNER_TEMP/package"
+          mkdir -p "$DEST"
+          mv dist/BigHeadV${{ matrix.version }}.app "$DEST/"
+          cp README-macOS.md "$DEST/README.md"
+          cp 升级说明.md "$DEST/升级说明.md"
+          ZIP="$PWD/BigHeadV${{ matrix.version }}-macOS-${{ matrix.edition }}.zip"
+          ditto -c -k --sequesterRsrc "$DEST" "$ZIP"
+          shasum -a 256 "$ZIP"
+          export HOME="$RUNNER_TEMP/bighead-test"
+          export SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy
+          mkdir -p "$HOME/游戏 Test"
+          cd "$HOME/游戏 Test"
+          ditto -x -k "$ZIP" .
+          APP="$PWD/BigHeadV${{ matrix.version }}.app"
+          codesign --verify --deep --strict "$APP"
+          mkdir -p "$HOME/Library/Application Support/BigHeadV${{ matrix.version }}/Resources/Character/Custom"
+          "$APP/Contents/MacOS/BigHeadV${{ matrix.version }}" --mac-smoke-test --lang=zh
+          "$APP/Contents/MacOS/BigHeadV${{ matrix.version }}" --self-test --lang=en
+          "$APP/Contents/MacOS/BigHeadV${{ matrix.version }}" --physics-test --lang=zh
+          test -d "$HOME/Library/Application Support/BigHeadV${{ matrix.version }}/Resources/Saves"
+          codesign --verify --deep --strict "$APP"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mac-${{ matrix.version }}-${{ matrix.edition }}
+          path: build-mac/BigHeadV${{ matrix.version }}-macOS-${{ matrix.edition }}.zip
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 3
+      - name: Use a fresh tree for the Apple Silicon release
+        working-directory: .
+        run: mv build-mac tested-intel
+      - name: Verify native Apple Silicon dependencies from the tested public runtime
+        working-directory: .
+        run: |
+          set -eu
+          mkdir sdk
+          zip=sdk/BigHeadV7.3-macOS-arm64.zip
+          curl -fLsS --retry 4 "https://github.com/PKUBaogu/game.io/releases/download/v7.3-r2/BigHeadV7.3-macOS-arm64.zip" -o "$zip"
+          echo "eeaace1247d23ba72049a006dba218d7a58c5b1f1c61996de1cb441a1a651f29  $zip" | shasum -a 256 -c
+          ditto -x -k "$zip" sdk
+          codesign --verify --deep --strict sdk/BigHeadV7.3.app
+          lipo sdk/BigHeadV7.3.app/Contents/MacOS/BigHeadV7.3 -verify_arch arm64
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Expand clean version with UTF-8 file names
+        working-directory: .
+        run: |
+          python -X utf8 -m zipfile -e "BigHeadV${{ matrix.version }}-source.zip" .
+          mv "BigHeadV${{ matrix.version }}-source" build-mac
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          root=Path('build-mac/Resources/Character')
+          roster=json.loads((root/'Custom/order.json').read_text('utf-8-sig'))
+          assert len(set(roster)) == len(roster) == 19
+          assert not any((root/k).exists() for k in ('ChenXiang','FuPengyu','ZhongShuling','HuangXiaoji'))
+          assert not (root.parent/'Saves').exists()
+          print('Roster verified, 19 unique players, no saves')
+          PY
+      - name: Install native wheels
+        run: |
+          python -m pip install --only-binary=:all: -r requirements.txt 'pyinstaller==6.22.3' 'Pillow==13.0.0'
+          python -c 'import tkinter, pygame, pymunk, PIL.ImageTk, platform; print(tkinter.TkVersion); assert platform.machine()=="x86_64"'
+      - name: Create application bundle
+        run: |
+          set -e
+          pyi-makespec --target-arch arm64 --name BigHeadV${{ matrix.version }} --windowed --onedir \
+            --osx-bundle-identifier io.github.pkubaogu.bighead.v${{ matrix.version }} \
+            --hidden-import=_cffi_backend --hidden-import=_tkinter --hidden-import=PIL._imagingtk \
+            --hidden-import=PIL._webp --hidden-import=PIL.WebPImagePlugin --hidden-import=PIL.PngImagePlugin \
+            --hidden-import=PIL.JpegImagePlugin --add-data "Resources:Resources" --icon Resources/ball.png Main.py
+          python - <<'PY'
+          from pathlib import Path
+          p=next(Path().glob('*.spec'))
+          contents=p.read_text()
+          assert "pyz = PYZ(" in contents
+          p.write_text(contents.replace('pyz = PYZ(', "exec(open('arm_libs.py').read())"+chr(10)+"pyz = PYZ("))
+          PY
+          echo 'ZnJvbSBwYXRobGliIGltcG9ydCBQYXRoCmFybT1QYXRoKCcuLi9zZGsvQmlnSGVhZFY3LjMuYXBwL0NvbnRlbnRzL0ZyYW1ld29ya3MnKS5yZXNvbHZlKCkKYXNzZXJ0IGFybS5leGlzdHMoKQpkZWYgbmF0aXZlKGVudHJ5KToKICAgIGRlc3Qsb3JpZ2luYWwsa2luZD1lbnRyeQogICAgaWYga2luZCBub3QgaW4gKCdCSU5BUlknLCdFWFRFTlNJT04nKTpyZXR1cm4gZW50cnkKICAgIG90aGVyPWFybS9kZXN0CiAgICBpZiBub3Qgb3RoZXIuaXNfZmlsZSgpOgogICAgICAgIGNob2ljZXM9W3AgZm9yIHAgaW4gYXJtLnJnbG9iKFBhdGgoZGVzdCkubmFtZSkgaWYgcC5pc19maWxlKCldCiAgICAgICAgYXNzZXJ0IGxlbih7cC5yZXNvbHZlKCkgZm9yIHAgaW4gY2hvaWNlc30pPT0xLChkZXN0LGtpbmQsY2hvaWNlcykKICAgICAgICBvdGhlcj1jaG9pY2VzWzBdCiAgICBhc3NlcnQgb3RoZXIucmVzb2x2ZSgpLmlzX3JlbGF0aXZlX3RvKGFybSksZGVzdAogICAgcmV0dXJuIChkZXN0LHN0cihvdGhlciksa2luZCkKYS5iaW5hcmllcz1bbmF0aXZlKGl0ZW0pIGZvciBpdGVtIGluIGEuYmluYXJpZXNdCg==' | base64 -D > arm_libs.py
+          python -m PyInstaller --log-level WARN --noconfirm BigHead*.spec
+          APP="$PWD/dist/BigHeadV${{ matrix.version }}.app"
+          PLIST="$APP/Contents/Info.plist"
+          /usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString ${{ matrix.version }}" "$PLIST"
+          /usr/libexec/PlistBuddy -c "Set :CFBundleVersion ${{ matrix.version }}" "$PLIST" || /usr/libexec/PlistBuddy -c "Add :CFBundleVersion string ${{ matrix.version }}" "$PLIST"
+          codesign --force --deep --sign - "$APP"
+          codesign --verify --deep --strict --verbose=2 "$APP" 2> "$RUNNER_TEMP/signature.txt" || { tail -30 "$RUNNER_TEMP/signature.txt"; exit 1; }
+          lipo "$APP/Contents/MacOS/BigHeadV${{ matrix.version }}" -verify_arch arm64
+      - name: Verify all Mach-O architectures, the public roster and the distributed app signature
+        run: |
+          set -eu
+          DEST="$RUNNER_TEMP/package-arm64"
+          mkdir -p "$DEST"
+          mv dist/BigHeadV${{ matrix.version }}.app "$DEST/"
+          cp README-macOS.md "$DEST/README.md"
+          cp 升级说明.md "$DEST/升级说明.md"
+          ZIP="$PWD/BigHeadV${{ matrix.version }}-macOS-arm64.zip"
+          ditto -c -k --sequesterRsrc "$DEST" "$ZIP"
+          shasum -a 256 "$ZIP"
+          mkdir -p "$RUNNER_TEMP/checked"
+          ditto -x -k "$ZIP" "$RUNNER_TEMP/checked"
+          APP="$RUNNER_TEMP/checked/BigHeadV${{ matrix.version }}.app"
+          codesign --verify --deep --strict --verbose=2 "$APP"
+          lipo "$APP/Contents/MacOS/BigHeadV${{ matrix.version }}" -verify_arch arm64
+          python - "$APP" <<'PY'
+          import sys,subprocess,hashlib
+          from pathlib import Path
+          contents=Path(sys.argv[1])/'Contents'
+          modules=list((contents/'Frameworks').rglob('*'))
+          native=[p for p in modules if p.is_file() and (p.suffix in {'.so','.dylib'} or p.name=='Python')]
+          assert len(native)>40
+          for p in native:subprocess.run(['lipo',p,'-verify_arch','arm64'],check=True)
+          root=contents/'Resources/Resources'
+          def data(folder):return {p.relative_to(folder):hashlib.sha256(p.read_bytes()).digest() for p in folder.rglob('*') if p.is_file() and p.name!='.DS_Store'}
+          assert data(root)==data(Path('Resources'))
+          print('Verified ARM architecture for',len(native),'libraries. Resources identical to the checked source.')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mac-${{ matrix.version }}-arm64
+          path: build-mac/BigHeadV${{ matrix.version }}-macOS-arm64.zip
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 3
+
+  upload:
+    needs: [build-both]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: mac-*
+          merge-multiple: true
+      - name: Verify the two actual archives and attach to the private draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          for name in BigHeadV8.0-macOS-{arm64,intel}.zip; do
+            unzip -tqq "$name"
+            gh api repos/PKUBaogu/game.io/releases/502706799 > draft.json
+            jq -e '.draft and .tag_name=="v8.0"' draft.json
+            if jq -e --arg n "$name" '.assets[]|select(.name==$n)' draft.json >/dev/null; then
+              hash=$(jq -er --arg n "$name" '.assets[]|select(.name==$n)|.digest' draft.json)
+            else
+              hash=$(gh api --method POST -H 'Content-Type: application/zip' "https://uploads.github.com/repos/PKUBaogu/game.io/releases/502706799/assets?name=$name" --input "$name" --jq '.digest')
+            fi
+            test "$hash" = "sha256:$(sha256sum "$name"|cut -d' ' -f1)"
+            echo "Verified $name $hash"
+          done
