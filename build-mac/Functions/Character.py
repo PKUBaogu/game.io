@@ -48,8 +48,8 @@ STATES = ("normal", "goal", "lose")
 PREFIX = dict(ChenSixing="Yuan", TangMingchuan="Chuan", YuQirui="Rui",
               WangYuxiang="Xiangge", DaiWentao="David", CaoHaoyu="Haoyu",
               ZhuJunkai="Jinkai", WangZekai="Mukai", LiuHanyuan="Neigui",
-              ZhaoMingrui="Mingrui", FuPengyu="Pengzi", LiuYiding="Ding",
-              ZhongShuling="Suling", ZhangZhichao="Supia", ZhangXu="Xuge")
+              ZhaoMingrui="Mingrui", LiuYiding="Ding",
+              ZhangZhichao="Supia", ZhangXu="Xuge")
 
 
 @dataclass(frozen=True)

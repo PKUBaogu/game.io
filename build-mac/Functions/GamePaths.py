@@ -54,16 +54,24 @@ def _seed(source, output):
     output.mkdir(parents=True, exist_ok=True)
     for name in ("Settings", "Saves", "Replays"):
         (output / name).mkdir(exist_ok=True)
-    # Settings, tournament history, replays, and any recycled items belong to the user.
-    prior_custom = {part for part in ("Character", "Shirt") if (output / part / "Custom").exists()}
+    custom = output / "Character/Custom"
+    marker = output / ".roster19"
+    # Keep edits and deletions after first import, including a user-defined ordering.
     for item in source.rglob("*"):
+        if not item.is_file():
+            continue
         relative = item.relative_to(source)
-        if relative.parts[0] in {"Settings", "Saves", "Replays"} or "Deleted" in relative.parts:
+        if relative.parts[0] in {"Settings", "Saves", "Replays"}:
             continue
-        if relative.parts[0] in prior_custom and "Custom" in relative.parts:
-            continue
-        if item.is_file() and item.name not in {".DS_Store", "Thumbs.db"}:
+        if "Custom" in relative.parts:
+            if relative.parts[:2] != ("Character","Custom") or marker.exists():
+                continue
+            if (custom/"Deleted"/relative.parts[2]).is_dir():
+                continue
+        if item.name not in {".DS_Store", "Thumbs.db"}:
             _install(item, output / relative)
+    if not marker.exists() and (source/"Character/Custom/order.json").is_file():
+        marker.touch()
 
 
 def prepare():

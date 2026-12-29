@@ -51,8 +51,8 @@ ALIASES = {
     "Academician": "院士", "Akikawa": "明川", "Baogu": "包谷",
     "Bro.Xiang": "翔哥", "David": "大卫", "Haoyu": "浩宇",
     "Jinkai": "金凯", "Mukai": "穆凯", "Neigui": "内鬼",
-    "Niupi": "牛皮", "Pengzi": "鹏仔", "Shaby": "沙比",
-    "Su.0": "苏零", "Supia": "苏皮亚", "WeirdUncle": "怪叔叔",
+    "Niupi": "牛皮", "Shaby": "沙比",
+    "Supia": "苏皮亚", "WeirdUncle": "怪叔叔",
 }
 
 ZH = {

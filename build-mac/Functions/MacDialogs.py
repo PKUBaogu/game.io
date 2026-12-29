@@ -239,5 +239,12 @@ def smoke_test():
         list(Display.events())
         assert Display.fullscreen != original
         original = Display.fullscreen
+    # Verify the active roster using the game's own loader, separate from world stars.
+    from Functions import Character as ch
+    players = ch.personal_players() if hasattr(ch, "personal_players") else ch.characterlist
+    expected = json.loads((GamePaths.RESOURCES/"Character/Custom/order.json").read_text("utf-8"))
+    assert [p.key for p in players] == expected and len(players) == 19
+    assert not list(GamePaths.SAVES.glob("*.json"))
+    print("Roster: 19, tournament saves: 0")
     print("macOS bootstrap, dialogs, fonts and controls OK")
 
