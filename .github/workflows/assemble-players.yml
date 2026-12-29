@@ -1,0 +1,62 @@
+name: Verify the public downloads and stage a checked site commit
+on:
+  push:
+    branches: [codex/assemble-players]
+permissions:
+  contents: write
+jobs:
+  packages:
+    runs-on: ubuntu-latest
+    timeout-minutes: 29
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 40e0d804847d34ec12d3e677ff29e7da27185744
+      - name: Verify the input set and reconstruct the exact tested binaries
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GIT_AUTHOR_DATE: "1798545124 +0800"
+          GIT_COMMITTER_DATE: "1798545124 +0800"
+        run: |
+          set -eu
+          root="$RUNNER_TEMP/assembly"
+          mkdir -p "$root"
+          for n in {1..60}; do
+            gh api repos/PKUBaogu/game.io/releases/502297866 > "$root/draft.json"
+            jq -e '.draft and .tag_name=="v7.3-r2"' "$root/draft.json"
+            if jq -e '[.assets[]|select(.state=="uploaded" and (.name|endswith("-source.zip") or .=="build-inputs.tar.xz"))]|length==5' "$root/draft.json"; then break; fi
+            sleep 15
+          done
+          for file in BigHeadV7.{0,1,2,3}-source.zip build-inputs.tar.xz; do
+            id=$(jq -er --arg n "$file" '.assets[]|select(.name==$n)|.id' "$root/draft.json")
+            gh api -H 'Accept: application/octet-stream' "repos/PKUBaogu/game.io/releases/assets/$id" > "$root/$file"
+          done
+          echo "7db14548d32d37bbe355c3820e66c52f9d42664c3a352768fdb5bf28534617ee  $root/build-inputs.tar.xz" | sha256sum -c
+          echo 'aW1wb3J0IGpzb24sb3Msc3lzLHRhcmZpbGUsaGFzaGxpYix6bGliLHppcGZpbGUsaW8sc3RydWN0LHJlCmZyb20gcGF0aGxpYiBpbXBvcnQgUGF0aApkaWdlc3Q9bGFtYmRhIGI6aGFzaGxpYi5zaGEyNTYoYikuaGV4ZGlnZXN0KCkKZGVmIGRlZmxhdGUoZGF0YSk6CiAgICBvPXpsaWIuY29tcHJlc3NvYmooNSw4LC0xNSkKICAgIHJldHVybiBvLmNvbXByZXNzKGRhdGEpK28uZmx1c2goKQpkZWYgcmVzdG9yZShhcmNoaXZlLGlucHV0cyxzcmMsZGVzdCk6CiAgICB3aXRoIHRhcmZpbGUub3BlbihhcmNoaXZlLCdyfHh6JykgYXMgdGFyOgogICAgICAgIHBheWxvYWQ9e30KICAgICAgICBmb3IgaXRlbSBpbiB0YXI6CiAgICAgICAgICAgIGRhdGE9dGFyLmV4dHJhY3RmaWxlKGl0ZW0pLnJlYWQoKQogICAgICAgICAgICBpZiBpdGVtLm5hbWU9PSdtYXBzLmpzb24nOm1ldGE9anNvbi5sb2FkcyhkYXRhKQogICAgICAgICAgICBlbHNlOgogICAgICAgICAgICAgICAgYXNzZXJ0IGRpZ2VzdChkYXRhKT09aXRlbS5uYW1lCiAgICAgICAgICAgICAgICBwYXlsb2FkW2l0ZW0ubmFtZV09ZGF0YQogICAgemlwcz17fQogICAgZm9yIG5hbWUsaCBpbiBtZXRhWydkb25vcnMnXS5pdGVtcygpOgogICAgICAgIHA9KHNyYyBpZiAnVjcuJyBpbiBuYW1lIGVsc2UgaW5wdXRzKS9uYW1lCiAgICAgICAgYXNzZXJ0IGRpZ2VzdChwLnJlYWRfYnl0ZXMoKSk9PWgsbmFtZQogICAgICAgIHppcHNbbmFtZV09emlwZmlsZS5aaXBGaWxlKHApCiAgICBkZWYgcGFydChoKToKICAgICAgICBpZiBoIGluIHBheWxvYWQ6cmV0dXJuIHBheWxvYWRbaF0KICAgICAgICBuYW1lLG1lbWJlcixyZXBhY2s9bWV0YVsnbWFwcGluZyddW2hdCiAgICAgICAgaWYgcmVwYWNrOmI9ZGVmbGF0ZSh6aXBzW25hbWVdLnJlYWQobWVtYmVyKSBpZiBuYW1lIGVsc2UgcGF5bG9hZFttZW1iZXJdKQogICAgICAgIGVsc2U6CiAgICAgICAgICAgIGE9emlwc1tuYW1lXTsgaT1hLmdldGluZm8obWVtYmVyKTsgZnA9YS5mcAogICAgICAgICAgICBmcC5zZWVrKGkuaGVhZGVyX29mZnNldCsyNikKICAgICAgICAgICAgbixtPXN0cnVjdC51bnBhY2soJzxISCcsZnAucmVhZCg0KSkKICAgICAgICAgICAgZnAuc2VlayhuK20sMSk7IGI9ZnAucmVhZChpLmNvbXByZXNzX3NpemUpCiAgICAgICAgYXNzZXJ0IGRpZ2VzdChiKT09aCwobmFtZSxtZW1iZXIsaCkKICAgICAgICByZXR1cm4gYgogICAgZm9yIGZpbGUsKGgscGFydHMpIGluIG1ldGFbJ2ZpbGVzJ10uaXRlbXMoKToKICAgICAgICBhc3NlcnQgcmUuZnVsbG1hdGNoKHInKD86KD86ZG93bmxvYWRzfHJlbGVhc2UpLyk/QmlnSGVhZFZbMi03XVwuWzAtNF0oPzooPzpleGUpP1wucmFyfC0oPzpzb3VyY2V8d2luZG93cylcLnppcCknLGZpbGUpCiAgICAgICAgcD1kZXN0L2ZpbGUKICAgICAgICBwLnBhcmVudC5ta2RpcihleGlzdF9vaz1UcnVlLHBhcmVudHM9VHJ1ZSkKICAgICAgICBiPWInJy5qb2luKG1hcChwYXJ0LHBhcnRzKSkKICAgICAgICBhc3NlcnQgZGlnZXN0KGIpPT1oLGZpbGUKICAgICAgICBwLndyaXRlX2J5dGVzKGIpCiAgICAgICAgcHJpbnQoJ1ZlcmlmaWVkJyxmaWxlLGgsZmx1c2g9VHJ1ZSkKICAgIGZvciBpIGluIHJhbmdlKDIpOgogICAgICAgIG5hbWU9J0JpZ0hlYWRWNy4lZC1zb3VyY2UuemlwJyVpCiAgICAgICAgKGRlc3QvJ2Rvd25sb2FkcycvbmFtZSkud3JpdGVfYnl0ZXMoKHNyYy9uYW1lKS5yZWFkX2J5dGVzKCkpCiAgICBmb3IgaSBpbiByYW5nZSgyKToKICAgICAgICBuYW1lPSdCaWdIZWFkVjcuJWQtd2luZG93cy56aXAnJWkKICAgICAgICAoZGVzdC8nZG93bmxvYWRzJy9uYW1lKS53cml0ZV9ieXRlcygoZGVzdC8ncmVsZWFzZScvbmFtZSkucmVhZF9ieXRlcygpKQogICAgZm9yIGEgaW4gemlwcy52YWx1ZXMoKTphLmNsb3NlKCkKaWYgX19uYW1lX189PSdfX21haW5fXyc6cmVzdG9yZSgqbWFwKFBhdGgsc3lzLmFyZ3ZbMTpdKSkK' | base64 -d > "$root/restore.py"
+          python3 "$root/restore.py" "$root/build-inputs.tar.xz" downloads "$root" "$root/restored"
+          cp -R "$root/restored/downloads/." downloads/
+          cp "$root"/restored/*.rar .
+          git add -- BigHeadV2.2.rar BigHeadV2.3.rar BigHeadV2.4.rar BigHeadV3.0.rar BigHeadV3.1.rar BigHeadV3.2.rar BigHeadV3.2exe.rar BigHeadV4.0.rar BigHeadV4.0exe.rar BigHeadV4.1.rar BigHeadV4.2.rar BigHeadV5.0.rar downloads/BigHeadV2.2-windows.zip downloads/BigHeadV2.3-windows.zip downloads/BigHeadV2.4-windows.zip downloads/BigHeadV3.0-windows.zip downloads/BigHeadV3.1-windows.zip downloads/BigHeadV6.0-source.zip downloads/BigHeadV6.0-windows.zip downloads/BigHeadV6.1-source.zip downloads/BigHeadV6.1-windows.zip downloads/BigHeadV6.2-source.zip downloads/BigHeadV6.2-windows.zip downloads/BigHeadV6.3-source.zip downloads/BigHeadV6.3-windows.zip downloads/BigHeadV7.0-source.zip downloads/BigHeadV7.0-windows.zip downloads/BigHeadV7.1-source.zip downloads/BigHeadV7.1-windows.zip
+          test "$(git write-tree)" = d0a4be830dfbfbebf2a543641ae2d2b39a5de0c2
+          git -c user.name=PKUBaogu -c user.email=127721830+PKUBaogu@users.noreply.github.com commit -m 'Refresh the public sources and Windows builds for the full BigHead archive'
+          test "$(git rev-parse HEAD)" = c3b6c93dea4aa5e35689e85eeaff044a73bb9cfa
+          git push origin HEAD:refs/heads/codex/site-players
+      - name: Upload verified Windows releases to the unpublished tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          cd "$RUNNER_TEMP/assembly/restored/release"
+          for name in BigHeadV*-windows.zip; do
+            test -s "$name"
+            gh api repos/PKUBaogu/game.io/releases/502297866 > "$RUNNER_TEMP/release.json"
+            jq -e '.draft and .tag_name=="v7.3-r2"' "$RUNNER_TEMP/release.json"
+            if jq -e --arg n "$name" '.assets[]|select(.name==$n and .state=="uploaded")' "$RUNNER_TEMP/release.json" >/dev/null; then
+              hash=$(jq -r --arg n "$name" '.assets[]|select(.name==$n)|.digest' "$RUNNER_TEMP/release.json")
+            else
+              hash=$(gh api --method POST -H 'Content-Type: application/zip' "https://uploads.github.com/repos/PKUBaogu/game.io/releases/502297866/assets?name=$name" --input "$name" --jq '.digest')
+            fi
+            echo "$name $hash"
+            test "$hash" = "sha256:$(sha256sum "$name" | cut -d' ' -f1)"
+          done
+
