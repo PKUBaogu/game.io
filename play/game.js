@@ -9,26 +9,26 @@ window.G=(()=>{
    get(k,fallback){try{return JSON.parse(localStorage.getItem('bh80.'+k))??fallback}catch{return fallback}},
    set(k,obj){try{if(obj==null)localStorage.removeItem('bh80.'+k);else localStorage.setItem('bh80.'+k,JSON.stringify(obj));return true}catch{return false}}
  };
- const defaults={mode:'time',seconds:60,target:3,day:false,stadium:0,ball:0,keepers:true,goal:1,pitch:1,speed:1,sound:true,showPad:false};
+ const defaults={mode:'time',seconds:60,target:5,day:true,stadium:1,ball:0,keepers:true,layout:0,goal:1,goalLeft:1,goalRight:1,pitch:1,speed:1,sound:true,showPad:false,homeSide:0,homeAdvantage:false,twoLegs:false,swapSides:true,awayGoals:false,extraAwayGoals:false,obstacle:0,shirtNames:false,fps:120,goalWait:1,ready:3,stoppage:true,halftime:false,leavePause:false,itemRate:1,itemLimit:5,keepItems:false,items:null,goalReplay:false,goalPopup:true,endPopup:true,font:'BH',trail:true,trophy:0};
  const modes={time:'计时赛',race:'抢分赛',golden:'金球决胜',penalty:'点球大战',free:'自由赛'};
- const styles=['拦截','争顶','反击','高压','劲射','随机'],levels=['玩家','非常弱','弱','中等','强','非常强'];
+ const styles=['拦截','争顶','反击','强压','劲射','随机'],levels=['玩家','非常弱','弱','中等','强','非常强'];
  const init2=[['KeyA','KeyD','KeyW','Space'],['ArrowLeft','ArrowRight','ArrowUp','KeyP']];
- const init4=[init2[0],['KeyF','KeyH','KeyT','KeyG'],init2[1],['Numpad4','Numpad6','Numpad8','Numpad5']];
+ const init4=[['KeyA','KeyD','KeyW','KeyS'],['KeyG','KeyJ','KeyY','KeyH'],['KeyL','Quote','KeyP','Semicolon'],['Numpad4','Numpad6','Numpad8','Numpad5']];
  const bindings=storage.get('keys',{})||{};
  function getKeys(n){const d=n===4?init4:init2,b=bindings[n];return Array.isArray(b)&&b.length===d.length&&b.every(t=>Array.isArray(t)&&t.length===4&&t.every(a=>typeof a==='string'))?b:d}
  const keyName=k=>({ArrowLeft:'←',ArrowRight:'→',ArrowUp:'↑',ArrowDown:'↓',Space:'空格',Semicolon:';',Quote:"'",Period:'.',Comma:',',Slash:'/',BracketLeft:'[',BracketRight:']',Minus:'-',Equal:'=',Backquote:'\u0060',Backslash:'\\',ShiftLeft:'左⇧',ControlLeft:'左Ctrl',ControlRight:'右Ctrl'})[k]||k.replace(/^(Key|Digit)/,'').replace('Numpad','N');
  const keyHtml=arr=>arr.map(k=>`<kbd>${esc(keyName(k))}</kbd>`).join('');
  const opt=(value,choices)=>Object.entries(choices).map(([k,t])=>`<option value="${esc(k)}" ${String(k)===String(value)?'selected':''}>${esc(t)}</option>`).join('');
  const grid=(label,key,val,items)=>`<label><span>${esc(label)}</span><select data-option="${key}">${opt(val,items)}</select></label>`;
- const profiles={2:{players:[2,12],kits:[11,60],bots:[0,3],styles:[5,5]},4:{players:[13,2,18,12],kits:[11,11,60,60],bots:[0,4,3,4],styles:[5,5,5,5]}};
+ const profiles={2:{players:[2,12],kits:[11,60],bots:[0,0],styles:[5,5]},4:{players:[2,0,12,6],kits:[11,11,60,60],bots:[0,0,0,0],styles:[5,5,5,5]}};
  let count=storage.get('count',2)===4?4:2;
  let prefs={...defaults,...storage.get('settings',{})};
- if(!D.stadiums[prefs.stadium]||!D.balls[prefs.ball]||!modes[prefs.mode])prefs={...defaults};
+ if(![0,1,2,3,4].includes(prefs.stadium)||!D.balls[prefs.ball]||!modes[prefs.mode])prefs={...defaults};
  for(const n of [2,4]){
    const saved=storage.get('lineup'+n);
    if(saved&&['players','kits','bots','styles'].every((k,i)=>saved[k]?.length===n&&Array.isArray(saved[k])&&saved[k].every(id=>Number.isInteger(id)&&id>=0&&id<[D.players.length,D.kits.length,6,6][i])))profiles[n]=saved
  }
- const G={$, $$,D,A,icon,esc,storage,seed,copy,opt,grid,modes,levels,styles,keyName,keyHtml,modal,close,toast,keys,config,settings,pick,begin,endView,stop,updateHints,stats,playEvents,room:null,match:null};
+ const G={$, $$,lang:storage.get("lang","zh"),getKeys,bindings,defaults,init2,init4,setConfig,setCount,hero,controllers,fullscreen,guide,D,A,icon,esc,storage,seed,copy,opt,grid,modes,levels,styles,keyName,keyHtml,modal,close,toast,keys,config,settings,pick,begin,endView,stop,updateHints,stats,playEvents,room:null,match:null};
  function config(){return {...copy(prefs),...copy(profiles[count]),count,seed:seed()}}
  if(location.protocol==='file:')$('a.return').href='../index.html#v8.0';
  const dialog=$('#panel');let back=null,toastTimer,bind=null,toastEl=$('#message');
@@ -50,44 +50,18 @@ window.G=(()=>{
  dialog.oncancel=e=>{e.preventDefault();if(bind){bind.cancel();return}exitModal()};
  dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientY<r.top||e.clientX>r.right||e.clientY>r.bottom)exitModal()}});
  function persist(){storage.set('lineup'+count,profiles[count]);storage.set('settings',prefs);storage.set('count',count)}
- function hero(){
-   const c=config();persist();
-   $('.stadium').style.backgroundImage='url("'+A.stadium(c)+'")';$('#menu').classList.toggle('squad',count===4);
-   $('#theme').innerHTML=icon(c.day?'sun':'night');$('#soundBtn').innerHTML=icon(c.sound?'sound':'mute');
-   $('#soundBtn').setAttribute('aria-pressed',String(c.sound));
-   $('#setup').innerHTML=icon('options')+modes[c.mode]+(c.mode==='time'?' · '+c.seconds+' 秒':c.mode==='race'?' · '+c.target+' 球':'')+'<span>设置</span>';
-   $('#setup').setAttribute('aria-label','比赛设置，当前为'+modes[c.mode]);
-   $$('[data-count]').forEach(b=>{const active=+b.dataset.count===count;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active))});
-   const order=count===4?(c.keepers?[1,0,2,3]:[0,1,2,3]):[0,1];
-   for(const [s,id] of ['#blue','#orange'].entries()){
-     const side=$(id);
-     side.innerHTML=order.slice(s*count/2,(s+1)*count/2).map(i=>{
-       const p=D.players[c.players[i]],k=D.kits[c.kits[i]],b=c.bots[i];
-       const role=count===4&&c.keepers?i%2?'门将':'场员':'';
-       return `<div class="athlete" data-slot="${i}">
-        <button class="role" data-act="bot" aria-label="P${i+1} 更改玩家或电脑" title="更改玩家、电脑打法或强度"><b>P${i+1}</b>${b?'电脑': '玩家'}${role?' '+role:''}${icon('options')}</button>
-        <div class="character">
-        <button class="figure" data-act="players" aria-label="为 P${i+1} 选择人物"><canvas width="320" height="320"></canvas></button>
-        <button class="arrow" data-act="prev" aria-label="上一个球员">${icon('arrow')}</button>
-        <button class="arrow next" data-act="next" aria-label="下一个球员">${icon('arrow',true)}</button></div>
-        <button class="person" data-act="players" title="选择球员"><span>${esc(p.zh)}</span><small>${esc(p.name)}</small></button>
-        <button class="uniform" data-act="kits" title="更换球衣"><img alt="" src="${k.shirt}"><span>${esc(k.zh)}</span>${icon('arrow',true)}</button>
-       </div>`
-     }).join('');
-     for(const el of $$('.athlete',side))A.preview($('canvas',el),c,+el.dataset.slot);
-   }
-   const humans=c.bots.reduce((n,b)=>n+(!b),0),keys=getKeys(humans>2?4:2);let human=0;
-   $('#hotkeys').innerHTML=c.bots.map((b,i)=>!b?`<button class="${i<count/2?'blue':'orange'}" data-map><span class="tag">P${i+1}</span>${keyHtml(keys[human++])}</button>`:'').join('')||'<span>电脑对战 · 开始后可观赛</span>'
+ function setCount(n){count=n===4?4:2;hero()}
+ function setConfig(c){
+   if(c.count===2||c.count===4)count=c.count;
+   for(const k of ['players','kits','styles','bots'])if(Array.isArray(c[k])&&c[k].length===count)profiles[count][k]=c[k].slice();
+   for(const k of [...Object.keys(defaults),'homeFields'])if(c[k]!==undefined)prefs[k]=copy(c[k]);
+   hero()
  }
- $('#hotkeys').onclick=()=>keys();
- $('#menu').onclick=e=>{
-   const btn=e.target.closest('button[data-act]');if(!btn)return;
-   const action=btn.dataset.act,i=+btn.closest('.athlete').dataset.slot,profile=profiles[count];
-   if(action==='prev'||action==='next'){profile.players[i]=(profile.players[i]+(action==='next'?1:D.players.length-1))%D.players.length;hero()}
-   if(action==='players'||action==='kits')pick(action,profile[action][i],v=>{profile[action][i]=v;hero()});
-   if(action==='bot')controllers(i);
- };
- for(const el of $$('[data-count]'))el.onclick=()=>{count=+el.dataset.count;hero()};
+ function hero(){
+   persist();$('#soundBtn').innerHTML=icon(prefs.sound?'sound':'mute');
+   $('#soundBtn').setAttribute('aria-pressed',String(prefs.sound));
+   if(G.menu)G.menu(config())
+ }
  $('#random').onclick=()=>{
    const p=profiles[count];const pool=D.players.map(v=>v.id);
    for(let i=0;i<count;i++){p.players[i]=pool.splice(seed()%pool.length,1)[0];p.kits[i]=i%2&&count===4?p.kits[i-1]:seed()%D.kits.length}
@@ -121,13 +95,13 @@ window.G=(()=>{
    const c=custom||config(),sizes={'.8':'小','1':'标准','1.25':'大'};
    const size={0.8:'小',1:'标准',1.25:'大'};
    const root=modal('比赛设置',`<div class="cols">
-    ${grid('赛制','mode',c.mode,modes)}${grid('比赛时长','seconds',c.seconds,Object.fromEntries([15,30,60,90,120,180,300,600].map(s=>[s,s+' 秒'])))}
-    ${grid('抢分目标','target',c.target,{1:'1 球',3:'3 球',5:'5 球',10:'10 球'})}
-    ${grid('球场','stadium',c.stadium,['城市球场','海湾球场','雪山球场'])}
+    ${grid('赛制','mode',c.mode,modes)}${grid('比赛时长','seconds',c.seconds,Object.fromEntries([3,6,15,30,60,90,120,180,300,600].map(s=>[s,s+' 秒'])))}
+    ${grid('抢分目标','target',c.target,Object.fromEntries([1,2,3,5,7,9,10,11,15,21,25,30,40,50,99].map(k=>[k,k+' 球'])))}
+    ${grid('球场','stadium',c.stadium,['城市球场','海湾球场','雪山球场','经典球场'])}
     ${grid('光线','day',Number(c.day),['夜晚','白天'])}
     ${grid('足球','ball',c.ball,['标准球','高弹球','低弹球'])}
-    ${grid('场地大小','pitch',c.pitch,size)}${grid('球门大小','goal',c.goal,size)}
-    ${grid('比赛速度','speed',c.speed,{'0.75':'0.75 ×','1':'1 ×','1.25':'1.25 ×','1.5':'1.5 ×'})}
+    ${grid('场地大小','pitch',c.pitch,size)}${grid('左侧球门','goalLeft',c.goalLeft,size)}${grid('右侧球门','goalRight',c.goalRight,size)}
+    ${grid('比赛速度','speed',c.speed,Object.fromEntries(Array.from(new Set([.5,.75,1,1.25,1.5,1.75,2,c.speed])).map(k=>[k,k+' ×'])))}
     ${c.count===4?grid('专职门将','keepers',Number(c.keepers),['关闭','开启']):''}
     ${!custom?grid('触屏控制','showPad',+c.showPad,['自动','总是显示']):''}
    </div><p class="sub" id="tip"></p>
@@ -174,9 +148,9 @@ window.G=(()=>{
  }
  function guide(){
    modal('玩法说明',`<div class="guide"><h3>和电脑踢，或一起用同一台设备</h3>
-    <p>点球员上方的「玩家」或「电脑」调整操作方式和难度。点头像换人，点下方球衣换装。选择团队赛，四个位置都能由真人或电脑控制。</p>
+    <p>点左上角的「2人游戏 / 4人游戏」切换人数。用球员上方的箭头选择玩家或电脑打法。点头像选人、点球衣换装，在「单场比赛」里选择赛制和球场。</p>
     <h3>移动、起跳、射门</h3>
-    <p>第一位玩家 ${keyHtml(getKeys(2)[0])}，第二位 ${keyHtml(getKeys(2)[1])}。四个按键依次是左移、右移、跳跃、射门。Esc 暂停，Enter 开赛或继续。手机可横屏操作，触屏只控制第一位真人。</p>
+    <p>第一位玩家 ${keyHtml(getKeys(2)[0])}，第二位 ${keyHtml(getKeys(2)[1])}。四个按键依次是左移、右移、跳跃、射门。Esc 暂停，Enter 进入赛前设置或继续。手机可横屏操作，触屏只控制第一位真人。</p>
     <h3>邀请朋友</h3><p>两边都打开网页。房主选「在线对战」创建房间，把邀请链接或六位房间号发给朋友。访客加入并准备后由房主开赛。网页房间与 Windows、Mac 下载版分开。</p>
     <h3>锦标赛</h3><p>世界杯、欧冠及自定义赛事的进度只存在当前浏览器。清理站点数据会清除进度。<a href="../v8.0.html" target="_blank" rel="noopener">查看桌面版说明</a></p></div>
     <button class="cta mint" id="openKeys">${icon('keyboard')}更换键位</button>`);
@@ -186,14 +160,26 @@ window.G=(()=>{
  function release(){held.clear();touches.clear();$$('[data-touch]').forEach(b=>b.classList.remove('active'))}
  function updateHints(m){
     const c=m.c,humans=c.bots.filter(b=>!b).length;
-    const set=getKeys(!m.online&&humans>2?4:2);
+    const fixed=c.count===4&&c.keepers&&c.layout!==4;
+    const four=!m.online&&c.count===4&&(c.layout===4||(!fixed&&humans>2));
+    const set=getKeys(four?4:2), pair=getKeys(2);
     let index=0;
-    m.controls=c.bots.map((b,i)=>m.online?(i===m.slot?set[0]:null):b?null:set[index++]);
+    m.controls=c.bots.map((b,i)=>{
+       if(m.online)return i===m.slot?pair[0]:null;
+       if(b)return null;
+       const slot=c.keyOrder?.[i]??i;
+       if(fixed){
+         const spot=c.swapped?(i+2)%4:i;
+         return spot%2?(spot===1?['KeyF','KeyH','KeyT','KeyG']:getKeys(4)[3]):pair[spot>>1]
+       }
+       return set[four?slot:c.keyOrder?.[i]??index++]||set[0]
+    });
     m.hints=c.bots.map((b,i)=>b?'电脑 · '+(c.count===4&&c.keepers&&i%2?'守门':styles[c.styles[i]]) :m.controls[i]?m.controls[i].map(keyName).join('   '):'联机玩家');
     m.names=c.labels?c.labels.slice():[0,1].map(side=>{
        const idx=side*c.count/2;
-       if(c.count===2)return D.players[c.players[idx]].zh;
-       return c.kits[idx]===c.kits[idx+1]?D.kits[c.kits[idx]].zh:side?'橙队':'蓝队'
+       if(c.count===2&&c.shirtNames)return D.kits[c.kits[idx]].zh;
+         if(c.count===2)return D.players[c.players[idx]].zh;
+       return (c.swapped?!side:side)?'橙队':'蓝队'
     });
     $('#pad').hidden=(!prefs.showPad&&!matchMedia('(pointer:coarse)').matches&&!navigator.maxTouchPoints)||!m.controls.some(Boolean);
  }
@@ -222,6 +208,7 @@ window.G=(()=>{
    }
    if(e.ctrlKey||e.metaKey||e.altKey)return;
    if(!m){
+      if($('#pregame')||$('#optionsPanel')||$('#closet')||$('#fastPick'))return;
       if(e.code==='Enter'&&!e.repeat&&!e.target.closest('a,button,input,select')){e.preventDefault();$('#start').click()}
       return
    }
@@ -237,13 +224,14 @@ window.G=(()=>{
    }
  }
  window.addEventListener('blur',()=>{release();inputChanged()});
+ $('.pitch').addEventListener('mouseleave',()=>{const m=G.match;if(m&&!m.online&&m.c.leavePause&&!m.paused&&!m.ended&&!m.echo)pause()});
  document.addEventListener('visibilitychange',()=>{
    const m=G.match;if(!m)return;
    release();inputChanged();if(document.hidden&&!m.online&&!m.echo&&!m.ended&&!m.paused)pause();
    m.prev=performance.now()
  });
  function begin(cfg,opt={}){
-   stop();A.sound(prefs.sound);const c=copy(cfg),network=opt.network;
+   stop();G.hideFast?.();A.sound(prefs.sound);const c=copy(cfg),network=opt.network;
    const m=G.match={c,opt,online:!!network,network,guest:!!network?.guest,slot:network?.slot??0,engine:network?.guest?null:new BHEngine(c),
      title:opt.title||'',log:[],pending:c.bots.map(()=>0),prev:performance.now(),lastEvent:0,frames:[],clip:[],nextSample:0,paused:false,ended:false,loaded:false};
    updateHints(m);$('#menu').hidden=true;$('#field').hidden=false;
@@ -257,7 +245,7 @@ window.G=(()=>{
    return m
  }
  function stop(){
-    release();close();G.match=null;
+    release();close();G.match=null;requestAnimationFrame(()=>{if(!G.match)G.refit?.()});
     $('#menu').hidden=false;$('#field').hidden=true;$('#pad').hidden=true;$('#ping').hidden=true;
     document.body.classList.remove('playing')
  }
@@ -271,7 +259,7 @@ window.G=(()=>{
      if(ev.id<=m.lastEvent)continue;m.lastEvent=ev.id;
      if(ev.type==='goal'||ev.type==='miss'){
        m.log.push({...ev,score:m.s.score.slice()});
-       if(ev.type==='goal')m.clip=[...m.frames,m.s]
+       if(ev.type==='goal'){m.clip=[...m.frames,m.s];if(!m.online&&m.c.goalReplay)m.autoReplay=true}
      }
      A.effect(ev)
    }
@@ -307,6 +295,7 @@ window.G=(()=>{
  };
  function frame(now){
     const m=G.match;if(!m)return;
+    if(!m.online&&m.c.fps&&now-m.prev<1000/m.c.fps-.4)return;
     const dt=Math.min(.15,Math.max(0,(now-m.prev)/1000));m.prev=now;
     if(m.echo){const frame=m.clip[Math.floor((now-m.echo)/43)];if(frame)A.draw(frame,m,true);else stopReplay(m);return}
     if(m.ended||!m.loaded)return;
@@ -314,34 +303,46 @@ window.G=(()=>{
       const r=G.room?.stats?.();$('#ping').textContent=G.room?.transport==='local'?'同浏览器':(r?.rtt==null?'联机':r.rtt+' ms');m.nextPing=now+700;
     }
     if(m.paused)return;
+    if(m.autoAt){
+       const frame=m.clip[Math.floor((now-m.autoAt)/39)];
+       if(frame){A.draw(frame,m,true);return}
+       m.autoAt=0;$('#pauseBtn').hidden=false;A.draw(m.s,m)
+    }
     if(m.guest){m.network.input(masks(m)[m.slot],false);if(m.s)drawGuest(m,now);return}
     const input=masks(m).map((v,i)=>v|m.pending[i]);m.pending.fill(0);
     m.engine.step(dt,input);m.s=m.engine.snapshot();
     remember(m,m.s,now);playEvents(m,m.engine.events);
     if(m.online)m.network.broadcast(m,false);
     if(!document.hidden)A.draw(m.s,m);
-    if(m.s.phase==='end')finish(m)
+    if(m.s.phase==='end')finish(m);
+    else if(!m.online&&m.autoReplay&&m.clip.length&&m.s.phase==='play'){
+       m.autoReplay=false;m.autoAt=now;release();$('#pauseBtn').hidden=true
+    }else if(!m.online&&m.c.halftime&&!m.half&&m.c.mode==='time'&&m.s.phase==='play'&&m.s.elapsed>=m.c.seconds/2){
+       m.half=true;m.restartHalf=true;pause();$('#panelTitle').textContent='中场休息'
+    }
  }
  function loop(now){requestAnimationFrame(loop);frame(now)}
  requestAnimationFrame(loop);
  setInterval(()=>{if(G.match?.online&&document.hidden)frame(performance.now())},40);
  function resume(){
    const m=G.match;if(!m||m.guest)return;
+   if(m.restartHalf){m.restartHalf=false;m.engine.secondHalf();m.s=m.engine.snapshot()}
    close();release();m.paused=false;m.prev=performance.now();
    if(m.online)m.network.broadcast(m,true)
  }
  function pause(){
    const m=G.match;if(!m||m.ended)return;
+   if(m.autoAt){m.autoAt=0;$('#pauseBtn').hidden=false;return}
    if(m.guest){askQuit();return}
    release();m.paused=true;if(m.online)m.network.broadcast(m,true);
    const el=modal('比赛暂停',`<div class="scoreline"><span class="blue">${esc(m.names[0])}</span><strong>${m.s.score.join(' : ')}</strong><span class="orange">${esc(m.names[1])}</span></div>
-   <p class="sub">${m.controls.map((r,i)=>r?`P${i+1}　${keyHtml(r)}　`:'').join('')}</p>
+   <p class="sub">${m.controls.map((r,i)=>r?`<span>P${i+1}　${keyHtml(r)}</span> `:'').join('')}</p>
    <button class="cta gold" id="continue">${icon('play')}继续比赛</button>
    <div class="cols"><button class="soft" id="adjust">更换键位</button><button class="soft" id="muteIt">${prefs.sound?'关闭':'开启'}音效</button>
    <button class="soft" id="touchIt">${$('#pad').hidden?'显示':'隐藏'}触屏键</button>
    <button class="soft" id="screen">切换全屏</button></div>
    ${m.c.mode==='free'?'<button class="cta mint" id="settle">结束并查看赛果</button>':''}
-   <button class="soft danger" id="exit">${m.online?'全员返回房间':m.opt.onDone?'返回赛事中心':'返回选人'}</button>`,resume);
+   <button class="soft danger" id="exit">${m.online?'全员返回房间':m.opt.onDone?esc(m.opt.exitText||'返回赛事中心'):'返回主菜单'}</button>`,resume);
    $('#continue').onclick=resume;$('#exit').onclick=depart;$('#adjust').onclick=()=>keys(pause);
    $('#muteIt').onclick=()=>{flipSound();pause()};
    $('#touchIt').onclick=()=>{$('#pad').hidden=!$('#pad').hidden;resume()};
@@ -375,13 +376,13 @@ window.G=(()=>{
       return `<tr><td>${A.time(e.t)}</td><td>${esc(m.c.labels?D.kits[m.c.kits[e.side*m.c.count/2]].nick:D.players[idx].nick)}</td><td>${e.type==='goal'?'进球':'罚失'}</td><td>${e.score.join(' : ')}</td></tr>`
    }).join('');
    return `<div class="scoreline"><span class="blue">${esc(m.names[0])}</span><strong>${s.score.join(' : ')}</strong><span class="orange">${esc(m.names[1])}</span></div>
-   <div class="statbox">${rows}</div>${timeline?`<details><summary>比赛事件 · ${m.log.length}</summary><div class="scroll"><table>${timeline}</table></div></details>`:''}`
+   <details class="pg-stats"><summary>比赛统计</summary><div class="statbox">${rows}</div></details>${timeline?`<details><summary>比赛事件 · ${m.log.length}</summary><div class="scroll"><table>${timeline}</table></div></details>`:''}`
  }
  function stopReplay(m){m.echo=0;A.draw(m.s,m);$('#pauseBtn').hidden=m.guest;endView(m)}
  function endView(m){
    if(G.match!==m)return;
    const w=m.s.winner,tie=w<0;
-   const main=m.opt.onDone?'继续赛事':m.online?(m.guest?'等待房主':'再来一局'):'再来一局';
+   const main=m.opt.onDone?esc(m.opt.doneText||'继续赛事'):m.online?(m.guest?'等待房主':'再来一局'):'再来一局';
    const exit=m.online?m.guest?'退出房间':'全员返回房间':m.opt.onDone?'进入下一场':'返回选人';
    const next=()=>{
      if(m.opt.onDone){stop();m.opt.onDone(m);return}
@@ -394,6 +395,7 @@ window.G=(()=>{
      </div>
      ${tie&&!m.online&&!m.opt.onDone?'<div class="cols"><button class="soft" id="extra">加时 30 秒</button><button class="soft" id="pk">点球决胜</button></div>':''}
      ${!m.guest?`<button id="again" class="cta gold">${icon(m.opt.onDone?'arrow':'repeat',!!m.opt.onDone)}${main}</button>`:'<p class="sub">等待房主选择再战或返回房间。</p>'}`,next);
+   G.portraits?.(m);dialog.classList.toggle('endBanner',m.c.endPopup===false);
    if($('#out'))$('#out').onclick=next;
    if($('#again'))$('#again').onclick=()=>{if(m.opt.onDone)next();else if(m.online)m.network.start();else begin({...m.c,seed:seed()})};
    if($('#extra'))$('#extra').onclick=()=>{const f=begin({...m.c,mode:'time',seconds:30,seed:seed()},{title:'加时赛'});f.engine.score=m.s.score.slice()};
@@ -409,8 +411,8 @@ window.G=(()=>{
  }
  function flipSound(){prefs.sound=!prefs.sound;A.sound(prefs.sound);hero()}
  $('#soundBtn').onclick=flipSound;$('#theme').onclick=()=>{prefs.day=!prefs.day;hero()};$('#fullBtn').onclick=fullscreen;
- $('#keys').onclick=()=>keys();$('#guide').onclick=guide;$('#setup').onclick=()=>settings();
- $('#start').onclick=()=>begin(config());$('#tournament').onclick=()=>G.cupMenu();
+ $('#keys').onclick=()=>keys();$('#guide').onclick=guide;$('#setup').onclick=()=>G.options();
+ $('#start').onclick=()=>G.single();$('#tournament').onclick=()=>G.cupMenu();
  $('#online').onclick=()=>G.connect();$('#pauseBtn').onclick=pause;$('#leave').onclick=askQuit;
  hero();
  return G

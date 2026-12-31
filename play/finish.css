@@ -1,0 +1,150 @@
+/* Match-only overlays. No effect on the tournament, key editor, rooms or menu dialogs. */
+body.playing dialog#panel:has(#again,#out,#continue){
+ --field-ink:#0b1e36;--field-mint:#62eebd;--field-gold:#fff600;--field-rim:#7699af;
+ --award:var(--field-mint);--field-bg:#0b1e36fa;
+ width:min(564px,94vw);max-height:94dvh;padding:0;
+ border:none;background:transparent;box-shadow:none;color:#f8fbff;
+ overflow:auto;scrollbar-width:thin;overscroll-behavior:contain
+}
+body.playing #panel:has(#again,#out,#continue)::backdrop{background:#030c201e;backdrop-filter:none}
+body.playing #panel:has(#again,#out,#continue) .bar{
+ background:none;border:none;position:relative;display:flex;inset:auto;padding:0;gap:6px;width:100%;
+ color:var(--field-gold)
+}
+body.playing #panel:has(#again,#out,#continue) .bar button{
+ background:var(--field-ink);border:1.5px solid var(--field-rim);border-radius:11px;
+ min-width:34px;height:36px;font-size:17px;pointer-events:auto;color:white
+}
+body.playing #panel:has(#again,#out,#continue) .bar button:hover{color:var(--field-gold);border-color:currentColor}
+body.playing #panel:has(#again,#out,#continue) #content{padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px clamp(8px,3vw,25px)}
+body.playing #panel:has(#again,#out,#continue) #content>*{margin:0}
+body.playing #panel:has(#again,#out,#continue) #content>.cols{display:contents}
+body.playing #panel:has(#again,#out,#continue) #content :is(button,summary){
+ display:flex;justify-content:center;align-items:center;
+ background:var(--field-mint);color:var(--field-ink);font:800 clamp(16px,3.6vw,24px)/1.1 var(--font);
+ text-shadow:none;min-height:clamp(43px,7dvh,54px);box-shadow:none;
+ border:none;border-radius:14px;text-align:center;cursor:pointer;padding:7px 10px;letter-spacing:.04em
+}
+body.playing #panel:has(#again,#out,#continue) #content :is(button,summary):hover{box-shadow:inset 0 0 0 3px #f8fbff}
+body.playing #panel:has(#again,#out,#continue) #content :is(#again,#extra,#continue){background:var(--field-gold)}
+body.playing #panel:has(#again,#out,#continue) #content :is(#again,#continue) svg{display:none}
+body.playing #panel:has(#again,#out,#continue) #content :is(#echo,#out,#exit,#settle,details:not(.pg-stats) summary){
+ border:1.5px solid var(--field-rim);background:var(--field-bg);color:#f8fbff;
+ font-size:clamp(14px,3.2vw,18px);border-radius:11px;letter-spacing:.02em;min-height:39px
+}
+body.playing #panel:has(#again,#out,#continue) #content .scoreline{
+ grid-column:1/-1;order:-6;width:100%;padding:12px;gap:8px;align-self:center;
+ grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)
+}
+body.playing #panel:has(#again,#out,#continue) .scoreline strong{
+ font:900 clamp(28px,7.8vw,46px)/1 var(--font);letter-spacing:.04em;color:var(--award);white-space:nowrap
+}
+body.playing #panel:has(#again,#out,#continue) .scoreline>span{
+ font:800 clamp(12px,3.7vw,18px)/1.25 var(--font);text-overflow:ellipsis;white-space:nowrap;overflow:hidden
+}
+/* End of match. The two team medallions frame the original result and heading. */
+body.playing #panel:has(#again,#out){--card-h:clamp(123px,30vw,164px);--heads:clamp(57px,18vw,106px);--card-width:min(86.5%,490px)}
+body.playing #panel:has(#again,#out):has(.scoreline[data-winner="0"]){--award:#59c2ff;--field-bg:#143552fa}
+body.playing #panel:has(#again,#out):has(.scoreline[data-winner="1"]){--award:#ff9b49;--field-bg:#372e32fa}
+body.playing #panel:has(#again,#out) .bar{
+ position:absolute;inset:0 0 auto;pointer-events:none;z-index:2;align-items:flex-start
+}
+body.playing #panel:has(#again,#out) #panelTitle{
+ position:absolute;top:calc(var(--card-h)*.67);left:50%;transform:translateX(-50%);
+ width:46%;color:#f7fbff;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;
+ font-size:clamp(13px,3.5vw,20px);line-height:1.65
+}
+body.playing #panel:has(#again,#out) #content>.scoreline{
+ background:var(--field-bg);height:var(--card-h);width:var(--card-width);
+ border:2px solid var(--award);border-radius:20px;margin:0 auto 3px;
+ grid-template-columns:minmax(0,1fr) 42% minmax(0,1fr);padding:5px;
+ box-shadow:0 5px #07182999;gap:0
+}
+body.playing #panel:has(#again,#out) .scoreline strong{position:relative;font-size:clamp(25px,7.1vw,46px)}
+body.playing #panel:has(#again,#out) .scoreline strong.pg-wide-score{font-size:clamp(20px,6.1vw,39px)}
+body.playing #panel:has(#again,#out) .scoreline .pg-whistle{
+ position:absolute;bottom:calc(100% + 8px);display:block;left:0;width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+ color:#ffcf32;font:800 clamp(14px,3.6vw,21px)/1.15 var(--font);letter-spacing:.045em
+}
+.pg-faces{display:flex;align-items:center;justify-content:center;width:var(--heads);height:var(--heads);margin:3px auto -3px;
+ border-radius:50%;background:color-mix(in srgb,var(--team) 21%,#0b1e36);border:1.5px solid var(--team)}
+.pg-faces img{height:76%;width:76%;object-fit:contain}
+.pg-faces img:not(:only-child){width:42%;height:57%}
+.pg-faces img:first-child:not(:only-child){margin-bottom:19%;margin-right:-6%}
+.pg-faces img+img{margin-top:18%}
+.scoreline[data-winner="0"] .blue .pg-faces,.scoreline[data-winner="1"] .orange .pg-faces{border-width:4px}
+body.playing #panel:has(#again,#out) #content #again{order:-5}
+body.playing #panel:has(#again,#out) #content .pg-stats{order:-4}
+body.playing #panel:has(#again,#out) #content #extra{order:-3}
+body.playing #panel:has(#again,#out) #content #pk{order:-2}
+body.playing #panel:has(#again,#out) #content #out{order:2}
+body.playing #panel:has(#again,#out) #content .sub{order:3;background:var(--field-bg);padding:7px;border-radius:10px;text-align:center}
+body.playing #panel:has(#again,#out) #content :is(.statbox,details[open],.sub){grid-column:1/-1}
+body.playing #panel:has(#again,#out) #content .statbox{margin:0;background:var(--field-bg);padding:8px 15px;border-radius:14px}
+body.playing #panel:has(#again,#out) #content details[open]{background:var(--field-ink);border-radius:15px}
+body.playing #panel:has(#again,#out) #content details .scroll{max-height:26dvh}
+body.playing #panel:has(#again,#out) #content details[open] summary::after{content:"−";padding-left:1em}
+body.playing #panel:has(#again,#out) #content summary::-webkit-details-marker{display:none}
+body.playing #panel:has(.pg-stats[open]) #content #again,
+body.playing #panel:has(#again,#out) #content:not(:has(#echo,details:not(.pg-stats))) #out,
+body.playing #panel:has(#again,#out) #content:has(#echo):has(details:not(.pg-stats)) #out,
+body.playing #panel:has(#again,#out) #content:has(details:not(.pg-stats)[open]) #out,
+body.playing #panel:has(#again):not(:has(#out,#echo)) #content details:not(.pg-stats){grid-column:1/-1}
+body.playing #panel:has(#again,#out) #content .stat{grid-template-columns:minmax(0,1fr) 80px minmax(0,1fr);font-family:var(--font)}
+/* Compact end banner, selected by the desktop-style settings screen. */
+body.playing dialog#panel.endBanner:has(#again,#out){width:min(780px,96vw);--card-width:100%;--card-h:90px;--heads:54px}
+body.playing #panel.endBanner:has(#again,#out) #content>.scoreline{padding-inline:40px;grid-template-columns:minmax(0,1fr) 29% minmax(0,1fr);height:var(--card-h);border-radius:12px}
+body.playing #panel.endBanner:has(#again,#out) .bar button{margin:6px}
+body.playing #panel.endBanner:has(#again,#out) .scoreline strong{font-size:32px}
+body.playing #panel.endBanner:has(#again,#out) .scoreline .pg-whistle{display:none}
+body.playing #panel.endBanner:has(#again,#out) .scoreline>span{display:flex;align-items:center;justify-content:center;gap:9px;font-size:16px}
+body.playing #panel.endBanner:has(#again,#out) .scoreline .orange{flex-direction:row-reverse}
+body.playing #panel.endBanner:has(#again,#out) .scoreline .pg-faces{flex:none;margin:0}
+body.playing #panel.endBanner:has(#again,#out) #panelTitle{font-size:15px;line-height:1.35;width:35%}
+body.playing #panel.endBanner:has(#again,#out) #content :is(button,summary){min-height:39px;font-size:18px}
+/* Pause: preserve all input, screen, audio and exit controls. */
+body.playing dialog#panel:has(#continue){
+ width:min(500px,94vw);border:2px solid var(--field-mint);background:var(--field-bg);
+ border-radius:20px;box-shadow:0 5px #06112399;padding:14px 18px 17px
+}
+body.playing #panel:has(#continue) .bar h2{color:var(--field-gold);font-size:26px}
+body.playing #panel:has(#continue) #content{gap:9px 12px;margin-top:7px}
+body.playing #panel:has(#continue) #content>.scoreline{border-radius:12px;background:#163450;padding:10px 5px}
+body.playing #panel:has(#continue) #content .sub{grid-column:1/-1;font-size:14px;line-height:2.15;word-break:keep-all;text-wrap:balance;text-align:center;color:#baedff}
+body.playing #panel:has(#continue) #content .sub span{display:inline-block;white-space:nowrap;margin-inline:5px}
+body.playing #panel:has(#continue) #content .sub:empty{display:none}
+body.playing #panel:has(#continue) #content :is(#continue,#exit,#settle){grid-column:1/-1}
+body.playing #panel:has(#continue) #content :is(#exit,#settle){min-height:39px}
+body.playing #panel:has(#continue) #content #exit{color:#ffb298}
+body.playing #panel:has(#continue) #content .soft{font-size:clamp(15px,3vw,18px);min-height:42px}
+body.playing #panel:has(#continue) #content #settle{color:var(--field-mint)}
+@media(max-width:540px){
+ body.playing #panel:has(#again,#out){--card-width:100%}
+ body.playing #panel:has(#again,#out) .bar button{min-width:27px;height:26px;width:27px;font-size:14px;margin:5px;background:transparent;border:none}
+ body.playing #panel:has(#again,#out) .scoreline>span{padding-top:10px}
+ body.playing dialog#panel.endBanner:has(#again,#out){--card-h:76px;--heads:37px}
+ body.playing #panel.endBanner:has(#again,#out) .scoreline>span{font-size:13px;padding:0;display:block}
+ body.playing #panel.endBanner:has(#again,#out) #content>.scoreline{padding-inline:24px;grid-template-columns:minmax(0,1fr) 42% minmax(0,1fr)}
+ body.playing #panel.endBanner:has(#again,#out) .scoreline strong{font-size:23px}
+ body.playing #panel.endBanner:has(#again,#out) .scoreline strong.pg-wide-score{font-size:18px}
+ body.playing #panel.endBanner:has(#again,#out) .scoreline .pg-faces{margin:0 auto 4px}
+ body.playing #panel.endBanner:has(#again,#out) #panelTitle{font-size:12px;width:34%}
+ body.playing #panel.endBanner:has(#again,#out) #content :is(button,summary){font-size:15px}
+ body.playing dialog#panel:has(#continue){padding:11px}
+ body.playing #panel:has(#continue) .bar h2{font-size:21px}
+}
+@media(max-height:500px) and (orientation:landscape){
+ body.playing dialog#panel:has(#again,#out,#continue){max-height:96dvh}
+ body.playing dialog#panel:not(.endBanner):has(#again,#out){--card-h:104px;--heads:67px}
+ body.playing #panel:has(#again,#out) .scoreline strong{font-size:32px}
+ body.playing #panel:has(#again,#out) .scoreline .pg-whistle{font-size:16px;bottom:calc(100% + 4px)}
+ body.playing #panel:has(#again,#out) #panelTitle{font-size:16px}
+ body.playing #panel:has(#again,#out) #content :is(button,summary){min-height:38px;font-size:18px}
+ body.playing dialog#panel:has(#continue){padding:8px 12px}
+ body.playing #panel:has(#continue) #content{gap:6px 9px}
+ body.playing #panel:has(#continue) #content>.scoreline{padding:3px}
+ body.playing #panel:has(#continue) .scoreline strong{font-size:27px}
+ body.playing #panel:has(#continue) #content .sub{font-size:12px;line-height:1.6}
+ body.playing #panel:has(#continue) #content :is(#continue,.soft,#exit,#settle){font-size:16px;min-height:33px;padding:6px 9px}
+}
+

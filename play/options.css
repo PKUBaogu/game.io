@@ -1,0 +1,75 @@
+#optionsPanel{position:fixed;inset:0;z-index:9;background:#061322;display:grid;place-items:center;overflow:hidden;font:800 18px/1.2 var(--classic);text-align:center}
+#oboard{width:1050px;height:750px;position:absolute;transform:scale(var(--k));background-size:cover;background-position:center;padding:16px 104px 38px;color:var(--white);display:flex;flex-direction:column;gap:12px}
+#oboard button{height:32px;line-height:1;border-radius:11px;font-size:18px;white-space:nowrap;background:var(--mint);color:var(--ink);padding:0 15px;min-width:76px}
+#oboard button:hover{filter:brightness(1.16);box-shadow:0 0 0 2px var(--yellow)}
+#oboard .obar{display:grid;grid-template-columns:208px 1fr 216px;align-items:center;margin-bottom:4px}
+#oboard .obar button{height:44px;font-size:20px;border-radius:16px}
+#oboard h2{color:var(--yellow);font-size:34px;letter-spacing:.12em;text-shadow:0 2px 2px #081c35}
+#oboard h3{color:var(--mint);font-size:20px;letter-spacing:.12em;line-height:1.3}
+#oboard .oset{background:var(--ink);border-radius:17px;border:2px solid var(--mint);padding:10px 18px}
+#oboard .okeysBox{height:246px;display:grid;grid-template-columns:543px 1fr;align-items:center;gap:13px}
+#oboard .okeys{border-right:1px solid var(--rim);padding-right:13px;display:grid;gap:9px}
+.okgrid{display:grid;align-items:center;grid-template-columns:120px repeat(4,1fr);gap:7px 10px}
+#oboard .okgrid button{background:#1b3854;border:2px solid var(--rim);color:var(--white);font-size:21px;padding:0;min-width:0}
+#oboard .okgrid button.pending{border-color:var(--yellow);color:var(--yellow)}
+.okgrid span,#oboard small{color:#bdf2ff}
+.okgrid strong,.okeys p{color:var(--mint)}
+.okgrid b{color:var(--ink);border-radius:10px;line-height:32px}
+.okBlue{background:var(--blue)}.okOrange{background:var(--orange)}
+.okeys p,#oboard small{font-size:15px}
+#oboard .okright{display:grid;gap:7px}
+#oboard .okright .ocontrol:has(.opair){flex-direction:column;gap:6px}
+#oboard .ice{background:#bdf2ff}
+#oboard button[aria-pressed=false]{background:var(--rim);color:var(--ink)}
+#oboard .ocontrol{display:flex;align-items:center;justify-content:space-between;gap:7px}
+#oboard .opair{display:flex;gap:7px}
+#oboard .opair button{padding:0 10px;min-width:95px}
+#oboard .opair button[aria-pressed=false],#oboard .ofont button[aria-pressed=false]{background:var(--ink);color:var(--white);border:2px solid var(--rim)}
+#oboard .olegs{height:99px;padding:5px 27px}
+#oboard .olegsgrid{display:grid;grid-template-columns:1fr 1fr;gap:4px 110px;align-items:center}
+#oboard .olegsgrid button{height:24px;min-width:100px;font-size:16px}
+.otwin{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+#oboard .otwin .oset{height:173px;display:flex;flex-direction:column;justify-content:space-between;gap:7px;padding:8px 20px 12px}
+#oboard .odisplay button{width:103px;height:26px;font-size:16px}
+#oboard .oitems .ocontrol{font-size:16px}
+#oboard .oitems .ocontrol:last-child button{height:25px;font-size:16px}
+#oboard .oslider{width:210px;display:grid;gap:3px;color:var(--white)}
+#oboard .oslider input{padding:0;margin:0;background:none;accent-color:var(--mint);height:12px;cursor:pointer;touch-action:none}
+#oboard .oapply{margin-top:auto}
+#oboard .oapply button{background:var(--yellow);height:59px;font-size:30px;min-width:260px;border-radius:17px}
+#oboard .oadvanced .oset{height:305px;padding:15px 22px}
+#oboard .oadvanced input{width:107px;color:var(--white);border:2px solid var(--rim);padding:3px 6px 3px 12px;text-align:center;background:#173652;font-size:18px}
+#oboard .ofont{height:222px;display:grid;align-items:center}
+#oboard .ofont>div{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+#oboard .ofont button{height:99px;line-height:1.6;font:700 22px/1.55 BH,sans-serif}
+#oboard .ofont button+button{font-family:ZQ,BH,sans-serif}
+#oboard .opicks{height:547px;padding:13px 19px}
+.opickgrid{margin:12px 0;display:grid;grid-template-columns:repeat(6,1fr);gap:7px}
+#oboard .opickgrid button{display:flex;flex-direction:column;gap:2px;padding:0;font-size:15px;background:#1a3852;color:var(--white);height:104px;border:2px solid var(--mint)}
+#oboard .opickgrid img{height:73px}
+#oboard .opickgrid button[aria-pressed=false]{opacity:.53;filter:grayscale(1);border-color:#617391}
+#ping{top:13%;left:auto;right:1.6%;transform:none}
+@media(max-width:749px) and (orientation:portrait){
+ #optionsPanel{overflow:auto;display:block}
+ #oboard{position:relative;width:100%;min-height:100dvh;height:auto;transform:none;padding:10px 7px 16px;gap:7px;background-attachment:fixed;font-size:14px}
+ #oboard .obar{grid-template-columns:1fr 1.15fr 1fr;gap:7px;margin:0}
+ #oboard h2{font-size:20px}#oboard h3{font-size:16px}
+ #oboard .obar button,#oboard button,#oboard .odisplay button,#oboard .okgrid button{font-size:13px;padding:2px 5px;min-width:0;height:33px}
+ #oboard .okeysBox,#oboard .olegs,#oboard .oadvanced .oset,#oboard .ofont,#oboard .opicks,#oboard .otwin .oset{height:auto;grid-template-columns:1fr;gap:8px;padding:9px}
+ #oboard .okeys{border:0;padding:0;min-width:0}
+ #oboard .okgrid{grid-template-columns:64px repeat(4,minmax(0,1fr));gap:5px;font-size:12px}
+ #oboard .okright{grid-template-columns:1fr 1fr;font-size:12px}
+ #oboard .okright .ocontrol{gap:4px}#oboard .okright .ocontrol:has(.opair){grid-column:1/-1;flex-direction:row}
+ #oboard .okright>.ice{grid-column:1/-1}
+ #oboard .okright [data-toggle],#oboard #pairKeys{width:46px}
+ #oboard .olegsgrid,.otwin,#oboard .ofont>div{grid-template-columns:1fr;gap:6px}
+ #oboard .opair button{min-width:0}
+ #oboard .oslider{width:48%}#oboard .oslider input{height:20px}
+ #oboard .oitems .ocontrol,#oboard .olegsgrid button{font-size:13px}
+ #oboard .ofont button{height:58px;font-size:16px}
+ #oboard .oapply{position:static;pointer-events:none;padding:5px 0 12px}
+ #oboard .oapply button{pointer-events:auto;font-size:19px;height:44px;min-width:170px;box-shadow:0 3px 0 #07172c}
+ .opickgrid{grid-template-columns:repeat(3,1fr)}
+ #oboard .opickgrid button{font-size:12px;height:86px}#oboard .opickgrid img{height:56px}
+ .okeys p,#oboard small{font-size:12px}
+}

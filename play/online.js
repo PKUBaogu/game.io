@@ -5,11 +5,18 @@
  const arr=(a,n,test)=>Array.isArray(a)&&a.length===n&&a.every(test);
  const nums=(o,fields)=>o&&fields.split(' ').every(k=>Number.isFinite(o[k])&&Math.abs(o[k])<1e9);
  const picks={players:D.players.length,kits:D.kits.length,bots:6,styles:6};
- const choices={mode:Object.keys(G.modes),seconds:[15,30,60,90,120,180,300,600],target:[1,3,5,10],pitch:[.8,1,1.25],goal:[.8,1,1.25],speed:[.75,1,1.25,1.5],stadium:[0,1,2],ball:[0,1,2]};
+ const choices={mode:Object.keys(G.modes),seconds:[3,6,15,30,60,90,120,180,300,600],target:[1,2,3,5,7,9,10,11,15,21,25,30,40,50,99],pitch:[.8,1,1.25],goal:[.8,1,1.25],goalLeft:[.8,1,1.25],goalRight:[.8,1,1.25],stadium:[0,1,2,3,4],itemRate:[.5,.75,1,1.5,2,2.5],ball:[0,1,2]};
  // Only send match settings. Keys, audio and touch preferences belong to each device.
  function gameConfig(raw,n){
    if(!raw||raw.count!==n||!int(raw.seed,2**32))return;
    const c={count:n,seed:raw.seed,keepers:!!raw.keepers,day:!!raw.day};
+   for(const [k,min,max] of [['ready',0,30],['goalWait',0,30],['speed',.5,2],['itemLimit',1,10],['obstacle',0,15],['homeSide',0,2],['trophy',0,2]]){
+     if(!Number.isFinite(raw[k])||raw[k]<min||raw[k]>max||(['itemLimit','obstacle','homeSide','trophy'].includes(k)&&!Number.isInteger(raw[k])))return;
+     c[k]=raw[k]
+   }
+   if(raw.items!=null&&(!Array.isArray(raw.items)||raw.items.length>BHItems.all.length||!raw.items.every(i=>int(i,BHItems.all.length))))return;
+   c.items=raw.items||null;
+   for(const k of ['trail','stoppage','keepItems','goalPopup','endPopup','shirtNames','homeAdvantage'])c[k]=!!raw[k];
    for(const [k,v] of Object.entries(choices)){
       if(!v.includes(raw[k]))return;c[k]=raw[k]
    }
@@ -20,8 +27,8 @@
  }
  function snapshot(s,n){
    if(!s||!['ready','play','goal','end'].includes(s.phase)||!nums(s,'timer time elapsed z last winner')||s.z<=0||s.z>4||
-     !arr(s.score,2,k=>int(k,1e8))||!nums(s.g,'l r y radius')||s.g.radius<=0||!nums(s.ball,'x y r a vx vy')||s.ball.r<=0||
-     !arr(s.players,n,p=>nums(p,'x y vx vy k j fx fy hide'))||
+     !arr(s.score,2,k=>int(k,1e8))||!BHItems.check(s.items)||!nums(s.g,'l r y radius y2 radius2')||s.g.radius<=0||!nums(s.ball,'x y r a vx vy')||s.ball.r<=0||
+     !arr(s.players,n,p=>nums(p,'x y vx vy k j fx fy hide r')&&p.r>0&&p.r<200)||
      !arr(s.stats,2,x=>nums(x,'shots headers jumps touches saves distance possession')))return false;
    const p=s.pk;
    return p===null||(nums(p,'remaining round')&&int(p.kicker,n)&&int(p.keeper,n)&&int(p.side,2)&&
@@ -54,7 +61,7 @@
  };
  function open(host,size,code,local){
    if(!Net)return toast('联机模块未载入，请刷新页面后重试');
-   if(host&&size!==G.config().count)$('#teams [data-count="'+size+'"]').click();
+   if(host&&size!==G.config().count)G.setCount(size);
    let c=gameConfig(G.config(),size),round=0,playing=false,alive=true,started=false;
    if(host&&!c)return toast('请在比赛设置中恢复默认后重试');
    let seats=[0,...Array(size-1).fill(-1)],ready=[true,false,false,false];
@@ -132,7 +139,7 @@
      if(host){
        $('#rules').onclick=()=>G.settings(lobby,G.copy(c),v=>{
          const next=gameConfig(v,size);
-         if(next){for(const k of Object.keys(choices).concat('day','keepers'))c[k]=next[k];ready.fill(false,1)}
+         if(next){for(const k of Object.keys(choices).concat('day','keepers','speed'))c[k]=next[k];ready.fill(false,1)}
          lobbyUpdate(true)
        });
        $('#launch').onclick=start

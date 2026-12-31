@@ -1,5 +1,5 @@
 @font-face{font-family:Barlow;src:url('../assets/BarlowSemiCondensed-ExtraBold.ttf');font-weight:700 1000;font-display:swap}
-@font-face{font-family:BH;src:url('game.woff2');font-weight:500 1000;font-display:swap}
+@font-face{font-family:BH;src:url('game.woff2?v=802');font-weight:500 1000;font-display:swap}
 :root{color-scheme:dark;--ink:#09162d;--gold:#ffdc3b;--mint:#5df2be;--blue:#59caff;--orange:#ffa259;--paper:#fffdf1;--font:BH,"Microsoft Yahei","PingFang SC",sans-serif;--digit:Barlow,var(--font);--edge:2px solid var(--ink)}
 *{box-sizing:border-box}
 body{margin:0;color:#f6fbff;font:700 16px/1.4 var(--font);background:radial-gradient(ellipse at 50% 0,#183360,#09162c 64%);min-height:100dvh;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
