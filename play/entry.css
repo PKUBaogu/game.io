@@ -1,0 +1,13 @@
+.hero .hero-actions{gap:clamp(7px,1vw,16px)}
+.hero .hero-actions .btn{padding-inline:clamp(7px,1.22vw,24px);gap:.38em;font-size:clamp(12px,1.3vw,21px)}
+.hero #watch{padding-inline:1vw}
+.hero #watch .icon{width:1.27em}
+.webplay{color:#121a34;background:#65ecc4;font-size:14px;padding:7px 12px;gap:4px;line-height:1;border-radius:8px;box-shadow:2px 2px #121a34}
+.webplay:hover{background:#92ffdb}
+.webplay .icon{height:1.08em;width:1.08em}
+.dialog-body .webplay{font-size:18px;min-height:44px;margin:0 0 14px}
+#v8\.0 .card-title{gap:8px}
+@media (max-width:1130px){.hero .hero-actions .btn{font-size:1.45vw}.hero #watch span{display:none}.hero #watch{width:4.7vw;padding:0}.hero #watch .icon{margin:0;width:1.5em}.card-title .webplay{font-size:13px;padding:6px 8px}}
+@media(max-width:760px){.hero .hero-actions .btn{font-size:1.62vw;padding-inline:1.05vw}}
+@media(max-width:620px){.hero .hero-actions .btn{font-size:3.25vw;padding-inline:2.15vw}.hero #watch{width:10.5vw}.hero .hero-actions{gap:2.4vw}}
+@media(max-width:380px){#v8\.0 time{font-size:11px}#v8\.0 .latest{padding-inline:4px}}

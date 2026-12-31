@@ -1,0 +1,36 @@
+.connect,.lobby{display:grid;gap:15px}
+#capacity,.room-edit{display:flex;gap:6px}
+.room-divider{text-align:center;display:flex;align-items:center;gap:12px;color:#a8c2e3;font-size:14px;margin-top:9px}
+.room-divider:before,.room-divider:after{content:'';flex:1;height:1px;background:#34547a}
+#code{border-radius:12px;border:1px solid #597599;padding:10px 15px;background:#0b182e;color:white;letter-spacing:.12em;font:700 19px var(--font,monospace);width:100%;min-width:0;height:48px}
+#code::placeholder{font:400 15px system-ui;letter-spacing:.02em;color:#b0c3de}
+#content #join{width:92px;flex-shrink:0}
+.connect .sub{margin:4px 0 0}
+.local-option{display:flex;align-items:center;gap:8px;color:#c5d8f0;font-size:14px;cursor:pointer}
+#onlyLocal{width:17px;height:17px;accent-color:var(--mint);margin:0}
+.connecting{text-align:center;margin:17px auto}
+.spinner{border:3px solid #ffffff30;border-top-color:var(--mint);width:34px;height:34px;border-radius:100%;animation:roomspin .85s linear infinite;margin:auto}
+@keyframes roomspin{to{transform:rotate(360deg)}}
+.lobby small{color:#adc6e1;display:block;font-size:13px;line-height:1.55}
+#roomCode{font:900 clamp(24px,6vw,32px)/1.2 monospace;letter-spacing:.09em;color:var(--gold);user-select:all}
+#invite{display:flex;align-items:center;gap:6px}#invite .i{width:17px;height:17px}
+.room-list{display:grid;gap:5px}
+.room-slot{display:grid;grid-template-columns:32px 46px 1fr auto;gap:9px;padding:7px 11px;align-items:center;background:#1a3554;border-radius:10px;border:1px solid transparent;border-left:4px solid var(--team)}
+.room-slot.mine{border-color:var(--team)}
+.room-slot>b{color:var(--team);text-align:center;white-space:nowrap}
+.room-slot>b small{font-size:12px;letter-spacing:0}
+.room-slot img{width:100%;height:44px;object-fit:contain}
+.room-slot>div{min-width:0}
+.room-slot>div>*{display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;font-size:15px}
+.room-slot>div small,.room-slot>span{font-size:13px}
+.room-edit button{flex:1}
+#quitLobby{flex:0 0 auto;height:44px;min-width:82px}
+@media(max-width:450px){
+ .connect,.lobby{gap:10px}
+ .room-slot{grid-template-columns:28px 32px 1fr auto;gap:5px;padding:5px 7px}
+ .room-slot img{height:36px}
+ .room-slot>div b{font-size:14px}
+ .room-slot .small{padding:4px 5px}
+ #capacity .chip,#invite,.room-edit button{font-size:13px;padding-inline:8px}
+}
+

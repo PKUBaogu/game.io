@@ -63,6 +63,8 @@ function showVersion(card, watch) {
       body.append(link);
     }
   }
+  const web = card.querySelector('.webplay');
+  if (web) body.append(web.cloneNode(true));
   body.append(card.querySelector('.links').cloneNode(true));
   if (card.querySelector('.mac')) {
     const help = guide.querySelector('.mac-help').cloneNode(true);
@@ -184,3 +186,7 @@ document.addEventListener('visibilitychange', () => {
     if (hovered) playPreview(hovered);
   }
 });
+
+if (location.protocol === 'file:') {
+  for (const button of document.querySelectorAll('a[href="play/"]')) button.href = 'play/index.html';
+}

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a1630">
+<title>大头足球 V8.0 在线玩 · YuQirui 的游戏厅</title>
+<meta name="description" content="直接在浏览器里踢大头足球。选球员，换球衣，和朋友联机踢 1 对 1、2 对 2，或带队征战世界杯和欧冠。">
+<link rel="icon" href="../assets/pad.svg" type="image/svg+xml">
+<link rel="preload" as="image" href="assets/s/1-night.webp">
+<link rel="stylesheet" href="game.css">
+<link rel="stylesheet" href="season.css">
+<link rel="stylesheet" href="online.css">
+<script defer src="roster.js"></script>
+<script defer src="engine.js"></script>
+<script defer src="cup.js"></script>
+<script defer src="arena.js"></script>
+<script defer src="game.js"></script>
+<script defer src="net.js"></script>
+<script defer src="season.js"></script>
+<script defer src="online.js"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="sprites" aria-hidden="true">
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="M14 5l-7 7 7 7"/></symbol>
+ <symbol id="backIcon" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+ <symbol id="night" viewBox="0 0 24 24"><path d="M21 14a9 9 0 0 1-11-11A9 9 0 1 0 21 14Z"/><path d="M17 3v5m-2.5-2.5h5"/></symbol>
+ <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></symbol>
+ <symbol id="sound" viewBox="0 0 24 24"><path d="M3 9v6h4l6 5V4L7 9zM16 9q3 3 0 6m3-9q5 6 0 12"/></symbol>
+ <symbol id="mute" viewBox="0 0 24 24"><path d="M3 9v6h4l6 5V4L7 9zM17 10l5 5m0-5-5 5"/></symbol>
+ <symbol id="full" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></symbol>
+ <symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 3c-1 .5-1 1-1 2m0 3v.1"/></symbol>
+ <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18"/></symbol>
+ <symbol id="play" viewBox="0 0 24 24"><path d="M6 4l13 8-13 8z" fill="currentColor"/></symbol>
+ <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="5"/></symbol>
+ <symbol id="net" viewBox="0 0 24 24"><path d="M2 8a16 16 0 0 1 20 0M5.5 12a10.5 10.5 0 0 1 13 0M9 16a5.1 5.1 0 0 1 6 0M12 20v.1" stroke-width="2.7"/></symbol>
+ <symbol id="cup" viewBox="0 0 24 24"><path d="M6 4h12q0 11-6 11T6 4ZM6 6H2q0 6 6 6M18 6h4q0 6-6 6m-4 3v5m-4 1h8"/></symbol>
+ <symbol id="options" viewBox="0 0 24 24"><path d="M3 6h5m4 0h9M3 12h10m4 0h4M3 18h3m4 0h11"/><circle cx="10" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="8" cy="18" r="2"/></symbol>
+ <symbol id="keyboard" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 9h.1m4 0h.1m4 0h.1m4 0h.1M6 12h.1m4 0h.1m4 0h.1m4 0h.1M8 15h8"/></symbol>
+ <symbol id="shuffle" viewBox="0 0 24 24"><path d="M3 5h2q3 0 5 4l4 6q2 4 5 4h2m-3-3 3 3-3 3M3 19h2q3 0 5-4M14 9q2-4 5-4h2m-3-3 3 3-3 3"/></symbol>
+ <symbol id="shirt" viewBox="0 0 24 24"><path d="M8 4h1a3 3 0 0 0 6 0h1l6 4-3 5-2-1v9H7v-9l-2 1-3-5z"/></symbol>
+ <symbol id="repeat" viewBox="0 0 24 24"><path d="M3 4v6h6m-6 0a9 9 0 1 1 1 7"/></symbol>
+ <symbol id="check" viewBox="0 0 24 24"><path d="m4 13 5 5L20 6"/></symbol>
+ <symbol id="jump" viewBox="0 0 24 24"><path d="M12 21V4m-7 7 7-7 7 7"/></symbol>
+ <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 4V3H3v12h1"/></symbol>
+</svg>
+<header>
+ <a class="return" href="../#v8.0"><svg class="i"><use href="#backIcon"/></svg><img alt="" src="../assets/pad.svg"><b>返回游戏厅</b></a>
+ <nav aria-label="游戏工具">
+  <button id="theme" title="切换昼夜" aria-label="切换昼夜"></button>
+  <button id="soundBtn" title="开关音效" aria-label="开关音效"></button>
+  <button id="keys" title="更换键位" aria-label="更换键位"><svg class="i"><use href="#keyboard"/></svg></button>
+  <button id="guide" title="玩法说明" aria-label="玩法说明"><svg class="i"><use href="#help"/></svg></button>
+  <button id="fullBtn" title="全屏" aria-label="切换全屏"><svg class="i"><use href="#full"/></svg></button>
+ </nav>
+</header>
+<main id="stage">
+ <section id="menu" aria-label="开赛大厅">
+  <div class="stadium"></div>
+  <div class="branding"><h1><img src="../assets/title.svg" alt="大头足球"></h1><div class="version"><span>BIG HEAD FOOTBALL</span><b>V8.0</b></div></div>
+  <div class="lineup">
+    <div id="blue" class="side blue"></div>
+    <section class="actions">
+      <div id="teams" class="switch" role="group" aria-label="球员人数"><button data-count="2">个人赛 <b>1v1</b></button><button data-count="4">团队赛 <b>2v2</b></button></div>
+      <button class="cta gold" id="start"><svg class="i"><use href="#play"/></svg>开始比赛</button>
+      <button class="cta mint" id="online"><svg class="i"><use href="#net"/></svg>在线对战</button>
+      <button class="cta milk" id="tournament"><svg class="i"><use href="#cup"/></svg>锦标赛</button>
+      <button class="summary" id="setup"></button>
+    </section>
+    <div id="orange" class="side orange"></div>
+  </div>
+  <div class="bottom"><div id="hotkeys"></div><button id="random"><svg class="i"><use href="#shuffle"/></svg>随机阵容</button></div>
+ </section>
+ <section id="field" hidden aria-label="比赛球场">
+    <div class="pitch"><canvas id="canvas" width="1050" height="750" aria-label="大头足球比赛，按 Esc 暂停"></canvas>
+    <button id="leave" class="pitch-btn" aria-label="离开比赛"><svg class="i"><use href="#backIcon"/></svg></button>
+    <button id="pauseBtn" class="pitch-btn" aria-label="暂停比赛"><svg class="i"><use href="#pause"/></svg></button>
+    <div id="ping" hidden></div></div>
+    <div id="pad" hidden aria-label="触屏按键"><div><button data-touch="1" aria-label="左移"><svg class="i"><use href="#arrow"/></svg></button><button data-touch="2" aria-label="右移"><svg class="i flip"><use href="#arrow"/></svg></button></div>
+    <div><button data-touch="4" aria-label="跳跃"><svg class="i"><use href="#jump"/></svg></button><button data-touch="8" aria-label="射门"><img src="assets/g/ball.png" alt=""></button></div></div>
+ </section>
+</main>
+<dialog id="panel" aria-labelledby="panelTitle">
+ <div class="bar"><button id="back" aria-label="返回"><svg class="i"><use href="#backIcon"/></svg></button><h2 id="panelTitle"></h2><button id="x" aria-label="关闭"><svg class="i"><use href="#close"/></svg></button></div>
+ <section id="content"></section>
+</dialog>
+<div id="message" role="status" hidden></div>
+<noscript>请在浏览器中启用 JavaScript 后开始比赛。</noscript>
+</body></html>
